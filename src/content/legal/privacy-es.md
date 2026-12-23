@@ -42,7 +42,7 @@ La web recuerda tres preferencias de visualización en tu propio dispositivo: el
 
 ## Tus derechos
 
-Puedes pedirme acceder a tus datos, rectificarlos, suprimirlos o recibirlos para llevarlos a otro sitio, así como limitar su uso u oponerte a él. Escribe a la dirección de arriba. Es gratis y te responderé en el plazo de un mes.
+Puedes pedirme acceder a tus datos, rectificarlos, suprimirlos o recibirlos para llevarlos a otro sitio, así como limitar su uso u oponerte a él. Escribe a la dirección de arriba. Es gratis y te responderé en el plazo de un mes. También puedes reclamar ante tu autoridad de protección de datos.
 
 ## Cambios
 

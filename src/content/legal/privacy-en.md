@@ -42,7 +42,7 @@ The site remembers three display preferences on your own device: your language, 
 
 ## Your rights
 
-You can ask me to see, correct, delete or move your data, to restrict how I use it, or to stop using it. Write to the address above. It’s free, and I’ll answer within a month.
+You can ask me to see, correct, delete or move your data, to restrict how I use it, or to stop using it. Write to the address above. It’s free, and I’ll answer within a month. You can also complain to your data protection authority.
 
 ## Changes
 
