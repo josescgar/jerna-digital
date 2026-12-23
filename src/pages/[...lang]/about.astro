@@ -1,21 +1,16 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import CTASection from '@/components/sections/CTASection.astro';
+import CallSection from '@/components/sections/CallSection.astro';
+import CareerPlates from '@/components/sections/CareerPlates.astro';
+import { Route } from '@/features/common/routes.utils';
 import {
   getTranslations,
-  languages,
-  defaultLanguage,
   type Language,
 } from '@/features/i18n/i18n.translations';
+import { getLangPaths } from '@/features/i18n/i18n.utils';
+import { getBreadcrumbs } from '@/features/seo/structured-data.utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 
-export function getStaticPaths() {
-  return (Object.keys(languages) as Language[]).map((lang) => {
-    return {
-      params: { lang: lang === defaultLanguage ? undefined : lang },
-      props: { lang },
-    };
-  });
-}
+export const getStaticPaths = getLangPaths;
 
 interface Props {
   lang: Language;
@@ -27,136 +22,84 @@ const t = getTranslations(lang);
 
 <BaseLayout
   lang={lang}
-  title={t.nav.about}
-  description={t.about.intro}
-  ogTitle={t.seo.about.ogTitle}
-  ogDescription={t.seo.about.ogDescription}
+  {...t.seo.about}
+  structuredData={[
+    getBreadcrumbs(lang, [{ name: t.nav.about, path: Route.About }]),
+  ]}
 >
-  <!-- Hero section -->
-  <section class="section relative overflow-hidden">
-    <div class="container">
-      <div class="mx-auto max-w-3xl">
-        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-          {t.about.title}
-        </h1>
-        <p class="text-foreground-muted mt-6 text-xl">{t.about.subtitle}</p>
-      </div>
+  <section class="page-top">
+    <h1>{t.about.title}</h1>
+    <div class="intro">
+      {t.about.intro.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
     </div>
   </section>
 
-  <!-- Introduction -->
-  <section class="section pt-0">
-    <div class="container">
-      <div class="mx-auto max-w-3xl">
-        <div class="prose prose-invert prose-lg">
-          <p class="text-foreground-muted text-lg leading-relaxed">
-            {t.about.intro}
-          </p>
-        </div>
-      </div>
-    </div>
+  <section class="career band" id="career">
+    <h2>{t.about.careerTitle}</h2>
+    <CareerPlates milestones={t.about.milestones} detailed />
   </section>
 
-  <!-- Journey/Milestones -->
-  <section class="section">
-    <div class="container">
-      <div class="mx-auto max-w-3xl">
-        <h2 class="mb-12 text-3xl font-bold tracking-tight sm:text-4xl">
-          <span class="text-gradient">{t.about.journey}</span>
-        </h2>
-
-        <div class="relative">
-          <!-- Timeline line -->
-          <div class="bg-border absolute top-0 left-4 h-full w-px md:left-1/2 md:-translate-x-1/2"></div>
-
-          <div class="space-y-12">
-            {t.about.milestones.map((milestone, index) => (
-              <div
-                class={`relative pl-12 md:pl-0 ${index % 2 === 0 ? 'md:pr-1/2 md:text-right' : 'md:pl-1/2 md:ml-1/2'}`}
-              >
-                {/* Timeline dot */}
-                <div
-                  class={`bg-primary absolute top-1.5 left-2.5 h-3 w-3 rounded-full md:left-1/2 md:-translate-x-1/2`}
-                />
-
-                {/* Content card */}
-                <div
-                  class={`border-border bg-background-elevated rounded-xl border p-6 ${index % 2 === 0 ? 'md:mr-8' : 'md:ml-8'}`}
-                >
-                  <span class="bg-primary/10 text-primary inline-block rounded-full px-3 py-1 text-sm font-medium">
-                    {milestone.year}
-                  </span>
-                  <h3 class="mt-3 text-xl font-semibold">{milestone.title}</h3>
-                  <p class="text-foreground-muted mt-2">
-                    {milestone.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+  <section class="approach band inked">
+    <h2>{t.about.approachTitle}</h2>
+    <ul>
+      {t.about.approach.map(({ title, description }) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <!-- Approach section -->
-  <section class="section">
-    <div class="container">
-      <div class="mx-auto max-w-3xl">
-        <h2 class="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">
-          <span class="text-gradient">{t.about.approach.title}</span>
-        </h2>
-        <p class="text-foreground-muted text-lg leading-relaxed">
-          {t.about.approach.description}
-        </p>
-
-        <div class="mt-12 grid gap-6 sm:grid-cols-2">
-          {t.about.approach.items.map((item) => (
-            <div class="border-border bg-background-elevated rounded-xl border p-6">
-              <h3 class="text-lg font-semibold">{item.title}</h3>
-              <p class="text-foreground-muted mt-2 text-sm">
-                {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Values section -->
-  <section class="section">
-    <div class="container">
-      <div class="mx-auto max-w-3xl">
-        <h2 class="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">
-          <span class="text-gradient">{t.about.values.title}</span>
-        </h2>
-
-        <div class="grid gap-4 sm:grid-cols-2">
-          {t.about.values.items.map((value) => (
-            <div class="border-border bg-background-elevated flex items-center gap-4 rounded-xl border p-4">
-              <div class="bg-gradient-primary text-primary-foreground flex h-10 w-10 items-center justify-center rounded-lg">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-              </div>
-              <span class="font-medium">{value}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <CTASection lang={lang} />
+  <CallSection lang={lang} />
 </BaseLayout>
+
+<style>
+  .page-top h1 {
+    max-width: 13ch;
+  }
+
+  .intro {
+    display: grid;
+    gap: 1.2em;
+    max-width: 36rem;
+    margin: 2.5rem 0 0 auto;
+    font-size: 1.15em;
+    line-height: 1.35;
+  }
+
+  .career h2 {
+    margin-bottom: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .approach {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 3rem 5vw;
+  }
+
+  .approach ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 4vw;
+  }
+
+  .approach p {
+    margin-top: 0.7rem;
+  }
+
+  @media (max-width: 800px) {
+    .approach {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .approach ul {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

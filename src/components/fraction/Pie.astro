@@ -1,0 +1,25 @@
+---
+import { EIGHTHS, slicePath } from '@/features/fraction/fraction.utils';
+
+interface Props {
+  eighths: number;
+}
+
+const { eighths } = Astro.props;
+---
+
+<svg viewBox="-12 -12 24 24" aria-hidden="true" class="pie">
+  <circle r="11.5" class="plate"></circle>
+  <path d={slicePath(eighths / EIGHTHS, 11.5)}></path>
+</svg>
+
+<style>
+  .pie {
+    flex: none;
+    fill: var(--pie);
+  }
+
+  .plate {
+    fill: var(--plate);
+  }
+</style>

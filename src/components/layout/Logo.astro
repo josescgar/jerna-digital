@@ -1,48 +1,17 @@
 ---
-import logoLight from '@/assets/logo/logo-white-transparent.png';
-import logoDark from '@/assets/logo/logo-dark-transparent.png';
-
-interface Props {
-  class?: string;
-}
-
-const { class: className } = Astro.props;
+import lockup from '@/assets/logo/lockup.svg?raw';
 ---
 
-<div class:list={['flex items-center gap-2', className]}>
-  <!-- Light mode logo (black text) -->
-  <img
-    src={logoLight.src}
-    alt="Jerna Digital"
-    width={logoLight.width}
-    height={logoLight.height}
-    class="logo-light hidden h-9 w-auto"
-  />
-  <!-- Dark mode logo (white text) — shown by default -->
-  <img
-    src={logoDark.src}
-    alt="Jerna Digital"
-    width={logoDark.width}
-    height={logoDark.height}
-    class="logo-dark h-9 w-auto"
-  />
-</div>
+<span class="logo" aria-hidden="true" set:html={lockup} />
 
-<style is:global>
-  /* Dark mode (default): show the dark variant (white text) */
-  .logo-dark {
-    display: block;
-    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.4));
-  }
-  .logo-light {
-    display: none;
-  }
-
-  /* Light mode: show the light variant (black text), hide dark */
-  [data-theme='light'] .logo-light {
+<style>
+  .logo {
     display: block;
   }
-  [data-theme='light'] .logo-dark {
-    display: none;
+
+  .logo :global(svg) {
+    width: auto;
+    height: var(--logo-height, 2.5rem);
+    overflow: visible;
   }
 </style>

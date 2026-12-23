@@ -1,0 +1,102 @@
+---
+interface Props {
+  milestones: { year: string; title: string; description: string }[];
+  detailed?: boolean;
+}
+
+const { milestones, detailed = false } = Astro.props;
+const Heading = detailed ? 'h3' : 'span';
+---
+
+<ol data-reveal class:list={{ detailed }}>
+  {milestones.map(({ year, title, description }, index) => (
+    <li style={`--i: ${index}; --turn: ${(index + 1) / milestones.length}`}>
+      <span class="disc" aria-hidden="true" />
+      <div>
+        <span class="year">{year}</span>
+        <Heading class="role">{title}</Heading>
+        {detailed && <p>{description}</p>}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    display: flex;
+    align-items: flex-end;
+    gap: 2.5vw;
+  }
+
+  /* Each role is a bigger, fuller plate than the one before it */
+  li {
+    --fill: 0;
+    flex: calc(1 + var(--i) * 0.95) 1 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    line-height: 1.25;
+    transition: --fill 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i) * 0.18s);
+  }
+
+  .detailed li {
+    flex-grow: calc(1 + var(--i) * 0.4);
+  }
+
+  li > div {
+    min-height: 5.2em;
+    font-size: 0.9em;
+  }
+
+  .detailed li > div {
+    min-height: 9em;
+  }
+
+  ol.in li,
+  :global(html:not(.js)) li {
+    --fill: var(--turn);
+  }
+
+  .year {
+    display: block;
+    font-weight: 800;
+    font-size: 1.25em;
+  }
+
+  .role {
+    display: block;
+    font-size: 1em;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .detailed .role {
+    font-size: 1.15em;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    max-width: 22rem;
+    margin-top: 0.4rem;
+  }
+
+  @media (max-width: 800px) {
+    ol {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: calc(22% + var(--i) * 9%) 1fr;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    li > div,
+    .detailed li > div {
+      min-height: 0;
+    }
+  }
+</style>

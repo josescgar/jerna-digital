@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Amended by [ADR 0011](./0011-fraction-redesign.md): `seo` now also holds each page's title and description, `ogDescription` defaults to the description, and images come from `scripts/generate-brand-assets.ts`, one per language.
 
 ## Context
 

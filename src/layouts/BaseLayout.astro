@@ -1,267 +1,249 @@
 ---
+import '@fontsource-variable/gabarito/wght.css';
+import fontUrl from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
+import '@/styles/global.css';
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
 import {
+  DEFAULT_EIGHTHS,
+  EIGHTHS_STORAGE_KEY,
+} from '@/features/fraction/fraction.utils';
+import {
+  defaultLanguage,
   getTranslations,
   languages,
   localeMetadata,
-  defaultLanguage,
   type Language,
 } from '@/features/i18n/i18n.translations';
-import { getAlternateUrls } from '@/features/i18n/i18n.utils';
-import Header from '@/components/layout/Header.astro';
-import Footer from '@/components/layout/Footer.astro';
-import '@/styles/global.css';
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/dm-sans/wght.css';
+import {
+  getAlternateUrls,
+  LANGUAGE_STORAGE_KEY,
+} from '@/features/i18n/i18n.utils';
+import {
+  getSiteGraph,
+  serializeJsonLd,
+  type JsonLdNode,
+} from '@/features/seo/structured-data.utils';
+import { THEME_STORAGE_KEY } from '@/features/theme/theme.utils';
 
 interface Props {
   lang?: Language;
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
   ogTitle?: string;
   ogDescription?: string;
-  image?: string;
-  canonicalUrl?: string;
+  ogType?: 'website' | 'article';
+  /** Fixes the palette instead of following the amount picked on the dial. */
+  eighths?: number;
+  structuredData?: JsonLdNode[];
   noIndex?: boolean;
 }
 
 const lang = Astro.props.lang ?? defaultLanguage;
 const t = getTranslations(lang);
 const { locale } = localeMetadata[lang];
-
 const {
-  title = t.site.name,
-  description = t.site.description,
-  image = '/og-image.png',
-  canonicalUrl = Astro.url.href,
+  title,
+  description,
+  ogTitle = title,
+  ogDescription = description,
+  ogType = 'website',
+  eighths,
+  structuredData = [],
   noIndex = false,
 } = Astro.props;
 
-const fullTitle = title === t.site.name ? title : `${title} | ${t.site.name}`;
+const fullTitle = `${title} | ${t.site.name}`;
 const siteUrl = Astro.site ?? new URL('https://jerna.digital');
-const ogImageUrl = new URL(image, siteUrl).href;
+const canonicalUrl = Astro.url.href;
+const ogImage = lang === defaultLanguage ? 'og-image' : `og-image-${lang}`;
+const ogImageUrl = new URL(`/${ogImage}.png`, siteUrl).href;
 const ogLogoUrl = new URL('/logo.png', siteUrl).href;
-
-const resolvedOgTitle = Astro.props.ogTitle ?? fullTitle;
-const resolvedOgDescription = Astro.props.ogDescription ?? description;
-
-// Get alternate URLs for hreflang tags
 const alternateUrls = getAlternateUrls(Astro.url.pathname, siteUrl);
 ---
 
 <!doctype html>
-<html lang={lang} class="no-transitions scroll-smooth">
+<html
+  lang={lang}
+  class="no-transitions"
+  data-eighths={eighths ?? DEFAULT_EIGHTHS}
+>
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <!-- Language negotiation for unprefixed URLs (static hosting) -->
-    <script
+    {!noIndex && <script
       is:inline
       define:vars={{
-        supportedLanguages: Object.keys(languages),
+        supported: Object.keys(languages),
         defaultLang: defaultLanguage,
+        storageKey: LANGUAGE_STORAGE_KEY,
       }}
     >
       (function () {
         try {
-          var supported = supportedLanguages;
-          var storageKey = 'jerna-lang';
-
           var pathname = window.location.pathname || '/';
           var firstSegment = (pathname.split('/')[1] || '').toLowerCase();
+          if (supported.indexOf(firstSegment) !== -1) return;
 
-          // If URL already includes an explicit language prefix, do not redirect.
-          if (firstSegment && supported.indexOf(firstSegment) !== -1) {
-            return;
+          var stored = localStorage.getItem(storageKey);
+          var preferred = supported.indexOf(stored) !== -1 ? stored : null;
+          var candidates = navigator.languages || [navigator.language];
+          for (var i = 0; !preferred && i < candidates.length; i++) {
+            var code = String(candidates[i] || '')
+              .split('-')[0]
+              .toLowerCase();
+            if (supported.indexOf(code) !== -1) preferred = code;
           }
+          preferred = preferred || defaultLang;
 
-          var stored = null;
-          try {
-            stored = localStorage.getItem(storageKey);
-          } catch (e) {
-            stored = null;
-          }
-
-          var preferred = null;
-          if (stored && supported.indexOf(stored) !== -1) {
-            preferred = stored;
-          }
-
-          if (!preferred) {
-            var navLangs =
-              (navigator.languages && navigator.languages.length
-                ? navigator.languages
-                : [navigator.language]) || [];
-
-            for (var i = 0; i < navLangs.length; i++) {
-              var raw = String(navLangs[i] || '');
-              if (!raw) continue;
-              var code = raw.split('-')[0].toLowerCase();
-              if (code && supported.indexOf(code) !== -1) {
-                preferred = code;
-                break;
-              }
-            }
-          }
-
-          if (!preferred) preferred = defaultLang;
-
-          // Persist browser-derived preference so future visits are consistent.
-          if (!stored && preferred && supported.indexOf(preferred) !== -1) {
-            try {
-              localStorage.setItem(storageKey, preferred);
-            } catch (e) {
-              // ignore
-            }
-          }
-
-          if (preferred && preferred !== defaultLang) {
-            var search = window.location.search || '';
-            var hash = window.location.hash || '';
-            var target =
+          if (!stored) localStorage.setItem(storageKey, preferred);
+          if (preferred !== defaultLang) {
+            window.location.replace(
               '/' +
-              preferred +
-              (pathname === '/' ? '' : pathname) +
-              search +
-              hash;
-            window.location.replace(target);
+                preferred +
+                pathname +
+                window.location.search +
+                window.location.hash
+            );
           }
         } catch (e) {
-          // ignore
+          // storage might be blocked
         }
       })();
-    </script>
+    </script>}
 
-    <!-- Theme initialization - must run before any render to prevent FOUC -->
-    <script is:inline>
+    <!-- Theme and palette, set before first paint -->
+    <script
+      is:inline
+      define:vars={{
+        themeKey: THEME_STORAGE_KEY,
+        eighthsKey: EIGHTHS_STORAGE_KEY,
+        fixedPalette: eighths !== undefined,
+      }}
+    >
       (function () {
-        var stored = localStorage.getItem('jerna-theme');
-        var system = window.matchMedia('(prefers-color-scheme: light)').matches
-          ? 'light'
-          : 'dark';
-        var theme = stored === 'light' || stored === 'dark' ? stored : system;
-        document.documentElement.setAttribute('data-theme', theme);
+        var root = document.documentElement;
+        var theme = null;
+        var amount = null;
+        try {
+          theme = localStorage.getItem(themeKey);
+          amount = sessionStorage.getItem(eighthsKey);
+        } catch (e) {
+          // storage might be blocked
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches
+            ? 'light'
+            : 'dark';
+        }
+        root.setAttribute('data-theme', theme);
+        if (!fixedPalette && amount && /^[0-8]$/.test(amount)) {
+          root.setAttribute('data-eighths', amount);
+        }
+        root.classList.add('js');
       })();
     </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="generator" content={Astro.generator} />
 
-    <!-- Primary Meta Tags -->
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={fontUrl}
+      crossorigin
+    />
+
     <title>{fullTitle}</title>
-    <meta name="title" content={fullTitle} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {noIndex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        {alternateUrls.map(({ hreflang, url }) => (
+          <link rel="alternate" hreflang={hreflang} href={url} />
+        ))}
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={alternateUrls.find((a) => a.lang === defaultLanguage)?.url}
+        />
+      </>
+    )}
 
-    <!-- Robots -->
-    {noIndex && <meta name="robots" content="noindex, nofollow" />}
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffd02e" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:title" content={resolvedOgTitle} />
-    <meta property="og:description" content={resolvedOgDescription} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:logo" content={ogLogoUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.hero.title} />
+    <meta property="og:logo" content={ogLogoUrl} />
     <meta property="og:site_name" content={t.site.name} />
     <meta property="og:locale" content={locale} />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={canonicalUrl} />
-    <meta name="twitter:title" content={resolvedOgTitle} />
-    <meta name="twitter:description" content={resolvedOgDescription} />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- hreflang tags for language alternatives -->
-    {alternateUrls.map(({ hreflang, url }) => (
-      <link rel="alternate" hreflang={hreflang} href={url} />
-    ))}
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={alternateUrls.find((a) => a.lang === defaultLanguage)?.url}
-    />
-
-    <!-- Security Headers (meta tags for static site) -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="generator" content={Astro.generator} />
 
-    <!-- Theme Color -->
-    <meta name="theme-color" content="#0a0a0b" />
-
-    <!-- JSON-LD Structured Data -->
-    <script
-      is:inline
-      type="application/ld+json"
-      set:html={JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'ProfessionalService',
-        name: t.site.name,
-        description: t.site.description,
-        url: siteUrl.href,
-        logo: new URL('/logo.png', siteUrl).href,
-        founder: {
-          '@type': 'Person',
-          name: 'Jose Escobar',
-          jobTitle: 'Fractional CTO & Technical Consultant',
-        },
-        areaServed: {
-          '@type': 'GeoCircle',
-          name: 'Global',
-        },
-        serviceType: [
-          'Technical Consulting',
-          'Engineering Management',
-          'Fractional CTO',
-          'AI-Augmented Development',
-        ],
-      })}
-    />
+    {!noIndex && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={serializeJsonLd([...getSiteGraph(lang), ...structuredData])}
+      />
+    )}
   </head>
-  <body class="bg-background text-foreground flex min-h-screen flex-col antialiased">
-    <!-- Skip to main content link for accessibility -->
-    <a
-      href="#main-content"
-      class="focus:bg-primary focus:text-primary-foreground sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:px-4 focus:py-2"
-    >
-      Skip to main content
+  <body>
+    <a href="#main-content" class="skip">
+      {t.nav.skipToContent}
     </a>
 
     <Header lang={lang} />
 
-    <main id="main-content" class="flex-1 pt-16 md:pt-20">
+    <main id="main-content">
       <slot />
     </main>
 
     <Footer lang={lang} />
 
-    <!-- Ambient background effects -->
-    <div
-      class="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      aria-hidden="true"
-    >
-      <!-- Large gradient orb - top right -->
-      <div class="animate-pulse-glow from-primary/20 via-secondary/10 absolute -top-1/4 -right-1/4 h-[600px] w-[600px] rounded-full bg-gradient-to-br to-transparent blur-[100px]"></div>
-      <!-- Secondary orb - bottom left -->
-      <div
-        class="animate-pulse-glow from-secondary/15 via-primary/5 absolute -bottom-1/4 -left-1/4 h-[500px] w-[500px] rounded-full bg-gradient-to-tr to-transparent blur-[100px]"
-        style="animation-delay: 2s;"
-      ></div>
-      <!-- Subtle grid pattern -->
-      <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:64px_64px]"></div>
-    </div>
-
-    <!-- Enable transitions after initial render to prevent FOUC -->
-    <script is:inline>
-      requestAnimationFrame(function () {
-        document.documentElement.classList.remove('no-transitions');
-      });
+    <script>
+      import './base-layout.client';
     </script>
   </body>
 </html>
+
+<style>
+  .skip {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 50;
+    padding: 0.6em 1.2em;
+    border-radius: 99px;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .skip:not(:focus) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+</style>

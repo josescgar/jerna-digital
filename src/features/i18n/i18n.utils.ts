@@ -12,16 +12,37 @@ const languagePrefixRegex = new RegExp(
 
 export const LANGUAGE_STORAGE_KEY = 'jerna-lang';
 
+/**
+ * Always ends in a slash (before any hash): GitHub Pages redirects the
+ * slashless form, and canonical URLs use the slash.
+ */
 export function getLocalizedPath(lang: Language, path: Route | string): string {
-  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
-  const stripped = normalizedPath.replace(languagePrefixRegex, '');
-  const pathWithoutLang = stripped === '' ? '/' : stripped;
+  const [pathname = '', hash] = path.split('#');
+  const segments = `/${pathname}`
+    .replace(/\/+/g, '/')
+    .replace(languagePrefixRegex, '')
+    .split('/')
+    .filter(Boolean);
 
-  if (lang === defaultLanguage) {
-    return pathWithoutLang;
+  if (lang !== defaultLanguage) {
+    segments.unshift(lang);
   }
 
-  return pathWithoutLang === '/' ? `/${lang}` : `/${lang}${pathWithoutLang}`;
+  const localized = segments.length > 0 ? `/${segments.join('/')}/` : '/';
+  return hash ? `${localized}#${hash}` : localized;
+}
+
+export interface LangPath {
+  params: { lang: string | undefined };
+  props: { lang: Language };
+}
+
+/** Shared by every page under `src/pages/[...lang]/`. */
+export function getLangPaths(): LangPath[] {
+  return (Object.keys(languages) as Language[]).map((lang) => ({
+    params: { lang: lang === defaultLanguage ? undefined : lang },
+    props: { lang },
+  }));
 }
 
 export function getAlternateUrls(
@@ -29,17 +50,12 @@ export function getAlternateUrls(
   siteUrl: URL | string
 ): { lang: Language; hreflang: string; url: string }[] {
   const baseUrl = typeof siteUrl === 'string' ? siteUrl : siteUrl.origin;
-  const stripped = currentPath.replace(languagePrefixRegex, '');
-  const cleanPath = stripped === '' ? '/' : stripped;
 
-  return (Object.keys(languages) as Language[]).map((lang) => {
-    const localizedPath = getLocalizedPath(lang, cleanPath);
-    return {
-      lang,
-      hreflang: localeMetadata[lang].hreflang,
-      url: `${baseUrl}${localizedPath}`,
-    };
-  });
+  return (Object.keys(languages) as Language[]).map((lang) => ({
+    lang,
+    hreflang: localeMetadata[lang].hreflang,
+    url: `${baseUrl}${getLocalizedPath(lang, currentPath)}`,
+  }));
 }
 
 export function detectBrowserLanguage(): Language {

@@ -1,24 +1,19 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import AiSection from '@/components/sections/AiSection.astro';
+import CallSection from '@/components/sections/CallSection.astro';
+import CareerPlates from '@/components/sections/CareerPlates.astro';
 import HeroSection from '@/components/sections/HeroSection.astro';
-import ServicesSection from '@/components/sections/ServicesSection.astro';
-import AboutPreviewSection from '@/components/sections/AboutPreviewSection.astro';
-import CTASection from '@/components/sections/CTASection.astro';
+import WorkFeature from '@/components/sections/WorkFeature.astro';
+import { Route } from '@/features/common/routes.utils';
 import {
   getTranslations,
-  languages,
-  defaultLanguage,
   type Language,
 } from '@/features/i18n/i18n.translations';
+import { getLangPaths, getLocalizedPath } from '@/features/i18n/i18n.utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 
-export function getStaticPaths() {
-  return (Object.keys(languages) as Language[]).map((lang) => {
-    return {
-      params: { lang: lang === defaultLanguage ? undefined : lang },
-      props: { lang },
-    };
-  });
-}
+export const getStaticPaths = getLangPaths;
 
 interface Props {
   lang: Language;
@@ -26,17 +21,55 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang);
+const [featured] = await getCollection(
+  'portfolio',
+  ({ data }) => data.featured && !data.draft && data.lang === lang
+);
 ---
 
-<BaseLayout
-  lang={lang}
-  title={t.site.name}
-  description={t.seo.home.metaDescription}
-  ogTitle={t.seo.home.ogTitle}
-  ogDescription={t.seo.home.ogDescription}
->
+<BaseLayout lang={lang} {...t.seo.home}>
   <HeroSection lang={lang} />
-  <ServicesSection lang={lang} />
-  <AboutPreviewSection lang={lang} />
-  <CTASection lang={lang} />
+  <AiSection lang={lang} />
+
+  <section class="about band">
+    <h2>{t.about.title}</h2>
+    <div class="body">
+      <p>{t.about.previewBody}</p>
+      <a class="link" href={getLocalizedPath(lang, Route.About)}>
+        {t.about.link}
+      </a>
+    </div>
+    <CareerPlates milestones={t.about.milestones} />
+  </section>
+
+  {featured && (
+    <section class="work band">
+      <h2>{t.portfolio.homeTitle}</h2>
+      <WorkFeature lang={lang} entry={featured} headingLevel="h3" />
+    </section>
+  )}
+
+  <CallSection lang={lang} />
 </BaseLayout>
+
+<style>
+  .about h2 {
+    max-width: 13ch;
+  }
+
+  .body {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+    max-width: 34rem;
+    margin: 2rem 0 clamp(3rem, 6vw, 6rem) auto;
+  }
+
+  .work {
+    padding-top: 0;
+  }
+
+  .work h2 {
+    margin-bottom: clamp(2rem, 4vw, 4rem);
+  }
+</style>

@@ -194,27 +194,6 @@ test.describe('Theme System', () => {
     });
   });
 
-  test.describe('Primary CTA Styling', () => {
-    test('should render primary CTA buttons with white text in light theme', async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width: 1280, height: 800 });
-      await page.emulateMedia({ colorScheme: 'light' });
-      await page.goto(Route.Home);
-
-      const primaryCta = page
-        .locator('a.cta-primary, button.cta-primary')
-        .first();
-      await expect(primaryCta).toBeVisible();
-
-      const color = await primaryCta.evaluate(
-        (el) => window.getComputedStyle(el).color
-      );
-
-      expect(color).toBe('rgb(255, 255, 255)');
-    });
-  });
-
   test.describe('Persistence', () => {
     test('should save theme preference to localStorage', async ({ page }) => {
       await page.emulateMedia({ colorScheme: 'dark' });

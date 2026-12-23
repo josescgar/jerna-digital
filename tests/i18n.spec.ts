@@ -28,9 +28,6 @@ test.describe('Internationalization (i18n)', () => {
       await page.goto(Route.Portfolio);
       await expect(page).toHaveURL(/\/portfolio\/?$/);
 
-      await page.goto(`${Route.Portfolio}/jerna-digital`);
-      await expect(page).toHaveURL(/\/portfolio\/jerna-digital\/?$/);
-
       await page.goto(`${Route.Portfolio}/dondeteveo-com`);
       await expect(page).toHaveURL(/\/portfolio\/dondeteveo-com\/?$/);
     });
@@ -51,9 +48,6 @@ test.describe('Internationalization (i18n)', () => {
 
       await page.goto(spanishPath(Route.Portfolio));
       await expect(page).toHaveURL(/\/es\/portfolio\/?$/);
-
-      await page.goto(spanishPath(`${Route.Portfolio}/jerna-digital`));
-      await expect(page).toHaveURL(/\/es\/portfolio\/jerna-digital\/?$/);
 
       await page.goto(spanishPath(`${Route.Portfolio}/dondeteveo-com`));
       await expect(page).toHaveURL(/\/es\/portfolio\/dondeteveo-com\/?$/);
@@ -131,7 +125,7 @@ test.describe('Internationalization (i18n)', () => {
       });
     });
     /**
-     * Helper to open language switcher and click a language option.
+     * Helper to click the language link.
      * Handles both desktop and mobile viewports.
      */
     async function switchLanguage(
@@ -153,17 +147,8 @@ test.describe('Internationalization (i18n)', () => {
         );
         await langLink.click();
       } else {
-        // Desktop: click the language switcher button
-        const langSwitcher = page.locator('#lang-switcher-btn');
-        await langSwitcher.click();
-
-        // Wait for menu to be visible
-        const langMenu = page.locator('#lang-switcher-menu');
-        await expect(langMenu).toBeVisible();
-
-        // Click the language option
         const langLink = page.locator(
-          `#lang-switcher-menu a[data-lang="${targetLang}"]`
+          `#site-header ul.desktop a[data-lang="${targetLang}"]`
         );
         await langLink.click();
       }
@@ -182,7 +167,9 @@ test.describe('Internationalization (i18n)', () => {
         const mobileLangLink = page.locator('#mobile-menu a[data-lang="es"]');
         await expect(mobileLangLink).toBeVisible();
       } else {
-        const languageSwitcher = page.locator('#lang-switcher-btn');
+        const languageSwitcher = page.locator(
+          '#site-header ul.desktop a[data-lang="es"]'
+        );
         await expect(languageSwitcher).toBeVisible();
       }
     });
@@ -292,21 +279,21 @@ test.describe('Internationalization (i18n)', () => {
       });
       await page.goto(Route.Home);
 
-      // Check for English-specific content in h1 ("Hi, I'm Jose")
+      // Check for English-specific content in h1
       const h1 = page.locator('h1');
       await expect(h1).toBeVisible();
       const h1Text = await h1.textContent();
-      expect(h1Text).toContain("Hi, I'm");
+      expect(h1Text).toContain('How much CTO');
     });
 
     test('Spanish home page should show Spanish content', async ({ page }) => {
       await page.goto(spanishPath(Route.Home));
 
-      // Check for Spanish-specific content in h1 ("Hola, soy Jose")
+      // Check for Spanish-specific content in h1
       const h1 = page.locator('h1');
       await expect(h1).toBeVisible();
       const h1Text = await h1.textContent();
-      expect(h1Text).toContain('Hola, soy');
+      expect(h1Text).toContain('Cuánto CTO');
     });
 
     test('Spanish contact page should show Spanish form labels', async ({
@@ -417,7 +404,7 @@ test.describe('Internationalization (i18n)', () => {
     }) => {
       await page.goto(spanishPath(Route.About));
 
-      // Click logo - the link should be to /es
+      // Click logo - the link should be to /es/
       const logoLink = page
         .locator(`header a[href="${spanishPath(Route.Home)}"]`)
         .first();

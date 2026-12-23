@@ -1,684 +1,349 @@
 @import 'tailwindcss';
 
-/* Custom variant for light mode targeting */
-@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
-
 /* ============================================
-   JERNA DIGITAL DESIGN SYSTEM
+   PALETTES
+   The amount of CTO picked on the home page sets `data-eighths` on <html> and
+   repaints the site. A section can carry its own `data-eighths` too.
    ============================================ */
 
-/* Design Tokens - CSS Custom Properties */
-@theme {
-  /* ----------------------------------------
-     COLOR PALETTE
-     Dark mode base with green accents
-     ---------------------------------------- */
-
-  /* Background colors - Dark mode */
-  --color-background: #0a0a0b;
-  --color-background-elevated: #111113;
-  --color-background-subtle: #18181b;
-  --color-background-muted: #27272a;
-
-  /* Foreground/Text colors */
-  --color-foreground: #fafafa;
-  --color-foreground-muted: #a1a1aa;
-  --color-foreground-subtle: #71717a;
-
-  /* Primary - Green */
-  --color-primary: #22c55e;
-  --color-primary-light: #4ade80;
-  --color-primary-dark: #16a34a;
-  --color-primary-foreground: #0a0a0b;
-
-  /* Secondary - Slate */
-  --color-secondary: #64748b;
-  --color-secondary-light: #94a3b8;
-  --color-secondary-dark: #475569;
-
-  /* Accent colors for gradients */
-  --color-accent-orange: #22c55e;
-  --color-accent-coral: #16a34a;
-  --color-accent-pink: #0d9488;
-
-  /* Border colors */
-  --color-border: #27272a;
-  --color-border-subtle: #3f3f46;
-  --color-border-accent: rgba(34, 197, 94, 0.3);
-
-  /* Status colors */
-  --color-success: #22c55e;
-  --color-warning: #eab308;
-  --color-error: #ef4444;
-  --color-info: #3b82f6;
-
-  /* ----------------------------------------
-     TYPOGRAPHY
-     Geometric sans-serif with readable body
-     ---------------------------------------- */
-
-  /* Font families */
-  --font-sans:
-    'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-heading: 'DM Sans Variable', var(--font-sans);
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-  /* Font sizes - Fluid typography scale */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
-  --text-5xl: 3rem;
-  --text-6xl: 3.75rem;
-  --text-7xl: 4.5rem;
-
-  /* Line heights */
-  --leading-none: 1;
-  --leading-tight: 1.25;
-  --leading-snug: 1.375;
-  --leading-normal: 1.5;
-  --leading-relaxed: 1.625;
-  --leading-loose: 2;
-
-  /* Font weights */
-  --font-light: 300;
-  --font-normal: 400;
-  --font-medium: 500;
-  --font-semibold: 600;
-  --font-bold: 700;
-  --font-extrabold: 800;
-
-  /* Letter spacing */
-  --tracking-tighter: -0.05em;
-  --tracking-tight: -0.025em;
-  --tracking-normal: 0;
-  --tracking-wide: 0.025em;
-  --tracking-wider: 0.05em;
-
-  /* ----------------------------------------
-     SPACING & SIZING
-     ---------------------------------------- */
-
-  --spacing-0: 0;
-  --spacing-1: 0.25rem;
-  --spacing-2: 0.5rem;
-  --spacing-3: 0.75rem;
-  --spacing-4: 1rem;
-  --spacing-5: 1.25rem;
-  --spacing-6: 1.5rem;
-  --spacing-8: 2rem;
-  --spacing-10: 2.5rem;
-  --spacing-12: 3rem;
-  --spacing-16: 4rem;
-  --spacing-20: 5rem;
-  --spacing-24: 6rem;
-  --spacing-32: 8rem;
-
-  /* Container widths */
-  --container-sm: 640px;
-  --container-md: 768px;
-  --container-lg: 1024px;
-  --container-xl: 1280px;
-  --container-2xl: 1536px;
-
-  /* ----------------------------------------
-     EFFECTS
-     ---------------------------------------- */
-
-  /* Border radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
-  --radius-full: 9999px;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
-  --shadow-md:
-    0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -2px rgba(0, 0, 0, 0.5);
-  --shadow-lg:
-    0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.5);
-  --shadow-xl:
-    0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 20px rgba(34, 197, 94, 0.3);
-  --shadow-glow-lg: 0 0 40px rgba(34, 197, 94, 0.4);
-
-  /* ----------------------------------------
-     TRANSITIONS
-     ---------------------------------------- */
-
-  --duration-fast: 150ms;
-  --duration-normal: 200ms;
-  --duration-slow: 300ms;
-  --duration-slower: 500ms;
-
-  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
-
-  /* ----------------------------------------
-     Z-INDEX SCALE
-     ---------------------------------------- */
-
-  --z-base: 0;
-  --z-dropdown: 10;
-  --z-sticky: 20;
-  --z-fixed: 30;
-  --z-modal-backdrop: 40;
-  --z-modal: 50;
-  --z-popover: 60;
-  --z-tooltip: 70;
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffd02e;
 }
 
-/* ============================================
-   LIGHT MODE OVERRIDES
-   ============================================ */
+@property --pie {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0b7a43;
+}
+
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #06301b;
+}
+
+@property --fill {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: dark;
+}
 
 [data-theme='light'] {
-  /* Background colors - Light mode */
-  --color-background: #ffffff;
-  --color-background-elevated: #f9fafb;
-  --color-background-subtle: #f3f4f6;
-  --color-background-muted: #e5e7eb;
-
-  /* Foreground/Text colors - Light mode */
-  --color-foreground: #111827;
-  --color-foreground-muted: #4b5563;
-  --color-foreground-subtle: #6b7280;
-
-  /* Primary foreground needs to be light for contrast on primary buttons */
-  --color-primary-foreground: #ffffff;
-
-  /* Border colors - Light mode */
-  --color-border: #e5e7eb;
-  --color-border-subtle: #d1d5db;
-
-  /* Shadows - Lighter for light mode */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-  --shadow-lg:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-  --shadow-xl:
-    0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  color-scheme: light;
 }
 
-/* Theme transition - disabled during initial load to prevent FOUC */
-html:not(.no-transitions) {
-  transition:
-    background-color var(--duration-slow) var(--ease-default),
-    color var(--duration-slow) var(--ease-default);
+:root,
+[data-eighths='5'],
+[data-eighths='6'],
+[data-eighths='7'] {
+  --bg: light-dark(#ffd02e, #06251a);
+  --pie: light-dark(#0b7a43, #ffd02e);
+  --ink: light-dark(#06301b, #fbffe8);
 }
 
-html:not(.no-transitions) *,
-html:not(.no-transitions) *::before,
-html:not(.no-transitions) *::after {
-  transition:
-    background-color var(--duration-slow) var(--ease-default),
-    color var(--duration-slow) var(--ease-default),
-    border-color var(--duration-slow) var(--ease-default),
-    box-shadow var(--duration-slow) var(--ease-default);
+[data-eighths='0'] {
+  --bg: light-dark(#d9e2de, #18211f);
+  --pie: light-dark(#5d716a, #9db3ab);
+  --ink: light-dark(#1a2925, #e8f0ed);
+}
+
+[data-eighths='1'] {
+  --bg: light-dark(#b5dcff, #0a1440);
+  --pie: light-dark(#1339d6, #7db8ff);
+  --ink: light-dark(#0a1a55, #e4f0ff);
+}
+
+[data-eighths='2'] {
+  --bg: light-dark(#ffa45c, #331200);
+  --pie: light-dark(#7a1f00, #ff9a4d);
+  --ink: light-dark(#3a0f00, #ffeddf);
+}
+
+[data-eighths='3'],
+[data-eighths='4'] {
+  --bg: light-dark(#ffbdd4, #38040f);
+  --pie: light-dark(#d81f2a, #ff8fb5);
+  --ink: light-dark(#4d0613, #ffe6ee);
+}
+
+[data-eighths='8'] {
+  --bg: light-dark(#0b7a43, #0a4a2b);
+  --pie: light-dark(#ffd02e, #ffd02e);
+  --ink: light-dark(#fbffe8, #fbffe8);
+}
+
+/* A flipped section that stands out: ink in light mode, pie in dark mode.
+   Everything inside is drawn in --bg. */
+.inked {
+  --surface: light-dark(var(--ink), var(--pie));
+  --plate: color-mix(in srgb, var(--bg) 22%, transparent);
+  background: var(--surface);
+  color: var(--bg);
 }
 
 /* ============================================
-   BASE STYLES
+   TOKENS
+   Inline, so utilities follow the palette of the section they are used in
    ============================================ */
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-foreground-subtle: color-mix(in srgb, var(--ink) 72%, transparent);
+  --color-background-subtle: color-mix(in srgb, var(--ink) 9%, transparent);
+  --color-primary: var(--pie);
+
+  --font-sans:
+    'Gabarito Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --plate: color-mix(in srgb, var(--pie) 18%, transparent);
+  --spring: cubic-bezier(0.3, 1.8, 0.5, 1);
+  --settle: cubic-bezier(0.2, 0.9, 0.2, 1);
+  transition:
+    --bg 0.7s,
+    --pie 0.7s,
+    --ink 0.7s;
+}
+
+:root.no-transitions,
+:root.no-transitions * {
+  transition: none !important;
+}
+
+[data-eighths]:not(:root) {
+  --plate: color-mix(in srgb, var(--pie) 18%, transparent);
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+
+@view-transition {
+  navigation: auto;
 }
 
 html {
-  font-family: var(--font-sans);
-  color: var(--color-foreground);
-  background-color: var(--color-background);
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  min-height: 100vh;
-  line-height: var(--leading-normal);
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.375rem);
+  line-height: 1.4;
 }
 
-/* Headings use geometric font */
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  font-weight: var(--font-bold);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
+h3 {
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
-/* Focus styles */
-:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+h1 {
+  font-size: clamp(3rem, 7.6vw, 8.5rem);
+  line-height: 0.9;
 }
 
-/* Selection */
-::selection {
-  background-color: rgba(34, 197, 94, 0.3);
-  color: var(--color-foreground);
+h2 {
+  font-size: clamp(2.4rem, 5.6vw, 6rem);
 }
 
-/* Links */
-a {
-  color: inherit;
-  text-decoration: none;
+h3 {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
-/* Images */
+p {
+  text-wrap: pretty;
+}
+
+button {
+  cursor: pointer;
+}
+
 img,
-picture,
-video,
-canvas,
 svg {
   display: block;
   max-width: 100%;
 }
 
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--pie);
+  color: var(--bg);
+}
+
 /* ============================================
-   UTILITY CLASSES
+   SHARED PIECES
    ============================================ */
+
+.band {
+  padding: clamp(4.5rem, 9vw, 8.5rem) var(--gutter);
+}
+
+.page-top {
+  padding: clamp(8rem, 13vw, 12rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+}
+
+.lead {
+  max-width: 36rem;
+  font-size: 1.15em;
+  line-height: 1.35;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.85em 1.5em;
+  border-radius: 99px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  transition: transform 0.35s var(--spring);
+}
+
+.button:hover {
+  transform: scale(1.05) rotate(-1.5deg);
+}
+
+.button:focus-visible {
+  border-radius: 99px;
+}
+
+.inked .button {
+  background: var(--bg);
+  color: var(--surface);
+}
+
+.link {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+  transition: text-underline-offset 0.25s var(--settle);
+}
+
+.link:hover {
+  text-underline-offset: 10px;
+}
+
+/* A plate that fills up to --fill turns */
+.disc {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--pie) calc(var(--fill) * 1turn),
+    var(--plate) 0
+  );
+}
+
+.appear {
+  animation: appear 0.3s var(--settle);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
 
 .form-helper {
   display: none;
 }
 
-/* Gradient text */
-.text-gradient {
-  background: linear-gradient(
-    135deg,
-    var(--color-accent-orange),
-    var(--color-accent-coral),
-    var(--color-accent-pink)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Gradient backgrounds */
-.bg-gradient-primary {
-  background: linear-gradient(
-    135deg,
-    var(--color-accent-orange),
-    var(--color-accent-coral)
-  );
-}
-
-/* Primary CTA button effects */
-@keyframes cta-shimmer {
-  from {
-    transform: translateX(-140%) skewX(-18deg);
-  }
-  to {
-    transform: translateX(140%) skewX(-18deg);
-  }
-}
-
-.cta-primary {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  color: var(--color-primary-foreground);
-}
-
-[data-theme='light'] .cta-primary {
-  color: #ffffff;
-}
-
-.cta-primary::after {
-  content: '';
-  position: absolute;
-  inset: -120% -40%;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0) 45%,
-    rgba(255, 255, 255, 0.28) 50%,
-    rgba(255, 255, 255, 0) 55%,
-    transparent 65%
-  );
-  transform: translateX(-140%) skewX(-18deg);
-}
-
-.cta-primary > * {
-  position: relative;
-  z-index: 1;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .cta-primary:hover::after,
-  .cta-primary:focus-visible::after {
-    opacity: 1;
-    animation: cta-shimmer 850ms var(--ease-out) 1;
-  }
-}
-
-.bg-gradient-secondary {
-  background: linear-gradient(
-    135deg,
-    var(--color-accent-coral),
-    var(--color-accent-pink)
-  );
-}
-
-.bg-gradient-full {
-  background: linear-gradient(
-    135deg,
-    var(--color-accent-orange),
-    var(--color-accent-coral),
-    var(--color-accent-pink)
-  );
-}
-
-/* Glassmorphism */
-.glass {
-  background: rgba(17, 17, 19, 0.7);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--color-border);
-}
-
-[data-theme='light'] .glass {
-  background: rgba(255, 255, 255, 0.8);
-}
-
-/* Container utility */
-.container {
-  width: 100%;
-  max-width: var(--container-xl);
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: var(--spacing-4);
-  padding-right: var(--spacing-4);
-}
-
-@media (min-width: 640px) {
-  .container {
-    padding-left: var(--spacing-6);
-    padding-right: var(--spacing-6);
-  }
-}
-
-@media (min-width: 1024px) {
-  .container {
-    padding-left: var(--spacing-8);
-    padding-right: var(--spacing-8);
-  }
-}
-
-/* Section spacing */
-.section {
-  padding-top: var(--spacing-16);
-  padding-bottom: var(--spacing-16);
-}
-
-@media (min-width: 768px) {
-  .section {
-    padding-top: var(--spacing-24);
-    padding-bottom: var(--spacing-24);
-  }
-}
-
 /* ============================================
-   ANIMATIONS
-   ============================================ */
-
-/* Ambient floating animation */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* Slow rotation for decorative elements */
-@keyframes rotate-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-rotate-slow {
-  animation: rotate-slow 20s linear infinite;
-}
-
-/* Pulse glow effect */
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.05);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 4s ease-in-out infinite;
-}
-
-/* Gradient shift animation */
-@keyframes gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-shift 8s ease infinite;
-}
-
-/* Fade in up animation */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
-}
-
-/* Stagger children delays */
-.stagger-children > * {
-  opacity: 0;
-  animation: fade-in-up 0.6s ease-out forwards;
-}
-
-.stagger-children > *:nth-child(1) {
-  animation-delay: 0.1s;
-}
-.stagger-children > *:nth-child(2) {
-  animation-delay: 0.2s;
-}
-.stagger-children > *:nth-child(3) {
-  animation-delay: 0.3s;
-}
-.stagger-children > *:nth-child(4) {
-  animation-delay: 0.4s;
-}
-.stagger-children > *:nth-child(5) {
-  animation-delay: 0.5s;
-}
-
-/* ============================================
-   PROSE STYLES (portfolio detail pages)
+   PROSE (case studies)
    ============================================ */
 
 .prose {
-  max-width: 65ch;
-  color: var(--color-foreground-muted);
-  line-height: var(--leading-relaxed);
+  max-width: 40rem;
+  line-height: 1.55;
 }
 
 .prose h2 {
-  font-family: var(--font-heading);
-  font-weight: var(--font-bold);
-  font-size: var(--text-2xl);
-  color: var(--color-foreground);
-  margin-top: 2.5em;
-  margin-bottom: 0.75em;
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
+  margin: 2em 0 0.6em;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
 }
 
 .prose h3 {
-  font-family: var(--font-heading);
-  font-weight: var(--font-semibold);
-  font-size: var(--text-xl);
-  color: var(--color-foreground);
-  margin-top: 2em;
-  margin-bottom: 0.5em;
-  line-height: var(--leading-snug);
+  margin: 1.8em 0 0.5em;
 }
 
-.prose p {
-  margin-top: 1.25em;
-  margin-bottom: 1.25em;
+.prose :is(p, ul, ol) {
+  margin: 1.1em 0;
 }
 
-.prose ul,
-.prose ol {
-  margin-top: 1.25em;
-  margin-bottom: 1.25em;
-  padding-left: 1.5em;
+.prose :is(ul, ol) {
+  padding-left: 1.3em;
 }
 
 .prose ul {
-  list-style-type: disc;
+  list-style: disc;
 }
 
 .prose ol {
-  list-style-type: decimal;
+  list-style: decimal;
 }
 
 .prose li {
-  margin-top: 0.5em;
-  margin-bottom: 0.5em;
+  margin: 0.4em 0;
 }
 
 .prose li::marker {
-  color: var(--color-primary);
+  color: var(--pie);
 }
 
 .prose a {
-  color: var(--color-primary);
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(34, 197, 94, 0.3);
-  text-underline-offset: 2px;
-  transition: text-decoration-color var(--duration-fast) var(--ease-default);
-}
-
-.prose a:hover {
-  text-decoration-color: var(--color-primary);
-}
-
-.prose strong {
-  color: var(--color-foreground);
-  font-weight: var(--font-semibold);
-}
-
-.prose blockquote {
-  border-left: 3px solid var(--color-primary);
-  padding-left: 1em;
-  margin-top: 1.5em;
-  margin-bottom: 1.5em;
-  font-style: italic;
-  color: var(--color-foreground-subtle);
-}
-
-.prose code {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-  background-color: var(--color-background-subtle);
-  padding: 0.125em 0.375em;
-  border-radius: var(--radius-sm);
-}
-
-.prose pre {
-  background-color: var(--color-background-subtle);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1em 1.25em;
-  margin-top: 1.5em;
-  margin-bottom: 1.5em;
-  overflow-x: auto;
-}
-
-.prose pre code {
-  background: none;
-  padding: 0;
-  border-radius: 0;
-}
-
-.prose hr {
-  border: none;
-  border-top: 1px solid var(--color-border);
-  margin-top: 2em;
-  margin-bottom: 2em;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .prose > :first-child {
   margin-top: 0;
 }
 
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .cta-primary:hover::after,
-  .cta-primary:focus-visible::after {
-    opacity: 0 !important;
-    animation: none !important;
+    transition-delay: 0s !important;
   }
 }

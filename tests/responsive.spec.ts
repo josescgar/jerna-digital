@@ -18,8 +18,7 @@ test.describe('Responsive Design', () => {
     await expect(mobileMenuBtn).toBeVisible();
 
     // Desktop nav should be hidden
-    const desktopNav = page.locator('header ul.hidden.md\\:flex');
-    await expect(desktopNav).toHaveClass(/hidden/);
+    await expect(page.locator('header ul.desktop')).toBeHidden();
   });
 
   test('should toggle mobile menu on click', async ({ page }) => {
@@ -53,7 +52,7 @@ test.describe('Responsive Design', () => {
 
     // Mobile menu button should be hidden
     const mobileMenuBtn = page.locator('#mobile-menu-btn');
-    await expect(mobileMenuBtn).toHaveClass(/md:hidden/);
+    await expect(mobileMenuBtn).toBeHidden();
   });
 
   test('should render hero section responsively', async ({ page }) => {
@@ -73,14 +72,26 @@ test.describe('Responsive Design', () => {
     await expect(heroTitle).toBeVisible();
   });
 
-  test('should stack service cards on mobile', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 667 });
-    await page.goto(Route.Home);
-
-    // Scroll to services section
-    await page.locator('#services').scrollIntoViewIfNeeded();
-
-    const servicesGrid = page.locator('#services .grid');
-    await expect(servicesGrid).toBeVisible();
-  });
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    test(`no page should scroll sideways at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      for (const path of [
+        Route.Home,
+        Route.Services,
+        Route.About,
+        Route.Portfolio,
+        `${Route.Portfolio}/dondeteveo-com`,
+        Route.Contact,
+        Route.Privacy,
+      ]) {
+        await page.goto(path);
+        const overflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth
+        );
+        expect(overflow, path).toBe(0);
+      }
+    });
+  }
 });
