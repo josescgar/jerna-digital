@@ -181,6 +181,13 @@ Format: `type(scope): description`
 - `fix(header): correct mobile menu z-index`
 - `chore(deps): update astro to 5.1`
 
+### Planning and Issues
+
+- **Larger changes:** Agree a short plan with the user before writing code. Small fixes, copy changes and dependency updates don't need one
+- **Issues are the backlog:** Create one for work that is being put off. Work starting now doesn't need an issue; the pull request is the record
+- **Writing an issue:** Give the context, the expected result and one `type:*` label (`feature`, `fix`, `chore`, `docs`, `refactor`). Add `priority:high` if it is urgent
+- **Finishing an issue:** Put `Closes #N` in the pull request body
+
 ## Project Structure
 
 ```
@@ -433,58 +440,8 @@ node scripts/generate-brand-assets.ts   # reads src/assets/logo/
 
 ## Claude Skills
 
-Claude Code has custom skills (slash commands) available for this project:
+### `/make-release [version]`
 
-### `/create-issue <type> <title>`
+Publishes a GitHub release summarising everything merged to `main` since the last one. It suggests the version and asks for approval before publishing.
 
-Create standardized GitHub issues with proper templates and labels.
-
-**Arguments:**
-
-- `type`: One of `feature`, `fix`, `hotfix`, `chore`, `docs`, `refactor`
-- `title`: Brief description of the issue
-
-**Example:**
-
-```
-/create-issue feature Add dark mode toggle
-```
-
-**What it does:**
-
-- Asks clarifying questions based on issue type
-- Creates label if it doesn't exist
-- Generates structured issue body from template
-- Creates the issue with appropriate labels
-
-### `/make-release <pr-number>`
-
-Automate the release process following Semver conventions.
-
-**Arguments:**
-
-- `pr-number`: The pull request number to merge and release
-
-**Example:**
-
-```
-/make-release 42
-```
-
-**What it does:**
-
-1. **Validation**: Verifies PR is mergeable, extracts issue number and commits
-2. **Versioning**: Asks for release type (patch/minor/major), suggests version, confirms with user
-3. **Release**: Merges PR, generates changelog, creates GitHub release with tag
-4. **Cleanup**: Closes related issue, optionally deletes feature branch
-
-**Version bumping:**
-
-- Patch (v1.2.3 → v1.2.4): Bug fixes and minor changes
-- Minor (v1.2.3 → v1.3.0): New features, backwards compatible
-- Major (v1.2.3 → v2.0.0): Breaking changes
-
-**References:**
-
-- `.claude/skills/make-release/references/semver-guide.md` - Semantic versioning guide
-- `.claude/skills/make-release/references/changelog-template.md` - CHANGELOG formatting examples
+Merging already deploys the site, so release only when there is something worth announcing.
