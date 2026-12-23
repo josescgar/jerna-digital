@@ -40,6 +40,7 @@ Bespoke sections use scoped `<style>` blocks and the palette variables. Tailwind
 - `getLocalizedPath()` returns URLs with a trailing slash. GitHub Pages redirects the slashless form, so internal links and `hreflang` used to point at redirects and disagree with the canonical URL.
 - Every page has its own title and description, and a JSON-LD graph: business, person and website everywhere, plus breadcrumbs, FAQ and article where they apply.
 - All dial answers and links are in the HTML; the script only shows and hides them.
+- On phones the answer sits above the dial, and the dial shrinks so both fit on the first screen. Below the dial, the answer changed off screen.
 - There is a `404.html`, and one social image per language.
 
 ## Consequences

@@ -9,7 +9,7 @@ Every colour on the site comes from three variables:
 | Variable | Usage                                 |
 | -------- | ------------------------------------- |
 | `--bg`   | Page or section background            |
-| `--pie`  | Slices, plates, markers               |
+| `--pie`  | Slices, plates, markers, large titles |
 | `--ink`  | Text, buttons, the handle on the dial |
 
 `data-eighths` (on `<html>` or on a section) picks the palette, `data-theme` picks its light or dark version through `light-dark()`.
