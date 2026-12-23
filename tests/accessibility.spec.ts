@@ -122,14 +122,14 @@ test.describe('Accessibility', () => {
     await page.goto(Route.Contact);
 
     // Check that labels are properly associated
-    const nameLabel = page.locator('label[for="name"]');
-    const nameInput = page.locator('#name');
+    const emailLabel = page.locator('label[for="email"]');
+    const emailInput = page.locator('#email');
 
-    await expect(nameLabel).toBeVisible();
-    await expect(nameInput).toBeVisible();
+    await expect(emailLabel).toBeVisible();
+    await expect(emailInput).toBeVisible();
 
     // Clicking label should focus input
-    await nameLabel.click();
-    await expect(nameInput).toBeFocused();
+    await emailLabel.click();
+    await expect(emailInput).toBeFocused();
   });
 });

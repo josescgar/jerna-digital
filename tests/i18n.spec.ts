@@ -306,14 +306,12 @@ test.describe('Internationalization (i18n)', () => {
 
       // Check for Spanish form labels - use text content check
       const formLabels = await page.locator('label').allTextContents();
-      const hasNombre = formLabels.some((label) => label.includes('Nombre'));
       // Copy can vary; current translations use "Email".
       const hasCorreo = formLabels.some(
         (label) => label.includes('Email') || label.includes('Correo')
       );
       const hasMensaje = formLabels.some((label) => label.includes('Mensaje'));
 
-      expect(hasNombre).toBe(true);
       expect(hasCorreo).toBe(true);
       expect(hasMensaje).toBe(true);
     });

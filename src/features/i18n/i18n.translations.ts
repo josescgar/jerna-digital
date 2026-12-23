@@ -125,8 +125,6 @@ export interface TranslationStrings {
     privacy: string;
     privacyLink: string;
     form: {
-      name: string;
-      namePlaceholder: string;
       email: string;
       emailPlaceholder: string;
       message: string;
@@ -139,8 +137,6 @@ export interface TranslationStrings {
       errorSubtitle: string;
       tryAgain: string;
       validation: {
-        nameRequired: string;
-        nameMinLength: string;
         emailRequired: string;
         emailInvalid: string;
         messageRequired: string;
@@ -490,8 +486,6 @@ const translations: Record<Language, TranslationStrings> = {
         'I only use your details to reply to you. Web3Forms delivers the message to my inbox.',
       privacyLink: 'Privacy notice',
       form: {
-        name: 'Name',
-        namePlaceholder: 'Your name',
         email: 'Email',
         emailPlaceholder: 'you@company.com',
         message: 'Message',
@@ -505,8 +499,6 @@ const translations: Record<Language, TranslationStrings> = {
           'Please try again, or email me at jose.escobar.dev@gmail.com',
         tryAgain: 'Try again',
         validation: {
-          nameRequired: 'Name is required',
-          nameMinLength: 'Name must be at least 2 characters',
           emailRequired: 'Email is required',
           emailInvalid: 'Please enter a valid email address',
           messageRequired: 'Message is required',
@@ -903,8 +895,6 @@ const translations: Record<Language, TranslationStrings> = {
         'Solo uso tus datos para responderte. Web3Forms entrega el mensaje en mi correo.',
       privacyLink: 'Política de privacidad',
       form: {
-        name: 'Nombre',
-        namePlaceholder: 'Tu nombre',
         email: 'Email',
         emailPlaceholder: 'tu@empresa.com',
         message: 'Mensaje',
@@ -918,8 +908,6 @@ const translations: Record<Language, TranslationStrings> = {
           'Inténtalo de nuevo o escríbeme a jose.escobar.dev@gmail.com',
         tryAgain: 'Intentar de nuevo',
         validation: {
-          nameRequired: 'El nombre es obligatorio',
-          nameMinLength: 'El nombre debe tener al menos 2 caracteres',
           emailRequired: 'El email es obligatorio',
           emailInvalid: 'Introduce un email válido',
           messageRequired: 'El mensaje es obligatorio',

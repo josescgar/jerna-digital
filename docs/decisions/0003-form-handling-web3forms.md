@@ -8,7 +8,7 @@ Accepted
 
 The contact page needs a working form that:
 
-- Collects name, email, and message
+- Collects email and message (the name field was removed in December 2026 to ask for less data)
 - Sends submissions to the business owner
 - Works on a static site (no server-side code)
 - Has spam protection
@@ -51,7 +51,6 @@ const response = await fetch('https://api.web3forms.com/submit', {
   },
   body: JSON.stringify({
     access_key: process.env.PUBLIC_WEB3FORMS_ACCESS_KEY,
-    name: formData.name,
     email: formData.email,
     message: formData.message,
     subject: 'New contact from Jerna Digital',

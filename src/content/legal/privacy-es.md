@@ -4,7 +4,7 @@ lang: es
 updatedAt: 2026-12-23
 ---
 
-Esta web recoge lo mínimo posible. No usa cookies, ni analítica, ni publicidad. Los únicos datos personales que recibo son los que tú decides enviarme.
+Esta web recoge lo mínimo posible. No usa cookies, ni analítica, ni publicidad. Aparte de los datos técnicos que se explican más abajo, los únicos datos personales que recibo son los que tú decides enviarme.
 
 ## Quién es el responsable
 
@@ -12,9 +12,11 @@ Jose Escobar, que opera como Jerna Digital, es el responsable del tratamiento de
 
 ## Qué datos recojo y para qué
 
-**Cuando me escribes.** El formulario de contacto pide tu nombre, tu email y un mensaje. Si me escribes directamente por email, recibo lo que incluyas. Lo uso para responderte y, si seguimos adelante, para preparar el trabajo.
+**Cuando me escribes.** El formulario de contacto pide tu email y un mensaje. Si me escribes directamente por email, recibo lo que incluyas. Lo uso para responderte y, si seguimos adelante, para preparar el trabajo.
 
-La base jurídica es el artículo 6.1.b del RGPD cuando preguntas por trabajar juntos (medidas precontractuales a petición tuya), y mi interés legítimo en responderte (artículo 6.1.f) en los demás casos. No estás obligado a darme ningún dato, pero sin nombre, email y mensaje no puedo responderte a través del formulario.
+Cuando usas el formulario, Web3Forms puede registrar también tu dirección IP, el tipo de navegador, la hora y la dirección de la página de la que vienes. Sirve para entregar el mensaje, resolver problemas y frenar el spam, que es mi interés legítimo (artículo 6.1.f).
+
+Para tu mensaje, la base jurídica es el artículo 6.1.b del RGPD cuando preguntas por trabajar juntos (medidas precontractuales a petición tuya), y mi interés legítimo en responderte (artículo 6.1.f) en los demás casos. No estás obligado a darme ningún dato, pero sin email y mensaje no puedo responderte a través del formulario.
 
 No envío newsletters, no vendo ni cedo tus datos con fines comerciales y no tomo decisiones automatizadas sobre ti.
 
@@ -22,7 +24,7 @@ No envío newsletters, no vendo ni cedo tus datos con fines comerciales y no tom
 
 ## Quién más trata tus datos
 
-- **Web3Forms**, de la empresa Web3Creative, en India, recibe el formulario y lo reenvía a mi correo. Actúa como encargado del tratamiento según su [acuerdo de tratamiento de datos](https://web3forms.com/dpa) y conserva los envíos hasta tres años.
+- **Web3Forms**, de la empresa Web3Creative, en India, recibe el formulario, lo guarda y lo reenvía a mi correo. Actúa como encargado del tratamiento según su [acuerdo de tratamiento de datos](https://web3forms.com/dpa), donde figuran los proveedores que utiliza. Dos de ellos, CleanTalk y Akismet, reciben tu dirección IP y tu email para filtrar el spam. Los envíos caducan a los tres años, y los marcados como spam, a los 30 días. El borrado puede tardar unos días más.
 - **Google** presta el servicio de Gmail en el que recibo tu mensaje.
 - **GitHub** aloja la web, tal y como explica en su [declaración de privacidad](https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement).
 
