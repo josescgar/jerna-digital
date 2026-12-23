@@ -1,0 +1,25 @@
+---
+import LegalDocument from '@/components/sections/LegalDocument.astro';
+import { Route } from '@/features/common/routes.utils';
+import {
+  getTranslations,
+  type Language,
+} from '@/features/i18n/i18n.translations';
+import { getLangPaths } from '@/features/i18n/i18n.utils';
+
+export const getStaticPaths = getLangPaths;
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+
+<LegalDocument
+  lang={lang}
+  document="legal-notice"
+  route={Route.LegalNotice}
+  seo={t.seo.legalNotice}
+/>

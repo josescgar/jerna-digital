@@ -1,0 +1,71 @@
+---
+import { getEntry, render } from 'astro:content';
+import type { Route } from '@/features/common/routes.utils';
+import {
+  getTranslations,
+  type Language,
+} from '@/features/i18n/i18n.translations';
+import { getBreadcrumbs } from '@/features/seo/structured-data.utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  lang: Language;
+  /** File name in `src/content/legal/`, without the language */
+  document: string;
+  route: Route;
+  seo: { title: string; description: string; ogTitle: string };
+}
+
+const { lang, document, route, seo } = Astro.props;
+const t = getTranslations(lang);
+
+const notice = await getEntry('legal', `${document}-${lang}`);
+if (!notice) throw new Error(`Missing ${document} for ${lang}`);
+const { title, updatedAt } = notice.data;
+const { Content } = await render(notice);
+---
+
+<BaseLayout
+  lang={lang}
+  {...seo}
+  structuredData={[getBreadcrumbs(lang, [{ name: title, path: route }])]}
+>
+  <section class="page-top">
+    <h1>{title}</h1>
+    <p>
+      {t.footer.updated}
+      <time datetime={updatedAt.toISOString().slice(0, 10)}>
+        {updatedAt.toLocaleDateString(lang, {
+          dateStyle: 'long',
+          timeZone: 'UTC',
+        })}
+      </time>
+    </p>
+  </section>
+
+  <div class="notice">
+    <div class="prose">
+      <Content />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  h1 {
+    max-width: 12ch;
+    font-size: clamp(2.6rem, 6.2vw, 7rem);
+  }
+
+  .page-top p {
+    margin-top: 1.5rem;
+    font-weight: 600;
+  }
+
+  .notice {
+    padding: 0 var(--gutter) clamp(3rem, 6vw, 6rem);
+  }
+
+  .prose {
+    overflow-wrap: break-word;
+  }
+</style>

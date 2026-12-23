@@ -22,7 +22,7 @@ test.describe('Contact Form', () => {
 
   test('should display the contact form', async ({ page }) => {
     await expect(page.locator('form')).toBeVisible();
-    await expect(page.locator('input[name="name"]')).toBeVisible();
+    await expect(page.locator('input[name="name"]')).toHaveCount(0);
     await expect(page.locator('input[name="email"]')).toBeVisible();
     await expect(page.locator('textarea[name="message"]')).toBeVisible();
     await expect(page.locator('button[type="submit"]')).toBeVisible();
@@ -31,13 +31,11 @@ test.describe('Contact Form', () => {
   test('should show validation errors for empty fields', async ({ page }) => {
     await page.click('button[type="submit"]');
 
-    await expect(page.locator('text=Name is required')).toBeVisible();
     await expect(page.locator('text=Email is required')).toBeVisible();
     await expect(page.locator('text=Message is required')).toBeVisible();
   });
 
   test('should show error for invalid email', async ({ page }) => {
-    await page.fill('input[name="name"]', 'Test User');
     await page.fill('input[name="email"]', 'invalid-email');
     await page.fill('textarea[name="message"]', 'This is a test message');
     await page
@@ -52,27 +50,46 @@ test.describe('Contact Form', () => {
   test('should clear error when user starts typing', async ({ page }) => {
     // Trigger validation error
     await page.click('button[type="submit"]');
-    await expect(page.locator('text=Name is required')).toBeVisible();
+    await expect(page.locator('text=Email is required')).toBeVisible();
 
     // Start typing
-    await page.fill('input[name="name"]', 'J');
+    await page.fill('input[name="email"]', 'j');
 
     // Error should be cleared
-    await expect(page.locator('text=Name is required')).not.toBeVisible();
+    await expect(page.locator('text=Email is required')).not.toBeVisible();
   });
 
   test('should have accessible form labels', async ({ page }) => {
-    const nameInput = page.locator('input[name="name"]');
     const emailInput = page.locator('input[name="email"]');
     const messageInput = page.locator('textarea[name="message"]');
 
     // Check that inputs have associated labels
-    await expect(nameInput).toHaveAttribute('id', 'name');
     await expect(emailInput).toHaveAttribute('id', 'email');
     await expect(messageInput).toHaveAttribute('id', 'message');
 
-    await expect(page.locator('label[for="name"]')).toBeVisible();
     await expect(page.locator('label[for="email"]')).toBeVisible();
     await expect(page.locator('label[for="message"]')).toBeVisible();
+  });
+
+  test('should send only the email and message', async ({ page }) => {
+    let sent: Record<string, string> = {};
+    await page.route('https://api.web3forms.com/submit', async (route) => {
+      sent = route.request().postDataJSON() as Record<string, string>;
+      await route.fulfill({ json: { success: true } });
+    });
+
+    await page.fill('input[name="email"]', 'test@example.com');
+    await page.fill('textarea[name="message"]', 'This is a test message');
+    await page.click('button[type="submit"]');
+
+    await expect(page.getByRole('status')).toContainText('Message sent.');
+    expect(Object.keys(sent).sort()).toEqual([
+      'access_key',
+      'email',
+      'from_name',
+      'message',
+      'subject',
+    ]);
+    await expect(page.locator('input[name="email"]')).toHaveValue('');
   });
 });

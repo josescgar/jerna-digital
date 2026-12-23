@@ -172,4 +172,20 @@ test.describe('Navigation', () => {
       await expect(page.locator('h1')).toContainText('Dondeteveo');
     });
   });
+
+  for (const { home, legalNotice, title } of [
+    { home: Route.Home, legalNotice: Route.LegalNotice, title: 'Legal notice' },
+    {
+      home: spanishPath(Route.Home),
+      legalNotice: spanishPath(Route.LegalNotice),
+      title: 'Aviso legal',
+    },
+  ]) {
+    test(`footer should link to "${title}"`, async ({ page }) => {
+      await page.goto(home);
+      await page.click(`footer a[href="${href(legalNotice)}"]`);
+      await expect(page).toHaveURL(new RegExp(`${legalNotice}/?$`));
+      await expect(page.locator('h1')).toHaveText(title);
+    });
+  }
 });

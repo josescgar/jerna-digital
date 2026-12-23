@@ -125,8 +125,6 @@ export interface TranslationStrings {
     privacy: string;
     privacyLink: string;
     form: {
-      name: string;
-      namePlaceholder: string;
       email: string;
       emailPlaceholder: string;
       message: string;
@@ -139,8 +137,6 @@ export interface TranslationStrings {
       errorSubtitle: string;
       tryAgain: string;
       validation: {
-        nameRequired: string;
-        nameMinLength: string;
         emailRequired: string;
         emailInvalid: string;
         messageRequired: string;
@@ -150,10 +146,21 @@ export interface TranslationStrings {
   };
   call: { title: string; body: string; cta: string };
   notFound: { title: string; body: string; link: string };
-  footer: { copyright: string; privacy: string; updated: string };
+  footer: {
+    copyright: string;
+    privacy: string;
+    legalNotice: string;
+    updated: string;
+  };
   themeSwitcher: { toggleTheme: string; light: string; dark: string };
   seo: Record<
-    'home' | 'about' | 'services' | 'contact' | 'portfolio' | 'privacy',
+    | 'home'
+    | 'about'
+    | 'services'
+    | 'contact'
+    | 'portfolio'
+    | 'privacy'
+    | 'legalNotice',
     PageSeo
   >;
 }
@@ -479,8 +486,6 @@ const translations: Record<Language, TranslationStrings> = {
         'I only use your details to reply to you. Web3Forms delivers the message to my inbox.',
       privacyLink: 'Privacy notice',
       form: {
-        name: 'Name',
-        namePlaceholder: 'Your name',
         email: 'Email',
         emailPlaceholder: 'you@company.com',
         message: 'Message',
@@ -494,8 +499,6 @@ const translations: Record<Language, TranslationStrings> = {
           'Please try again, or email me at jose.escobar.dev@gmail.com',
         tryAgain: 'Try again',
         validation: {
-          nameRequired: 'Name is required',
-          nameMinLength: 'Name must be at least 2 characters',
           emailRequired: 'Email is required',
           emailInvalid: 'Please enter a valid email address',
           messageRequired: 'Message is required',
@@ -516,6 +519,7 @@ const translations: Record<Language, TranslationStrings> = {
     footer: {
       copyright: '© {year} Jerna Digital',
       privacy: 'Privacy',
+      legalNotice: 'Legal notice',
       updated: 'Last updated',
     },
     themeSwitcher: {
@@ -559,6 +563,12 @@ const translations: Record<Language, TranslationStrings> = {
         description:
           'What Jerna Digital does with your data: no cookies, no analytics, and contact details used only to reply to you. Your rights and how to use them.',
         ogTitle: 'Privacy notice: how Jerna Digital uses your data',
+      },
+      legalNotice: {
+        title: 'Legal notice',
+        description:
+          'Who runs jerna.digital, what the site is for, how you can use its content, and which law applies. Written in plain language.',
+        ogTitle: 'Legal notice: who is behind Jerna Digital',
       },
     },
   },
@@ -885,8 +895,6 @@ const translations: Record<Language, TranslationStrings> = {
         'Solo uso tus datos para responderte. Web3Forms entrega el mensaje en mi correo.',
       privacyLink: 'Política de privacidad',
       form: {
-        name: 'Nombre',
-        namePlaceholder: 'Tu nombre',
         email: 'Email',
         emailPlaceholder: 'tu@empresa.com',
         message: 'Mensaje',
@@ -900,8 +908,6 @@ const translations: Record<Language, TranslationStrings> = {
           'Inténtalo de nuevo o escríbeme a jose.escobar.dev@gmail.com',
         tryAgain: 'Intentar de nuevo',
         validation: {
-          nameRequired: 'El nombre es obligatorio',
-          nameMinLength: 'El nombre debe tener al menos 2 caracteres',
           emailRequired: 'El email es obligatorio',
           emailInvalid: 'Introduce un email válido',
           messageRequired: 'El mensaje es obligatorio',
@@ -922,6 +928,7 @@ const translations: Record<Language, TranslationStrings> = {
     footer: {
       copyright: '© {year} Jerna Digital',
       privacy: 'Privacidad',
+      legalNotice: 'Aviso legal',
       updated: 'Última actualización:',
     },
     themeSwitcher: {
@@ -965,6 +972,12 @@ const translations: Record<Language, TranslationStrings> = {
         description:
           'Qué hace Jerna Digital con tus datos: sin cookies ni analítica, y tu contacto solo se usa para responderte. Tus derechos y cómo ejercerlos.',
         ogTitle: 'Política de privacidad: tus datos en Jerna Digital',
+      },
+      legalNotice: {
+        title: 'Aviso legal',
+        description:
+          'Quién está detrás de jerna.digital, para qué sirve la web, cómo puedes usar su contenido y qué ley se aplica. Explicado con claridad.',
+        ogTitle: 'Aviso legal: quién está detrás de Jerna Digital',
       },
     },
   },

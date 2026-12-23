@@ -1,13 +1,11 @@
 ---
-import { getCollection, render } from 'astro:content';
+import LegalDocument from '@/components/sections/LegalDocument.astro';
 import { Route } from '@/features/common/routes.utils';
 import {
   getTranslations,
   type Language,
 } from '@/features/i18n/i18n.translations';
 import { getLangPaths } from '@/features/i18n/i18n.utils';
-import { getBreadcrumbs } from '@/features/seo/structured-data.utils';
-import BaseLayout from '@/layouts/BaseLayout.astro';
 
 export const getStaticPaths = getLangPaths;
 
@@ -17,56 +15,11 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang);
-
-const [notice] = await getCollection('legal', ({ data }) => data.lang === lang);
-if (!notice) throw new Error(`Missing privacy notice for ${lang}`);
-const { title, updatedAt } = notice.data;
-const { Content } = await render(notice);
 ---
 
-<BaseLayout
+<LegalDocument
   lang={lang}
-  {...t.seo.privacy}
-  structuredData={[
-    getBreadcrumbs(lang, [{ name: title, path: Route.Privacy }]),
-  ]}
->
-  <section class="page-top">
-    <h1>{title}</h1>
-    <p>
-      {t.footer.updated}
-      <time datetime={updatedAt.toISOString().slice(0, 10)}>
-        {updatedAt.toLocaleDateString(lang, {
-          dateStyle: 'long',
-          timeZone: 'UTC',
-        })}
-      </time>
-    </p>
-  </section>
-
-  <div class="notice">
-    <div class="prose">
-      <Content />
-    </div>
-  </div>
-</BaseLayout>
-
-<style>
-  h1 {
-    max-width: 12ch;
-    font-size: clamp(2.6rem, 6.2vw, 7rem);
-  }
-
-  .page-top p {
-    margin-top: 1.5rem;
-    font-weight: 600;
-  }
-
-  .notice {
-    padding: 0 var(--gutter) clamp(3rem, 6vw, 6rem);
-  }
-
-  .prose {
-    overflow-wrap: break-word;
-  }
-</style>
+  document="privacy"
+  route={Route.Privacy}
+  seo={t.seo.privacy}
+/>

@@ -11,13 +11,11 @@ import { Label } from '@/components/ui/Label';
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
 
 interface FormData {
-  name: string;
   email: string;
   message: string;
 }
 
 interface FormErrors {
-  name?: string;
   email?: string;
   message?: string;
 }
@@ -26,8 +24,6 @@ interface FormErrors {
  * Translations for the contact form
  */
 export interface ContactFormTranslations {
-  name: string;
-  namePlaceholder: string;
   email: string;
   emailPlaceholder: string;
   message: string;
@@ -40,8 +36,6 @@ export interface ContactFormTranslations {
   errorSubtitle: string;
   tryAgain: string;
   validation: {
-    nameRequired: string;
-    nameMinLength: string;
     emailRequired: string;
     emailInvalid: string;
     messageRequired: string;
@@ -77,7 +71,6 @@ export default function ContactForm({
   translations: t,
 }: ContactFormProps): React.ReactElement {
   const [formData, setFormData] = useState<FormData>({
-    name: '',
     email: '',
     message: '',
   });
@@ -90,12 +83,6 @@ export default function ContactForm({
    */
   function validateForm(): FormErrors {
     const newErrors: FormErrors = {};
-
-    if (!formData.name.trim()) {
-      newErrors.name = t.validation.nameRequired;
-    } else if (formData.name.trim().length < 2) {
-      newErrors.name = t.validation.nameMinLength;
-    }
 
     if (!formData.email.trim()) {
       newErrors.email = t.validation.emailRequired;
@@ -160,10 +147,9 @@ export default function ContactForm({
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          name: formData.name,
           email: formData.email,
           message: formData.message,
-          subject: `New contact from ${formData.name} via Jerna Digital`,
+          subject: `New message from ${formData.email} via Jerna Digital`,
           from_name: 'Jerna Digital Contact Form',
         }),
       });
@@ -172,7 +158,7 @@ export default function ContactForm({
 
       if (result.success) {
         setStatus('success');
-        setFormData({ name: '', email: '', message: '' });
+        setFormData({ email: '', message: '' });
         setWebsite('');
       } else {
         setStatus('error');
@@ -188,30 +174,6 @@ export default function ContactForm({
       className="space-y-6"
       noValidate
     >
-      {/* Name field */}
-      <div className="space-y-2">
-        <Label htmlFor="name" required>
-          {t.name}
-        </Label>
-        <Input
-          id="name"
-          name="name"
-          type="text"
-          placeholder={t.namePlaceholder}
-          value={formData.name}
-          onChange={handleChange}
-          error={!!errors.name}
-          disabled={status === 'submitting'}
-          autoComplete="name"
-          aria-describedby={errors.name ? 'name-error' : undefined}
-        />
-        {errors.name && (
-          <p id="name-error" className="appear font-bold" role="alert">
-            {errors.name}
-          </p>
-        )}
-      </div>
-
       {/* Email field */}
       <div className="space-y-2">
         <Label htmlFor="email" required>

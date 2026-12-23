@@ -90,7 +90,7 @@ src/
 │   ├── sections/     # Page sections
 │   └── interactive/  # React islands
 ├── content/
-│   ├── legal/        # Privacy notice
+│   ├── legal/        # Privacy and legal notices
 │   └── portfolio/    # MDX portfolio entries
 ├── layouts/          # Base layout with SEO
 ├── pages/            # Astro pages (i18n)

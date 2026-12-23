@@ -159,6 +159,7 @@ test.describe('SEO', () => {
         '',
         'about/',
         'contact/',
+        'legal-notice/',
         'portfolio/',
         'portfolio/dondeteveo-com/',
         'privacy/',
@@ -321,6 +322,7 @@ test.describe('SEO', () => {
       { path: Route.Contact, name: 'contact' },
       { path: Route.Portfolio, name: 'portfolio' },
       { path: Route.Privacy, name: 'privacy' },
+      { path: Route.LegalNotice, name: 'legal notice' },
     ];
 
     const esPages = [
@@ -330,6 +332,7 @@ test.describe('SEO', () => {
       { path: spanishPath(Route.Contact), name: 'contact (es)' },
       { path: spanishPath(Route.Portfolio), name: 'portfolio (es)' },
       { path: spanishPath(Route.Privacy), name: 'privacy (es)' },
+      { path: spanishPath(Route.LegalNotice), name: 'legal notice (es)' },
     ];
 
     const portfolioDetailPages = [
