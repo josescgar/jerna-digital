@@ -136,6 +136,8 @@ The site is deployed to GitHub Pages via GitHub Actions:
 2. After CI passes, the deploy workflow builds the site
 3. Site is deployed to GitHub Pages
 
+A newer push cancels the older CI run for the same pull request or for `main`. If `main`'s run is cancelled, those changes deploy once the newer run passes. Only a newer deploy can replace one in progress; a cancelled or failed CI run cannot.
+
 `PUBLIC_WEB3FORMS_ACCESS_KEY` must be configured in the `github-pages` environment secrets so it is available during the deploy build job.
 
 Manual deployment is available via the Actions tab (`workflow_dispatch`), bypassing CI.

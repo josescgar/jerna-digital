@@ -13,7 +13,11 @@ permissions:
   id-token: write
 
 concurrency:
-  group: 'pages'
+  # Runs that will not deploy get their own group so they cannot cancel an active deploy.
+  group: >-
+    ${{ (github.event_name == 'workflow_dispatch' ||
+    github.event.workflow_run.conclusion == 'success')
+    && 'pages' || format('pages-skipped-{0}', github.run_id) }}
   cancel-in-progress: true
 
 jobs:
