@@ -38,6 +38,9 @@ const links = [
   <p>
     {t.footer.copyright.replace('{year}', String(new Date().getFullYear()))}
     <a href={getLocalizedPath(lang, Route.Privacy)}>{t.footer.privacy}</a>
+    <a href={getLocalizedPath(lang, Route.LegalNotice)}>
+      {t.footer.legalNotice}
+    </a>
   </p>
 </footer>
 

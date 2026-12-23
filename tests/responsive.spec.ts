@@ -83,6 +83,7 @@ test.describe('Responsive Design', () => {
         `${Route.Portfolio}/dondeteveo-com`,
         Route.Contact,
         Route.Privacy,
+        Route.LegalNotice,
       ]) {
         await page.goto(path);
         const overflow = await page.evaluate(

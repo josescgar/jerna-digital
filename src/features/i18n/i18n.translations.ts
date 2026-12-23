@@ -150,10 +150,21 @@ export interface TranslationStrings {
   };
   call: { title: string; body: string; cta: string };
   notFound: { title: string; body: string; link: string };
-  footer: { copyright: string; privacy: string; updated: string };
+  footer: {
+    copyright: string;
+    privacy: string;
+    legalNotice: string;
+    updated: string;
+  };
   themeSwitcher: { toggleTheme: string; light: string; dark: string };
   seo: Record<
-    'home' | 'about' | 'services' | 'contact' | 'portfolio' | 'privacy',
+    | 'home'
+    | 'about'
+    | 'services'
+    | 'contact'
+    | 'portfolio'
+    | 'privacy'
+    | 'legalNotice',
     PageSeo
   >;
 }
@@ -516,6 +527,7 @@ const translations: Record<Language, TranslationStrings> = {
     footer: {
       copyright: '© {year} Jerna Digital',
       privacy: 'Privacy',
+      legalNotice: 'Legal notice',
       updated: 'Last updated',
     },
     themeSwitcher: {
@@ -559,6 +571,12 @@ const translations: Record<Language, TranslationStrings> = {
         description:
           'What Jerna Digital does with your data: no cookies, no analytics, and contact details used only to reply to you. Your rights and how to use them.',
         ogTitle: 'Privacy notice: how Jerna Digital uses your data',
+      },
+      legalNotice: {
+        title: 'Legal notice',
+        description:
+          'Who runs jerna.digital, what the site is for, how you can use its content, and which law applies. Written in plain language.',
+        ogTitle: 'Legal notice: who is behind Jerna Digital',
       },
     },
   },
@@ -922,6 +940,7 @@ const translations: Record<Language, TranslationStrings> = {
     footer: {
       copyright: '© {year} Jerna Digital',
       privacy: 'Privacidad',
+      legalNotice: 'Aviso legal',
       updated: 'Última actualización:',
     },
     themeSwitcher: {
@@ -965,6 +984,12 @@ const translations: Record<Language, TranslationStrings> = {
         description:
           'Qué hace Jerna Digital con tus datos: sin cookies ni analítica, y tu contacto solo se usa para responderte. Tus derechos y cómo ejercerlos.',
         ogTitle: 'Política de privacidad: tus datos en Jerna Digital',
+      },
+      legalNotice: {
+        title: 'Aviso legal',
+        description:
+          'Quién está detrás de jerna.digital, para qué sirve la web, cómo puedes usar su contenido y qué ley se aplica. Explicado con claridad.',
+        ogTitle: 'Aviso legal: quién está detrás de Jerna Digital',
       },
     },
   },

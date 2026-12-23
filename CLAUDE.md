@@ -189,10 +189,10 @@ src/
 │   ├── ui/           # shadcn/ui style form components, theme toggle
 │   ├── fraction/     # The dial, pies and the half-hour clock
 │   ├── layout/       # Header, Footer, Logo (Astro components)
-│   ├── sections/     # Page sections (Hero, Ai, CareerPlates, WorkFeature, Call)
+│   ├── sections/     # Page sections (Hero, Ai, CareerPlates, WorkFeature, Call, LegalDocument)
 │   └── interactive/  # React islands (ContactForm)
 ├── content/
-│   ├── legal/        # Privacy notice (bilingual)
+│   ├── legal/        # Privacy and legal notices (bilingual)
 │   ├── portfolio/    # MDX portfolio entries (bilingual)
 │   └── config/       # Site configuration
 ├── layouts/          # BaseLayout.astro (main layout with SEO)
@@ -204,6 +204,7 @@ src/
 │       ├── services.astro
 │       ├── contact.astro
 │       ├── privacy.astro
+│       ├── legal-notice.astro
 │       └── portfolio/
 │           ├── index.astro
 │           └── [slug].astro
