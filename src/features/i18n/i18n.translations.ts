@@ -287,7 +287,7 @@ const translations: Record<Language, TranslationStrings> = {
           summary:
             'The technical co-founder you don’t have yet: strategy, architecture, investor questions.',
           description:
-            'I set the technical direction with you, and I’m on your side of the table with investors, vendors and candidates.',
+            'You get the technical options in business terms: what each one costs, what it risks and what it makes possible. We decide together, and I’m on your side of the table with investors, vendors and candidates.',
           includes: [
             'Technical strategy and roadmap',
             'The architecture decisions that are hard to undo',
@@ -296,7 +296,7 @@ const translations: Record<Language, TranslationStrings> = {
             'A plan for where AI helps, in the team and in the product',
           ],
           goodWhen: [
-            'You’re a founder without a technical background',
+            'You’re not technical, and you approve technical work on trust',
             'You’re between pre-seed and Series A with no CTO',
             'You’re preparing for the next round',
             'Your team needs senior direction, but not five days a week',
@@ -445,7 +445,7 @@ const translations: Record<Language, TranslationStrings> = {
         {
           title: 'Straight talk',
           description:
-            'Founders, investors and developers all get a clear answer, in words they can use.',
+            'You’ll know what a technical decision costs, what you gain and what happens if you wait. Your developers will know why it matters to the business.',
         },
         {
           title: 'I hand everything over',
@@ -694,7 +694,7 @@ const translations: Record<Language, TranslationStrings> = {
           summary:
             'El cofundador técnico que aún no tienes: estrategia, arquitectura y preguntas de inversores.',
           description:
-            'Marco contigo la dirección técnica y estoy de tu parte ante inversores, proveedores y candidatos.',
+            'Te planteo las opciones técnicas en términos de negocio: qué cuesta cada una, qué riesgo tiene y qué te permite hacer. Decidimos juntos, y estoy de tu parte ante inversores, proveedores y candidatos.',
           includes: [
             'Estrategia técnica y roadmap',
             'Las decisiones de arquitectura difíciles de deshacer',
@@ -703,7 +703,7 @@ const translations: Record<Language, TranslationStrings> = {
             'Un plan de dónde ayuda la IA, en el equipo y en el producto',
           ],
           goodWhen: [
-            'Has fundado una empresa y no tienes perfil técnico',
+            'No tienes perfil técnico y apruebas decisiones técnicas a ciegas',
             'Estás entre pre-seed y Serie A y no tienes CTO',
             'Estás preparando la próxima ronda',
             'Tu equipo necesita dirección sénior, pero no cinco días a la semana',
@@ -853,7 +853,7 @@ const translations: Record<Language, TranslationStrings> = {
         {
           title: 'Hablo claro',
           description:
-            'Fundadores, inversores y desarrolladores reciben una respuesta clara, en palabras que les sirven.',
+            'Sabrás qué cuesta una decisión técnica, qué ganas con ella y qué pasa si esperas. Y tus desarrolladores sabrán por qué le importa al negocio.',
         },
         {
           title: 'Lo dejo todo en tus manos',
