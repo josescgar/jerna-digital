@@ -99,6 +99,52 @@ test.describe('Fraction dial', () => {
   });
 });
 
+test.describe('Fraction dial on a phone', () => {
+  for (const [width, height] of [
+    [360, 640],
+    [390, 664],
+    [412, 783],
+  ] as const) {
+    for (const [lang, path] of [
+      ['en', Route.Home],
+      ['es', spanishPath(Route.Home)],
+    ] as const) {
+      test(`every answer shows with the dial at ${width}x${height} (${lang})`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.addInitScript(
+          (value) => localStorage.setItem('jerna-lang', value),
+          lang
+        );
+        await page.goto(path);
+
+        const plate = page.locator('[data-dial] .plate');
+        const start = (await plate.boundingBox())!;
+        await dial(page).press('Home');
+
+        for (let eighths = 0; eighths <= 8; eighths++) {
+          await expect(dial(page)).toHaveAttribute(
+            'aria-valuenow',
+            String(eighths)
+          );
+          const text = page.locator('[data-answer]:visible');
+          await expect(text).toBeInViewport({ ratio: 1 });
+          await expect(plate).toBeInViewport({ ratio: 1 });
+
+          const answerBox = (await text.boundingBox())!;
+          const plateBox = (await plate.boundingBox())!;
+          expect(answerBox.y + answerBox.height).toBeLessThan(plateBox.y);
+          expect(plateBox.y, 'the dial stays put').toBeCloseTo(start.y, 0);
+          await dial(page).press('ArrowRight');
+        }
+        expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      });
+    }
+  }
+});
+
 test.describe('Palettes', () => {
   /** WCAG contrast of two sRGB colours. */
   function contrast(a: number[], b: number[]): number {
