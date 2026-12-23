@@ -44,8 +44,6 @@ La web recuerda tres preferencias de visualización en tu propio dispositivo: el
 
 Puedes pedirme acceder a tus datos, rectificarlos, suprimirlos o recibirlos para llevarlos a otro sitio, así como limitar su uso u oponerte a él. Escribe a la dirección de arriba. Es gratis y te responderé en el plazo de un mes.
 
-Si crees que no he tratado bien tus datos, puedes reclamar ante la [Agencia Española de Protección de Datos](https://www.aepd.es) o ante la autoridad de tu país.
-
 ## Cambios
 
 Si esta política cambia, la nueva versión estará aquí con su nueva fecha.

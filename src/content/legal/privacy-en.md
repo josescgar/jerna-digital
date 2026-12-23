@@ -44,8 +44,6 @@ The site remembers three display preferences on your own device: your language, 
 
 You can ask me to see, correct, delete or move your data, to restrict how I use it, or to stop using it. Write to the address above. It’s free, and I’ll answer within a month.
 
-If you think I haven’t handled your data properly, you can complain to your data protection authority. In Spain that is the [Agencia Española de Protección de Datos](https://www.aepd.es).
-
 ## Changes
 
 If this notice changes, the new version will be here with a new date.
