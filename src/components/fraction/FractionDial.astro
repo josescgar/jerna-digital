@@ -1,0 +1,160 @@
+---
+import {
+  DEFAULT_EIGHTHS,
+  DIAL_RADIUS,
+  EIGHTHS,
+  pointAt,
+  slicePath,
+  toFraction,
+} from '@/features/fraction/fraction.utils';
+
+interface Props {
+  label: string;
+  valueText: string;
+}
+
+const { label, valueText } = Astro.props;
+const turn = DEFAULT_EIGHTHS / EIGHTHS;
+const [handleX, handleY] = pointAt(turn, DIAL_RADIUS);
+const [numberX, numberY] = pointAt(turn / 2, DIAL_RADIUS * 0.55);
+const [numerator, denominator] = toFraction(DEFAULT_EIGHTHS);
+---
+
+<div class="dial" data-dial-root>
+  <svg viewBox="-520 -520 1040 1040" data-dial>
+    <circle r={DIAL_RADIUS} class="plate"></circle>
+    <g class="slice" data-slice-group>
+      <path d={slicePath(turn, DIAL_RADIUS)} data-slice></path>
+    </g>
+    <g
+      class="number"
+      data-number
+      transform={`translate(${numberX} ${numberY})`}
+      aria-hidden="true"
+    >
+      <text y="-22" data-numerator>
+        {numerator}
+      </text>
+      <line x1="-78" x2="78" y1="10" y2="10" data-bar></line>
+      <text y="172" data-denominator>
+        {denominator}
+      </text>
+    </g>
+    <g
+      class="handle"
+      data-handle
+      transform={`translate(${handleX} ${handleY})`}
+      tabindex="0"
+      role="slider"
+      aria-label={label}
+      aria-valuemin="0"
+      aria-valuemax={EIGHTHS}
+      aria-valuenow={DEFAULT_EIGHTHS}
+      aria-valuetext={valueText}
+    >
+      <circle r="80" fill="transparent"></circle>
+      <g class="grip">
+        <circle r="52"></circle>
+        <path
+          d="M-14 -15 -30 0 -14 15M14 -15 30 0 14 15M-30 0H30"
+          data-grip-arrows
+          transform={`rotate(${turn * 360})`}
+        ></path>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<script>
+  import './fraction-dial.client';
+</script>
+
+<style>
+  :global(.js) .dial:not(.ready) {
+    opacity: 0;
+  }
+
+  svg {
+    width: 100%;
+    overflow: visible;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .plate {
+    fill: var(--plate);
+  }
+
+  .slice {
+    --dx: 0;
+    --dy: 0;
+    fill: var(--pie);
+    pointer-events: none;
+    animation: breathe 3.6s ease-in-out infinite alternate;
+  }
+
+  @keyframes breathe {
+    from {
+      transform: translate(calc(var(--dx) * 6px), calc(var(--dy) * 6px));
+    }
+
+    to {
+      transform: translate(calc(var(--dx) * 26px), calc(var(--dy) * 26px));
+    }
+  }
+
+  .number {
+    fill: var(--bg);
+    stroke: var(--bg);
+    pointer-events: none;
+  }
+
+  .number text {
+    font-size: 200px;
+    font-weight: 800;
+    text-anchor: middle;
+    stroke: none;
+  }
+
+  .number line {
+    stroke-width: 20;
+    stroke-linecap: round;
+  }
+
+  .handle {
+    cursor: grab;
+    outline: none;
+    touch-action: none;
+  }
+
+  .handle:active {
+    cursor: grabbing;
+  }
+
+  .grip {
+    fill: var(--ink);
+    transition: transform 0.35s var(--spring);
+  }
+
+  .grip path {
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .handle:hover .grip,
+  .handle:active .grip {
+    transform: scale(1.2);
+  }
+
+  .handle:focus-visible .grip circle {
+    stroke: var(--bg);
+    stroke-width: 8;
+    paint-order: stroke;
+    outline: 4px solid var(--ink);
+    outline-offset: 6px;
+    border-radius: 50%;
+  }
+</style>

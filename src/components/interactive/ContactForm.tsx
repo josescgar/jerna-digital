@@ -1,11 +1,9 @@
-import { motion, AnimatePresence } from 'motion/react';
 import type * as React from 'react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Label } from '@/components/ui/Label';
-import { cn } from '@/features/common/common.utils';
 
 /**
  * Form state types
@@ -51,36 +49,8 @@ export interface ContactFormTranslations {
   };
 }
 
-/**
- * Default English translations (fallback)
- */
-const defaultTranslations: ContactFormTranslations = {
-  name: 'Name',
-  namePlaceholder: 'Your name',
-  email: 'Email',
-  emailPlaceholder: 'your@email.com',
-  message: 'Message',
-  messagePlaceholder: 'Tell me about your project or challenge...',
-  submit: 'Send Message',
-  sending: 'Sending...',
-  success: 'Message sent successfully!',
-  successSubtitle: "I'll get back to you within 24-48 hours.",
-  error: 'Something went wrong',
-  errorSubtitle:
-    'Please try again or email me directly at jose.escobar.dev@gmail.com',
-  tryAgain: 'Try again',
-  validation: {
-    nameRequired: 'Name is required',
-    nameMinLength: 'Name must be at least 2 characters',
-    emailRequired: 'Email is required',
-    emailInvalid: 'Please enter a valid email address',
-    messageRequired: 'Message is required',
-    messageMinLength: 'Message must be at least 10 characters',
-  },
-};
-
 interface ContactFormProps {
-  translations?: ContactFormTranslations;
+  translations: ContactFormTranslations;
 }
 
 /**
@@ -104,10 +74,8 @@ function isValidEmail(email: string): boolean {
  * and accessible form controls.
  */
 export default function ContactForm({
-  translations,
+  translations: t,
 }: ContactFormProps): React.ReactElement {
-  const t = translations ?? defaultTranslations;
-
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -237,20 +205,11 @@ export default function ContactForm({
           autoComplete="name"
           aria-describedby={errors.name ? 'name-error' : undefined}
         />
-        <AnimatePresence>
-          {errors.name && (
-            <motion.p
-              id="name-error"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="text-error text-sm"
-              role="alert"
-            >
-              {errors.name}
-            </motion.p>
-          )}
-        </AnimatePresence>
+        {errors.name && (
+          <p id="name-error" className="appear font-bold" role="alert">
+            {errors.name}
+          </p>
+        )}
       </div>
 
       {/* Email field */}
@@ -270,20 +229,11 @@ export default function ContactForm({
           autoComplete="email"
           aria-describedby={errors.email ? 'email-error' : undefined}
         />
-        <AnimatePresence>
-          {errors.email && (
-            <motion.p
-              id="email-error"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="text-error text-sm"
-              role="alert"
-            >
-              {errors.email}
-            </motion.p>
-          )}
-        </AnimatePresence>
+        {errors.email && (
+          <p id="email-error" className="appear font-bold" role="alert">
+            {errors.email}
+          </p>
+        )}
       </div>
 
       {/* Message field */}
@@ -302,39 +252,27 @@ export default function ContactForm({
           rows={5}
           aria-describedby={errors.message ? 'message-error' : undefined}
         />
-        <AnimatePresence>
-          {errors.message && (
-            <motion.p
-              id="message-error"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="text-error text-sm"
-              role="alert"
-            >
-              {errors.message}
-            </motion.p>
-          )}
-        </AnimatePresence>
+        {errors.message && (
+          <p id="message-error" className="appear font-bold" role="alert">
+            {errors.message}
+          </p>
+        )}
       </div>
 
       <div className="form-helper">
         <input
           type="text"
           name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
           value={website}
           onChange={(e) => setWebsite(e.target.value)}
         />
       </div>
 
       {/* Submit button */}
-      <Button
-        type="submit"
-        variant="primary"
-        size="lg"
-        disabled={status === 'submitting'}
-        className="w-full"
-      >
+      <Button type="submit" disabled={status === 'submitting'}>
         {status === 'submitting' ? (
           <span className="flex items-center gap-2">
             <svg
@@ -365,46 +303,32 @@ export default function ContactForm({
       </Button>
 
       {/* Status messages */}
-      <AnimatePresence>
-        {status === 'success' && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            className={cn(
-              'rounded-lg border p-4 text-center',
-              'border-success/30 bg-success/10 text-success'
-            )}
-            role="status"
-          >
-            <p className="font-medium">{t.success}</p>
-            <p className="mt-1 text-sm opacity-80">{t.successSubtitle}</p>
-          </motion.div>
-        )}
+      {status === 'success' && (
+        <div
+          className="appear bg-foreground text-background rounded-2xl p-5"
+          role="status"
+        >
+          <p className="font-bold">{t.success}</p>
+          <p className="mt-1">{t.successSubtitle}</p>
+        </div>
+      )}
 
-        {status === 'error' && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            className={cn(
-              'rounded-lg border p-4 text-center',
-              'border-error/30 bg-error/10 text-error'
-            )}
-            role="alert"
+      {status === 'error' && (
+        <div
+          className="appear border-foreground rounded-2xl border-3 p-5"
+          role="alert"
+        >
+          <p className="font-bold">{t.error}</p>
+          <p className="mt-1">{t.errorSubtitle}</p>
+          <button
+            type="button"
+            onClick={() => setStatus('idle')}
+            className="link mt-3"
           >
-            <p className="font-medium">{t.error}</p>
-            <p className="mt-1 text-sm opacity-80">{t.errorSubtitle}</p>
-            <button
-              type="button"
-              onClick={() => setStatus('idle')}
-              className="mt-2 text-sm underline hover:no-underline"
-            >
-              {t.tryAgain}
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {t.tryAgain}
+          </button>
+        </div>
+      )}
     </form>
   );
 }

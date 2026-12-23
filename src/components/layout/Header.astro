@@ -1,14 +1,14 @@
 ---
+import ThemeToggle from '@/components/ui/ThemeToggle.astro';
+import { Route } from '@/features/common/routes.utils';
 import {
-  getTranslations,
-  languages,
   defaultLanguage,
-  type Language,
+  getTranslations,
+  Language,
+  languages,
 } from '@/features/i18n/i18n.translations';
 import { getLocalizedPath } from '@/features/i18n/i18n.utils';
-import { Route } from '@/features/common/routes.utils';
 import Logo from './Logo.astro';
-import ThemeToggle from '@/components/ui/ThemeToggle.astro';
 
 interface Props {
   lang?: Language;
@@ -16,276 +16,236 @@ interface Props {
 
 const lang = Astro.props.lang ?? defaultLanguage;
 const t = getTranslations(lang);
-
-interface NavItem {
-  label: string;
-  href: string;
-}
-
-const navItems: NavItem[] = [
-  { label: t.nav.about, href: getLocalizedPath(lang, Route.About) },
-  { label: t.nav.services, href: getLocalizedPath(lang, Route.Services) },
-  { label: t.nav.portfolio, href: getLocalizedPath(lang, Route.Portfolio) },
-  { label: t.nav.contact, href: getLocalizedPath(lang, Route.Contact) },
-];
-
-const homeHref = getLocalizedPath(lang, Route.Home);
+const otherLang = lang === Language.EN ? Language.ES : Language.EN;
+const otherLangHref = getLocalizedPath(otherLang, Astro.url.pathname);
 const contactHref = getLocalizedPath(lang, Route.Contact);
 
-// Get current path without language prefix for language switching
-const languagePrefixRegex = new RegExp(
-  `^/(${Object.keys(languages).join('|')})(?=/|$)`
-);
-const currentPath = Astro.url.pathname.replace(languagePrefixRegex, '') || '/';
+const navItems = [
+  { label: t.nav.services, href: getLocalizedPath(lang, Route.Services) },
+  { label: t.nav.about, href: getLocalizedPath(lang, Route.About) },
+  { label: t.nav.portfolio, href: getLocalizedPath(lang, Route.Portfolio) },
+];
+
+function isCurrent(href: string): boolean {
+  return Astro.url.pathname.startsWith(href.replace(/\/$/, ''));
+}
 ---
 
-<header class="fixed top-0 right-0 left-0 z-30" id="site-header">
-  <div class="glass">
-    <nav class="container flex h-16 items-center justify-between md:h-20">
-      <a
-        href={homeHref}
-        class="flex items-center gap-2 transition-opacity hover:opacity-80"
-        aria-label={t.site.name}
-      >
-        <Logo />
-      </a>
-
-      <!-- Desktop Navigation -->
-      <ul class="hidden items-center gap-1 md:flex">
-        {navItems.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class="text-foreground-muted hover:bg-background-subtle hover:text-foreground rounded-lg px-4 py-2 text-sm font-medium transition-colors"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-
-        <!-- Theme Toggle (Desktop) -->
-        <li class="ml-2">
-          <ThemeToggle lang={lang} />
-        </li>
-
-        <!-- Language Switcher (Desktop) -->
-        <li class="relative ml-2">
-          <button
-            type="button"
-            class="text-foreground-muted hover:bg-background-subtle hover:text-foreground flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors"
-            id="lang-switcher-btn"
-            aria-label={t.languageSwitcher.selectLanguage}
-            aria-expanded="false"
-            aria-haspopup="true"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
-              <path d="M2 12h20"></path>
-            </svg>
-            <span class="uppercase">{lang}</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="m6 9 6 6 6-6"></path>
-            </svg>
-          </button>
-          <div
-            class="border-border bg-background-elevated absolute right-0 mt-2 hidden min-w-[120px] rounded-lg border py-1 shadow-lg"
-            id="lang-switcher-menu"
-            role="menu"
-          >
-            {(Object.keys(languages) as Language[]).map((langKey) => (
-              <a
-                href={getLocalizedPath(langKey, currentPath)}
-                class={`hover:bg-background-subtle flex items-center gap-2 px-4 py-2 text-sm transition-colors ${
-                  langKey === lang
-                    ? 'text-primary font-medium'
-                    : 'text-foreground-muted'
-                }`}
-                role="menuitem"
-                data-lang={langKey}
-              >
-                {langKey === lang && (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                )}
-                <span class={langKey !== lang ? 'ml-[22px]' : ''}>
-                  {languages[langKey]}
-                </span>
-              </a>
-            ))}
-          </div>
-        </li>
-
-        <li class="ml-2">
-          <a
-            href={contactHref}
-            class="bg-gradient-primary text-primary-foreground cta-primary hover:shadow-glow inline-flex h-10 items-center justify-center rounded-lg px-5 text-sm font-medium transition-all hover:scale-[1.02]"
-          >
-            {t.hero.cta}
-          </a>
-        </li>
-      </ul>
-
-      <!-- Mobile Menu Button -->
-      <button
-        type="button"
-        class="text-foreground-muted hover:bg-background-subtle hover:text-foreground flex h-10 w-10 items-center justify-center rounded-lg transition-colors md:hidden"
-        id="mobile-menu-btn"
-        aria-label="Toggle menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="menu-icon"
-        >
-          <line x1="4" x2="20" y1="12" y2="12"></line>
-          <line x1="4" x2="20" y1="6" y2="6"></line>
-          <line x1="4" x2="20" y1="18" y2="18"></line>
-        </svg>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="close-icon"
-        >
-          <path d="M18 6 6 18"></path>
-          <path d="m6 6 12 12"></path>
-        </svg>
-      </button>
-    </nav>
-  </div>
-
-  <!-- Mobile Menu -->
-  <div
-    class="glass relative z-50 hidden md:hidden"
-    id="mobile-menu"
-    aria-hidden="true"
+<header id="site-header">
+  <a
+    href={getLocalizedPath(lang, Route.Home)}
+    class="home"
+    aria-label={t.site.name}
   >
-    <nav class="container py-4">
-      <ul class="flex flex-col gap-2">
-        {navItems.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              class="text-foreground-muted hover:bg-background-subtle hover:text-foreground block rounded-lg px-4 py-3 text-base font-medium transition-colors"
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
+    <Logo />
+  </a>
 
-        <!-- Theme Toggle (Mobile) -->
-        <li class="border-border mt-2 border-t pt-4">
-          <div class="text-foreground-subtle mb-2 px-4 text-xs font-semibold tracking-wider uppercase">
-            {t.themeSwitcher.label}
-          </div>
-          <div class="flex items-center gap-2 px-4">
-            <ThemeToggle lang={lang} />
-            <span
-              class="text-foreground-muted text-sm"
-              id="mobile-theme-label"
-              data-light-label={t.themeSwitcher.light}
-              data-dark-label={t.themeSwitcher.dark}
-            >
-              {t.themeSwitcher.dark}
-            </span>
-          </div>
-        </li>
-
-        <!-- Language Switcher (Mobile) -->
-        <li class="border-border mt-2 border-t pt-4">
-          <div class="text-foreground-subtle mb-2 px-4 text-xs font-semibold tracking-wider uppercase">
-            {t.languageSwitcher.label}
-          </div>
-          <div class="flex gap-2 px-4">
-            {(Object.keys(languages) as Language[]).map((langKey) => (
-              <a
-                href={getLocalizedPath(langKey, currentPath)}
-                class={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                  langKey === lang
-                    ? 'bg-primary/10 text-primary'
-                    : 'text-foreground-muted hover:bg-background-subtle hover:text-foreground'
-                }`}
-                data-lang={langKey}
-              >
-                {languages[langKey]}
-              </a>
-            ))}
-          </div>
-        </li>
-
-        <li class="mt-2">
-          <a
-            href={contactHref}
-            class="bg-gradient-primary text-primary-foreground cta-primary hover:shadow-glow flex h-12 items-center justify-center rounded-lg text-base font-medium transition-all"
-          >
-            {t.hero.cta}
+  <nav aria-label={t.nav.label}>
+    <ul class="desktop hidden md:flex">
+      {navItems.map(({ label, href }) => (
+        <li>
+          <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+            {label}
           </a>
         </li>
-      </ul>
-    </nav>
-  </div>
-</header>
+      ))}
+      <li class="tools">
+        <a
+          href={otherLangHref}
+          hreflang={otherLang}
+          lang={otherLang}
+          data-lang={otherLang}
+          aria-label={t.nav.switchLanguage}
+        >
+          {otherLang.toUpperCase()}
+        </a>
+        <ThemeToggle lang={lang} />
+      </li>
+      <li>
+        <a href={contactHref} class="button">
+          {t.nav.contact}
+        </a>
+      </li>
+    </ul>
 
-<style is:global>
-  /* Mobile menu icon visibility - driven by aria-expanded (set synchronously in HTML) */
-  #mobile-menu-btn .close-icon {
-    display: none;
-  }
-  #mobile-menu-btn[aria-expanded='true'] .menu-icon {
-    display: none;
-  }
-  #mobile-menu-btn[aria-expanded='true'] .close-icon {
-    display: block;
-  }
-</style>
+    <button
+      type="button"
+      class="menu-button md:hidden"
+      id="mobile-menu-btn"
+      aria-label={t.nav.toggleMenu}
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg viewBox="0 0 24 24" class="menu-icon" aria-hidden="true">
+        <path d="M3 8h18M3 16h18"></path>
+      </svg>
+      <svg viewBox="0 0 24 24" class="close-icon" aria-hidden="true">
+        <path d="M5 5l14 14M19 5L5 19"></path>
+      </svg>
+    </button>
+
+    <div
+      id="mobile-menu"
+      class="mobile hidden md:hidden"
+      aria-hidden="true"
+      data-label-light={t.themeSwitcher.light}
+      data-label-dark={t.themeSwitcher.dark}
+    >
+      <ul>
+        {[...navItems, { label: t.nav.contact, href: contactHref }].map(
+          ({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={isCurrent(href) ? 'page' : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          )
+        )}
+      </ul>
+      <div class="mobile-tools">
+        <a
+          href={otherLangHref}
+          hreflang={otherLang}
+          lang={otherLang}
+          data-lang={otherLang}
+        >
+          {languages[otherLang]}
+        </a>
+        <span class="mobile-theme">
+          <span id="mobile-theme-label">{t.themeSwitcher.dark}</span>
+          <ThemeToggle lang={lang} />
+        </span>
+      </div>
+    </div>
+  </nav>
+</header>
 
 <script>
   import './header.client';
 </script>
+
+<style>
+  header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.4rem var(--gutter);
+  }
+
+  .home {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.35s var(--spring);
+  }
+
+  .home:hover {
+    transform: rotate(-3deg);
+  }
+
+  .desktop {
+    align-items: center;
+    gap: clamp(1rem, 2.2vw, 2.25rem);
+    font-weight: 600;
+  }
+
+  nav a:not(.button) {
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+
+  nav a:not(.button):is(:hover, [aria-current]) {
+    text-decoration-line: underline;
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .button {
+    font-size: 0.95em;
+  }
+
+  .menu-button {
+    position: relative;
+    z-index: 2;
+    width: 3rem;
+    height: 3rem;
+    padding: 0.5rem;
+    margin-right: -0.5rem;
+  }
+
+  .menu-button svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .menu-button[aria-expanded='false'] .close-icon,
+  .menu-button[aria-expanded='true'] .menu-icon {
+    display: none;
+  }
+
+  .mobile {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 7rem var(--gutter) 2rem;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+
+  .mobile:not(.hidden) {
+    display: flex;
+    animation: open 0.4s var(--settle);
+  }
+
+  @media (min-width: 48rem) {
+    .mobile:not(.hidden) {
+      display: none;
+    }
+  }
+
+  @keyframes open {
+    from {
+      clip-path: circle(0 at calc(100% - 3rem) 3rem);
+    }
+
+    to {
+      clip-path: circle(150% at calc(100% - 3rem) 3rem);
+    }
+  }
+
+  .mobile ul {
+    display: grid;
+    gap: 0.35em;
+    font-size: clamp(2.5rem, 13vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .mobile-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2rem;
+    font-weight: 600;
+  }
+
+  .mobile-theme {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+</style>

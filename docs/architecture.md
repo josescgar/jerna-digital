@@ -63,35 +63,46 @@ Legend:
 
 ```
 components/
+├── fraction/              # The pie, in all its forms
+│   ├── FractionDial.astro      # → Draggable pie on the home page
+│   ├── fraction-dial.client.ts # → Spring, pointer and keyboard wiring
+│   ├── HalfHour.astro          # → The free call, as a clock
+│   └── Pie.astro               # → Small static pie
+│
 ├── ui/                    # Base components (atoms)
-│   ├── Button.tsx         # → Variants: primary, secondary, ghost, etc.
-│   ├── Card.tsx           # → Variants: default, glass, interactive
+│   ├── Button.tsx         # → Variants: primary, link
 │   ├── Input.tsx          # → With error state support
 │   ├── Textarea.tsx       # → With error state support
-│   └── Label.tsx          # → With required indicator
+│   ├── Label.tsx          # → With required indicator
+│   └── ThemeToggle.astro
 │
 ├── layout/                # Layout components
 │   ├── Header.astro            # → Navigation shell
 │   ├── header.client.ts        # → Menu/language wiring
-│   ├── Footer.astro       # → Links, social, copyright
-│   └── Logo.astro         # → Brand mark + text
+│   ├── Footer.astro       # → Wordmark, links
+│   └── Logo.astro         # → Inlined SVG logo
 │
 ├── sections/              # Page sections (molecules)
-│   ├── HeroSection.astro  # → Main hero with CTAs
-│   ├── ServicesSection.astro
-│   ├── AboutPreviewSection.astro
-│   └── CTASection.astro
+│   ├── HeroSection.astro  # → Question, dial and answers
+│   ├── AiSection.astro    # → AI for engineering teams
+│   ├── CareerPlates.astro
+│   ├── WorkFeature.astro
+│   └── CallSection.astro
 │
 └── interactive/           # React islands
-    └── ContactForm.tsx    # → Form with validation + Web3Forms + Motion
+    └── ContactForm.tsx    # → Form with validation + Web3Forms
 
 features/
 ├── common/
 │   ├── common.utils.ts        # → Cross-domain utilities (cn, formatters)
 │   └── routes.utils.ts        # → Shared route constants
+├── fraction/
+│   └── fraction.utils.ts      # → Pie geometry, stored amount
 ├── i18n/
 │   ├── i18n.translations.ts  # → Translation catalog and locale metadata
 │   ├── i18n.utils.ts         # → Path + language preference business logic
+├── seo/
+│   └── structured-data.utils.ts # → JSON-LD graph
 └── theme/
     └── theme.utils.ts   # → Theme preference business logic
 ```
@@ -127,7 +138,7 @@ features/
                             │
                             ↓
                      t.nav.about = "About"
-                     t.hero.title = "I help..."
+                     t.hero.title = "How much CTO do you need?"
 ```
 
 ## Build Pipeline

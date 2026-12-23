@@ -1,21 +1,24 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import CTASection from '@/components/sections/CTASection.astro';
+import CallSection from '@/components/sections/CallSection.astro';
+import { Route } from '@/features/common/routes.utils';
+import {
+  EIGHTHS,
+  pointAt,
+  slicePath,
+  toFraction,
+} from '@/features/fraction/fraction.utils';
 import {
   getTranslations,
-  languages,
-  defaultLanguage,
   type Language,
 } from '@/features/i18n/i18n.translations';
+import { getLangPaths } from '@/features/i18n/i18n.utils';
+import {
+  getBreadcrumbs,
+  getFaqPage,
+} from '@/features/seo/structured-data.utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 
-export function getStaticPaths() {
-  return (Object.keys(languages) as Language[]).map((lang) => {
-    return {
-      params: { lang: lang === defaultLanguage ? undefined : lang },
-      props: { lang },
-    };
-  });
-}
+export const getStaticPaths = getLangPaths;
 
 interface Props {
   lang: Language;
@@ -24,240 +27,302 @@ interface Props {
 const { lang } = Astro.props;
 const t = getTranslations(lang);
 
-interface ServiceDetail {
-  icon: string;
-  title: string;
-  description: string;
-  details: string[];
-  useCases: string[];
-}
-
-const services: ServiceDetail[] = [
-  {
-    icon: 'users',
-    title: t.services.management.title,
-    description: t.services.management.description,
-    details: t.services.details.management,
-    useCases: t.services.useCases.management,
-  },
-  {
-    icon: 'code',
-    title: t.services.technical.title,
-    description: t.services.technical.description,
-    details: t.services.details.technical,
-    useCases: t.services.useCases.technical,
-  },
-  {
-    icon: 'briefcase',
-    title: t.services.fractional.title,
-    description: t.services.fractional.description,
-    details: t.services.details.fractional,
-    useCases: t.services.useCases.fractional,
-  },
-];
-
-const process = [
-  {
-    step: 1,
-    title: t.services.process.discovery.title,
-    description: t.services.process.discovery.description,
-  },
-  {
-    step: 2,
-    title: t.services.process.assessment.title,
-    description: t.services.process.assessment.description,
-  },
-  {
-    step: 3,
-    title: t.services.process.proposal.title,
-    description: t.services.process.proposal.description,
-  },
-  {
-    step: 4,
-    title: t.services.process.engagement.title,
-    description: t.services.process.engagement.description,
-  },
-];
+const services = t.services.items.map((service) => {
+  const turn = service.eighths / EIGHTHS;
+  const reach = service.eighths === 1 ? 72 : 56;
+  const [x, y] = pointAt(turn / 2, reach);
+  return { ...service, turn, x, y, fraction: toFraction(service.eighths) };
+});
 ---
 
 <BaseLayout
   lang={lang}
-  title={t.nav.services}
-  description={t.services.subtitle}
-  ogTitle={t.seo.services.ogTitle}
-  ogDescription={t.seo.services.ogDescription}
+  {...t.seo.services}
+  structuredData={[
+    getBreadcrumbs(lang, [{ name: t.nav.services, path: Route.Services }]),
+    getFaqPage(t.services.faq),
+  ]}
 >
-  <!-- Hero section -->
-  <section class="section relative overflow-hidden">
-    <div class="container">
-      <div class="mx-auto max-w-3xl text-center">
-        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
-          <span class="text-gradient">{t.services.title}</span>
-        </h1>
-        <p class="text-foreground-muted mt-6 text-xl">{t.services.subtitle}</p>
-      </div>
-    </div>
+  <section class="page-top">
+    <h1>{t.services.title}</h1>
+    <p class="lead">{t.services.intro}</p>
   </section>
 
-  <!-- Services detail section -->
-  <section class="section pt-0">
-    <div class="container">
-      <div class="space-y-24">
-        {services.map((service, index) => (
-          <article
-            class={`grid gap-8 lg:grid-cols-2 lg:gap-12 ${index % 2 === 1 ? 'lg:grid-flow-dense' : ''}`}
-          >
-            {/* Service content */}
-            <div class={index % 2 === 1 ? 'lg:col-start-2' : ''}>
-              {/* Icon */}
-              <div class="bg-gradient-primary text-primary-foreground mb-6 flex h-16 w-16 items-center justify-center rounded-2xl">
-                {service.icon === 'code' && (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <polyline points="16 18 22 12 16 6" />
-                    <polyline points="8 6 2 12 8 18" />
-                  </svg>
-                )}
-                {service.icon === 'users' && (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                  </svg>
-                )}
-                {service.icon === 'briefcase' && (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                    <rect width="20" height="14" x="2" y="6" rx="2" />
-                  </svg>
-                )}
-              </div>
-
-              <h2 class="text-3xl font-bold tracking-tight">{service.title}</h2>
-              <p class="text-foreground-muted mt-4 text-lg">
-                {service.description}
-              </p>
-
-              {/* What's included */}
-              <div class="mt-8">
-                <h3 class="text-lg font-semibold">
-                  {t.services.whatsIncluded}
-                </h3>
-                <ul class="mt-4 space-y-3">
-                  {service.details.map((detail) => (
-                    <li class="flex items-start gap-3">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="text-primary mt-0.5 shrink-0"
-                      >
-                        <path d="m9 12 2 2 4-4" />
-                      </svg>
-                      <span class="text-foreground-muted">{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Use cases card */}
-            <div
-              class={`border-border bg-background-elevated self-start rounded-2xl border p-6 lg:p-8 ${index % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}
-            >
-              <h3 class="text-lg font-semibold">{t.services.bestFor}</h3>
-              <ul class="mt-4 space-y-4">
-                {service.useCases.map((useCase) => (
-                  <li class="flex items-start gap-3">
-                    <div class="bg-primary/10 mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="3"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="text-primary"
-                      >
-                        <path d="M5 12h14" />
-                        <path d="m12 5 7 7-7 7" />
-                      </svg>
-                    </div>
-                    <span class="text-foreground-muted">{useCase}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        ))}
+  {services.map((service) => (
+    <section
+      id={service.id}
+      class="service band"
+      data-eighths={service.eighths}
+    >
+      <div class="chart" data-reveal aria-hidden="true">
+        <svg viewBox="-104 -104 208 208">
+          <circle r="100" />
+          <path d={slicePath(service.turn, 100)} />
+          <g transform={`translate(${service.x} ${service.y})`}>
+            <text y="-3">{service.fraction[0]}</text>
+            <line x1="-9" x2="9" y1="3" y2="3" />
+            <text y="26">{service.fraction[1]}</text>
+          </g>
+        </svg>
       </div>
-    </div>
-  </section>
-
-  <!-- Process section -->
-  <section class="section">
-    <div class="container">
-      <div class="mx-auto max-w-3xl text-center">
-        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
-          <span class="text-gradient">{t.services.howWeWork}</span>
-        </h2>
-        <p class="text-foreground-muted mt-4 text-lg">
-          {t.services.howWeWorkSubtitle}
-        </p>
-      </div>
-
-      <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {process.map((item) => (
-          <div class="border-border bg-background-elevated relative rounded-xl border p-6">
-            <div class="bg-gradient-primary text-primary-foreground mb-4 flex h-10 w-10 items-center justify-center rounded-lg text-lg font-bold">
-              {item.step}
-            </div>
-            <h3 class="text-lg font-semibold">{item.title}</h3>
-            <p class="text-foreground-muted mt-2 text-sm">{item.description}</p>
+      <div class="text">
+        <h2>{service.title}</h2>
+        <p class="lead">{service.description}</p>
+        <div class="lists">
+          <div>
+            <h3>{t.services.includes}</h3>
+            <ul>
+              {service.includes.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
           </div>
-        ))}
+          <div>
+            <h3>{t.services.goodWhen}</h3>
+            <ul>
+              {service.goodWhen.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
+    </section>
+  ))}
+
+  <section class="process band">
+    <h2>{t.services.processTitle}</h2>
+    <ol data-reveal>
+      {t.services.process.map(({ title, description }, index) => (
+        <li style={`--i: ${index}; --turn: ${(index + 1) / 4}`}>
+          <span class="disc" aria-hidden="true" />
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="faq band inked">
+    <h2>{t.services.faqTitle}</h2>
+    <div>
+      {t.services.faq.map(({ question, answer }) => (
+        <details>
+          <summary>
+            <h3>{question}</h3>
+            <span class="toggle" aria-hidden="true" />
+          </summary>
+          <p>{answer}</p>
+        </details>
+      ))}
     </div>
   </section>
 
-  <CTASection lang={lang} />
+  <CallSection lang={lang} />
 </BaseLayout>
+
+<style>
+  .page-top h1 {
+    max-width: 12ch;
+  }
+
+  .page-top .lead {
+    margin: 2rem 0 0 auto;
+  }
+
+  /* Each service wears the colours its slice has on the dial */
+  .service {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 3rem 6vw;
+    background: var(--bg);
+    color: var(--ink);
+    scroll-margin-top: -1px;
+  }
+
+  .chart circle {
+    fill: var(--plate);
+  }
+
+  .chart path {
+    fill: var(--pie);
+    transform-origin: 0 0;
+    transition: transform 1.1s var(--settle);
+  }
+
+  :global(.js) .chart:not(.in) path {
+    transform: rotate(-60deg) scale(0.6);
+  }
+
+  .chart g {
+    fill: var(--bg);
+    stroke: var(--bg);
+    transition: opacity 0.4s 0.6s;
+  }
+
+  :global(.js) .chart:not(.in) g {
+    opacity: 0;
+  }
+
+  .chart text {
+    font-size: 27px;
+    font-weight: 800;
+    text-anchor: middle;
+    stroke: none;
+  }
+
+  .chart line {
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .text .lead {
+    margin-top: 1.5rem;
+  }
+
+  .lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 4vw;
+    margin-top: 3rem;
+  }
+
+  .lists li {
+    position: relative;
+    margin-top: 0.7em;
+    padding-left: 1.3em;
+    font-size: 0.95em;
+    line-height: 1.3;
+  }
+
+  .lists li::before {
+    content: '';
+    position: absolute;
+    top: 0.32em;
+    left: 0;
+    width: 0.7em;
+    height: 0.7em;
+    border-radius: 50%;
+    background: var(--pie);
+  }
+
+  .process ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3vw;
+    margin-top: clamp(3rem, 5vw, 5rem);
+  }
+
+  .process li {
+    --fill: 0;
+    transition: --fill 1s var(--settle) calc(var(--i) * 0.2s);
+  }
+
+  .process ol.in li,
+  :global(html:not(.js)) .process li {
+    --fill: var(--turn);
+  }
+
+  .process .disc {
+    width: 5rem;
+  }
+
+  .process h3 {
+    margin-top: 1.25rem;
+  }
+
+  .process p {
+    margin-top: 0.6rem;
+    font-size: 0.95em;
+  }
+
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 2.5rem 5vw;
+  }
+
+  details {
+    border-top: 3px solid currentColor;
+  }
+
+  details:last-child {
+    border-bottom: 3px solid currentColor;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.2rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* A quarter plate that fills up when opened */
+  .toggle {
+    --fill: 0.25;
+    flex: none;
+    width: 1.75rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(
+      currentColor calc(var(--fill) * 1turn),
+      var(--plate) 0
+    );
+    transition: --fill 0.5s var(--settle);
+  }
+
+  details[open] .toggle {
+    --fill: 1;
+  }
+
+  details p {
+    max-width: 38rem;
+    padding-bottom: 1.5rem;
+  }
+
+  @media (max-width: 800px) {
+    .service,
+    .faq {
+      grid-template-columns: 1fr;
+    }
+
+    .chart {
+      width: 62%;
+    }
+
+    .process ol {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .process li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 1.25rem;
+    }
+
+    .process .disc {
+      grid-row: 1 / 3;
+      width: 3.5rem;
+      align-self: start;
+    }
+
+    .process h3 {
+      margin-top: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .lists {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

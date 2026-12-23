@@ -17,56 +17,44 @@ const className = Astro.props.class ?? '';
 
 <button
   type="button"
-  class:list={[
-    'theme-toggle text-foreground-muted hover:bg-background-subtle hover:text-foreground flex h-10 w-10 items-center justify-center rounded-lg transition-colors',
-    className,
-  ]}
+  class:list={['theme-toggle', className]}
   aria-label={t.themeSwitcher.toggleTheme}
   data-theme-toggle
 >
-  <!-- Sun icon - shown in dark mode (click to switch to light) -->
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    class="sun-icon"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="4"></circle>
-    <path d="M12 2v2"></path>
-    <path d="M12 20v2"></path>
-    <path d="m4.93 4.93 1.41 1.41"></path>
-    <path d="m17.66 17.66 1.41 1.41"></path>
-    <path d="M2 12h2"></path>
-    <path d="M20 12h2"></path>
-    <path d="m6.34 17.66-1.41 1.41"></path>
-    <path d="m19.07 4.93-1.41 1.41"></path>
+  <!-- Shown in dark mode -->
+  <svg viewBox="0 0 24 24" class="sun-icon" aria-hidden="true">
+    <circle cx="12" cy="12" r="9.5"></circle>
+    <path d="M12 2.5a9.5 9.5 0 0 0 0 19Z"></path>
   </svg>
-  <!-- Moon icon - shown in light mode (click to switch to dark) -->
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    class="moon-icon"
-    aria-hidden="true"
-  >
-    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+  <!-- Shown in light mode -->
+  <svg viewBox="0 0 24 24" class="moon-icon" aria-hidden="true">
+    <circle cx="12" cy="12" r="9.5"></circle>
+    <path d="M12 2.5a9.5 9.5 0 0 1 0 19Z"></path>
   </svg>
 </button>
 
 <style is:global>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .theme-toggle svg {
+    width: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    transition: transform 0.5s var(--spring);
+  }
+  .theme-toggle svg path {
+    fill: currentColor;
+    stroke: none;
+  }
+  .theme-toggle:hover svg {
+    transform: rotate(180deg);
+  }
+
   /* Icon visibility driven by data-theme attribute (set synchronously in <head>) */
   .theme-toggle .sun-icon {
     display: block;
@@ -95,7 +83,7 @@ const className = Astro.props.class ?? '';
   }
 
   .theme-toggle.is-animating {
-    animation: theme-toggle-click 0.25s var(--ease-bounce);
+    animation: theme-toggle-click 0.25s var(--spring);
   }
 
   @media (prefers-reduced-motion: reduce) {

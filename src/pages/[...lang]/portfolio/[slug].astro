@@ -1,149 +1,196 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import CTASection from '@/components/sections/CTASection.astro';
+import CallSection from '@/components/sections/CallSection.astro';
+import { Route } from '@/features/common/routes.utils';
 import {
-  getTranslations,
-  languages,
   defaultLanguage,
+  getTranslations,
   type Language,
 } from '@/features/i18n/i18n.translations';
 import { getLocalizedPath } from '@/features/i18n/i18n.utils';
-import { Route } from '@/features/common/routes.utils';
+import {
+  getArticle,
+  getBreadcrumbs,
+} from '@/features/seo/structured-data.utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
-  const items = await getCollection('portfolio', (entry) => !entry.data.draft);
-
-  const paths = (Object.keys(languages) as Language[]).flatMap((lang) =>
-    items
-      .filter((item) => item.data.lang === lang)
-      .map((item) => ({
-        params: {
-          lang: lang === defaultLanguage ? undefined : lang,
-          slug: item.data.urlSlug,
-        },
-        props: { lang, entry: item },
-      }))
-  );
-  return paths;
+  const items = await getCollection('portfolio', ({ data }) => !data.draft);
+  return items.map((entry) => ({
+    params: {
+      lang: entry.data.lang === defaultLanguage ? undefined : entry.data.lang,
+      slug: entry.data.urlSlug,
+    },
+    props: { lang: entry.data.lang, entry },
+  }));
 }
 
 interface Props {
   lang: Language;
-  entry: Awaited<ReturnType<typeof getCollection>>[number];
+  entry: CollectionEntry<'portfolio'>;
 }
 
 const { lang, entry } = Astro.props;
 const t = getTranslations(lang);
 const { Content } = await render(entry);
-
 const {
   title,
+  summary,
   client,
   industry,
   tags,
   image,
   imageAlt,
   publishedAt,
-  featured,
-  summary,
+  urlSlug,
+  siteUrl,
+  codeUrl,
+  ogTitle = title,
+  ogDescription = summary,
 } = entry.data;
-
-const formattedDate = publishedAt
-  ? new Intl.DateTimeFormat(lang, {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    }).format(publishedAt)
-  : null;
 ---
 
 <BaseLayout
   lang={lang}
   title={title}
-  description={summary}
-  {...(entry.data.ogTitle !== undefined && { ogTitle: entry.data.ogTitle })}
-  {...(entry.data.ogDescription !== undefined && {
-    ogDescription: entry.data.ogDescription,
-  })}
+  description={ogDescription}
+  ogTitle={ogTitle}
+  ogType="article"
+  structuredData={[
+    getBreadcrumbs(lang, [
+      { name: t.nav.portfolio, path: Route.Portfolio },
+      { name: client, path: `${Route.Portfolio}/${urlSlug}` },
+    ]),
+    getArticle({
+      title,
+      description: ogDescription,
+      url: Astro.url.href,
+      image: new URL(image?.src ?? '/og-image.png', Astro.site).href,
+      lang,
+      publishedAt,
+    }),
+  ]}
 >
-  <article class="section">
-    <div class="container">
-      <!-- Back link -->
-      <a
-        href={getLocalizedPath(lang, Route.Portfolio)}
-        class="text-foreground-muted hover:text-primary mb-8 inline-flex items-center gap-2 text-sm transition-colors"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="m12 19-7-7 7-7"></path>
-          <path d="M19 12H5"></path>
-        </svg>
+  <article>
+    <header class="page-top">
+      <a class="back" href={getLocalizedPath(lang, Route.Portfolio)}>
+        <span aria-hidden="true">←</span>
         {t.portfolio.backToAll}
       </a>
-
-      <!-- Hero -->
-      <header class="mx-auto max-w-3xl">
-        <div class="mb-4 flex flex-wrap items-center gap-3">
-          {featured && (
-            <span class="bg-primary/10 text-primary rounded-full px-3 py-1 text-xs font-medium">
-              {t.portfolio.featuredBadge}
-            </span>
-          )}
-          <span class="text-foreground-subtle text-sm">
-            {client} &bull; {industry}
-          </span>
-        </div>
-
-        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-          {title}
-        </h1>
-
-        <!-- Tags -->
-        <div class="mt-6 flex flex-wrap gap-2">
-          {tags.map((tag) => (
-            <span class="bg-background-subtle text-foreground-subtle rounded-full px-3 py-1 text-sm">
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {formattedDate && (
-          <p class="text-foreground-subtle mt-4 text-sm">
-            {t.portfolio.publishedOn} {formattedDate}
+      <h1>{title}</h1>
+      <div class="facts">
+        <p class="lead">{summary}</p>
+        <div>
+          <ul class="tags">
+            {[industry, ...tags].map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+          <p class="links">
+            {siteUrl && (
+              <a class="link" href={siteUrl}>
+                {t.portfolio.visit}
+              </a>
+            )}
+            {codeUrl && (
+              <a class="link" href={codeUrl}>
+                {t.portfolio.code}
+              </a>
+            )}
           </p>
-        )}
-      </header>
-
-      <!-- Hero image -->
-      {image && (
-        <div class="border-border mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border shadow-lg">
-          <Image
-            src={image}
-            alt={imageAlt ?? title}
-            class="w-full"
-            widths={[600, 900, 1200]}
-            sizes="(max-width: 768px) 100vw, 900px"
-          />
         </div>
-      )}
-
-      <!-- Content -->
-      <div class="prose mx-auto mt-12 max-w-3xl">
-        <Content />
       </div>
+    </header>
+
+    {image && (
+      <Image
+        src={image}
+        alt={imageAlt ?? title}
+        class="shot"
+        widths={[640, 1000, 1600]}
+        sizes="92vw"
+        loading="eager"
+      />
+    )}
+
+    <div class="prose band">
+      <Content />
     </div>
   </article>
 
-  <CTASection lang={lang} />
+  <CallSection lang={lang} />
 </BaseLayout>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+
+  .back span {
+    display: inline-block;
+    transition: transform 0.35s var(--spring);
+  }
+
+  .back:hover span {
+    transform: translateX(-0.3em);
+  }
+
+  h1 {
+    max-width: 16ch;
+    font-size: clamp(2.6rem, 6.2vw, 7rem);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+    gap: 2rem 5vw;
+    margin-top: 2.5rem;
+  }
+
+  .tags {
+    font-size: 0.9em;
+  }
+
+  .tags li {
+    display: inline;
+  }
+
+  .tags li:not(:last-child)::after {
+    content: ' · ';
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin-top: 1rem;
+  }
+
+  .shot {
+    width: calc(100% - 2 * var(--gutter));
+    height: auto;
+    margin-inline: auto;
+    border-radius: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  .prose {
+    box-sizing: content-box;
+    margin-inline: auto;
+    padding-bottom: 2rem;
+  }
+
+  @media (max-width: 800px) {
+    .facts {
+      grid-template-columns: 1fr;
+    }
+
+    .prose {
+      box-sizing: border-box;
+      max-width: none;
+    }
+  }
+</style>

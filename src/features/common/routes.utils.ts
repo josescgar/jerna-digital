@@ -4,4 +4,5 @@ export enum Route {
   Services = '/services',
   Contact = '/contact',
   Portfolio = '/portfolio',
+  Privacy = '/privacy',
 }

@@ -31,6 +31,11 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  // The case study about this site's own AI workflow was retired
+  redirects: {
+    '/portfolio/jerna-digital': '/portfolio/',
+    '/es/portfolio/jerna-digital': '/es/portfolio/',
+  },
   build: {
     format: 'directory',
   },

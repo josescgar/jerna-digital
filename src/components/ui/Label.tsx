@@ -29,14 +29,14 @@ export const Label = React.forwardRef<
     <LabelPrimitive.Root
       ref={ref}
       className={cn(
-        'text-foreground text-sm leading-none font-medium',
+        'text-foreground block leading-none font-bold',
         'peer-disabled:cursor-not-allowed peer-disabled:opacity-70',
         className
       )}
       {...props}
     >
       {children}
-      {required && <span className="text-primary ml-1">*</span>}
+      {required && <span className="ml-1">*</span>}
     </LabelPrimitive.Root>
   );
 });

@@ -1,12 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { Route, spanishPath } from './utils/routes';
 
-const expectedHomeReferenceLinks = [
-  'https://dora.dev/',
-  'https://owasp.org/www-project-top-ten/',
-  'https://developers.openai.com/codex/guides/build-ai-native-engineering-team',
-];
-
 function readPngDimensions(data: Buffer): { width: number; height: number } {
   const pngSignature = [137, 80, 78, 71, 13, 10, 26, 10];
 
@@ -92,12 +86,87 @@ test.describe('SEO', () => {
 
     const data = JSON.parse(content!) as {
       '@context': string;
-      '@type': string;
-      name: string;
+      '@graph': { '@type': string; name?: string }[];
     };
     expect(data['@context']).toBe('https://schema.org');
-    expect(data['@type']).toBe('ProfessionalService');
-    expect(data.name).toBe('Jerna Digital');
+    const types = data['@graph'].map((node) => node['@type']);
+    expect(types).toEqual(['ProfessionalService', 'Person', 'WebSite']);
+    expect(data['@graph'][0]?.name).toBe('Jerna Digital');
+  });
+
+  test('inner pages should add their own structured data', async ({ page }) => {
+    const expected = [
+      { path: Route.Services, types: ['BreadcrumbList', 'FAQPage'] },
+      {
+        path: `${Route.Portfolio}/dondeteveo-com`,
+        types: ['BreadcrumbList', 'Article'],
+      },
+    ];
+
+    for (const { path, types } of expected) {
+      await page.goto(path);
+      const content = await page
+        .locator('script[type="application/ld+json"]')
+        .textContent();
+      const data = JSON.parse(content!) as {
+        '@graph': { '@type': string }[];
+      };
+      const found = data['@graph'].map((node) => node['@type']);
+      expect(found).toEqual(expect.arrayContaining(types));
+    }
+  });
+
+  test('canonical, hreflang and internal links should use final URLs', async ({
+    page,
+  }) => {
+    for (const path of [
+      Route.Home,
+      `${Route.Services}/`,
+      spanishPath(Route.Home),
+      spanishPath(Route.Services),
+    ]) {
+      await page.goto(path);
+      const urls = await page.evaluate(() =>
+        [
+          ...document.querySelectorAll<HTMLAnchorElement | HTMLLinkElement>(
+            'link[rel="canonical"], link[rel="alternate"][hreflang], a[href^="/"]'
+          ),
+        ].map((element) => new URL(element.href).pathname)
+      );
+      expect(urls.length).toBeGreaterThan(5);
+      expect(urls.filter((url) => !url.endsWith('/'))).toEqual([]);
+
+      const canonical = await page
+        .locator('link[rel="canonical"]')
+        .getAttribute('href');
+      const own = path.startsWith('/es') ? 'es' : 'en';
+      await expect(page.locator(`link[hreflang="${own}"]`)).toHaveAttribute(
+        'href',
+        canonical!
+      );
+    }
+  });
+
+  test('sitemap should list every page and no redirects', async ({
+    request,
+  }) => {
+    const sitemap = await (await request.get('/sitemap-0.xml')).text();
+    const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
+      ([, url]) => new URL(url!).pathname
+    );
+    expect(urls.sort()).toEqual(
+      [
+        '',
+        'about/',
+        'contact/',
+        'portfolio/',
+        'portfolio/dondeteveo-com/',
+        'privacy/',
+        'services/',
+      ]
+        .flatMap((path) => [`/${path}`, `/es/${path}`])
+        .sort()
+    );
   });
 
   test('about page should have unique meta tags', async ({ page }) => {
@@ -112,7 +181,7 @@ test.describe('SEO', () => {
     await page.goto(Route.Services);
 
     const title = await page.title();
-    expect(title).toContain('Services');
+    expect(title).toContain('services');
     expect(title).toContain('Jerna Digital');
   });
 
@@ -120,10 +189,6 @@ test.describe('SEO', () => {
     page,
   }) => {
     const portfolioDetailPages = [
-      {
-        path: `${Route.Portfolio}/jerna-digital`,
-        titleFragment: 'Jerna Digital',
-      },
       {
         path: `${Route.Portfolio}/dondeteveo-com`,
         titleFragment: 'Dondeteveo',
@@ -177,20 +242,6 @@ test.describe('SEO', () => {
 
         expect(description).toBeTruthy();
         expect(description!.length).toBeLessThanOrEqual(150);
-      }
-    });
-
-    test('home should include authoritative external reference links', async ({
-      page,
-    }) => {
-      const homePaths = [Route.Home, spanishPath(Route.Home)];
-
-      for (const path of homePaths) {
-        await page.goto(path);
-
-        for (const href of expectedHomeReferenceLinks) {
-          await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
-        }
       }
     });
 
@@ -269,6 +320,7 @@ test.describe('SEO', () => {
       { path: Route.Services, name: 'services' },
       { path: Route.Contact, name: 'contact' },
       { path: Route.Portfolio, name: 'portfolio' },
+      { path: Route.Privacy, name: 'privacy' },
     ];
 
     const esPages = [
@@ -277,14 +329,10 @@ test.describe('SEO', () => {
       { path: spanishPath(Route.Services), name: 'services (es)' },
       { path: spanishPath(Route.Contact), name: 'contact (es)' },
       { path: spanishPath(Route.Portfolio), name: 'portfolio (es)' },
+      { path: spanishPath(Route.Privacy), name: 'privacy (es)' },
     ];
 
     const portfolioDetailPages = [
-      { path: `${Route.Portfolio}/jerna-digital`, name: 'portfolio detail' },
-      {
-        path: spanishPath(`${Route.Portfolio}/jerna-digital`),
-        name: 'portfolio detail (es)',
-      },
       {
         path: `${Route.Portfolio}/dondeteveo-com`,
         name: 'portfolio detail dondeteveo',

@@ -1,0 +1,27 @@
+<!-- Thirty minutes is half a plate -->
+<div class="clock disc" data-reveal aria-hidden="true">
+  <span class="hand"></span>
+</div>
+
+<style>
+  .clock {
+    position: relative;
+    transition: --fill 1.8s cubic-bezier(0.6, 0, 0.2, 1) 0.2s;
+  }
+
+  .clock.in {
+    --fill: 0.5;
+  }
+
+  .hand {
+    position: absolute;
+    bottom: 50%;
+    left: calc(50% - 0.45rem);
+    width: 0.9rem;
+    height: 40%;
+    border-radius: 99px;
+    background: var(--ink);
+    transform: rotate(calc(var(--fill) * 1turn));
+    transform-origin: 50% calc(100% - 0.45rem);
+  }
+</style>

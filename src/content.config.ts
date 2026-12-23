@@ -28,11 +28,23 @@ const portfolio = defineCollection({
       draft: z.boolean().default(true),
       lang: z.enum([Language.EN, Language.ES]),
       urlSlug: z.string(),
+      siteUrl: z.url().optional(),
+      codeUrl: z.url().optional(),
       ogTitle: z.string().optional(),
       ogDescription: z.string().optional(),
     }),
 });
 
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string(),
+    lang: z.enum([Language.EN, Language.ES]),
+    updatedAt: z.date(),
+  }),
+});
+
 export const collections = {
+  legal,
   portfolio,
 };

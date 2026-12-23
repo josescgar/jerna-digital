@@ -1,0 +1,63 @@
+---
+import { Route } from '@/features/common/routes.utils';
+import {
+  getTranslations,
+  Language,
+  languages,
+} from '@/features/i18n/i18n.translations';
+import { getLocalizedPath } from '@/features/i18n/i18n.utils';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+// GitHub Pages serves this one file for every missing URL, in any language
+const messages = (Object.keys(languages) as Language[]).map((lang) => ({
+  lang,
+  ...getTranslations(lang).notFound,
+}));
+const [main] = messages;
+---
+
+<BaseLayout
+  title={main?.title ?? '404'}
+  description={main?.body ?? ''}
+  eighths={0}
+  noIndex
+>
+  <section class="page-top">
+    <div class="disc" aria-hidden="true"></div>
+    {messages.map(({ lang, title, body, link }, index) => {
+      const Heading = index === 0 ? 'h1' : 'h2';
+      return (
+        <div lang={lang}>
+          <Heading>{title}</Heading>
+          <p>
+            {body}{' '}
+            <a class="link" href={getLocalizedPath(lang, Route.Home)}>
+              {link}
+            </a>
+          </p>
+        </div>
+      );
+    })}
+  </section>
+</BaseLayout>
+
+<style>
+  .page-top {
+    display: grid;
+    gap: 3rem;
+    min-height: 80svh;
+    align-content: center;
+  }
+
+  .disc {
+    width: 9rem;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 3vw, 3rem);
+  }
+
+  p {
+    margin-top: 1rem;
+  }
+</style>

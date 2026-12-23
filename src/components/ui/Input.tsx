@@ -24,16 +24,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       <input
         type={type}
         className={cn(
-          'bg-background-subtle flex h-11 w-full rounded-lg border px-4 py-2',
-          'text-foreground placeholder:text-foreground-subtle text-base',
-          'duration-fast transition-colors',
-          'focus-visible:ring-2 focus-visible:outline-none',
-          'focus-visible:ring-primary focus-visible:ring-offset-2',
-          'focus-visible:ring-offset-background',
-          'disabled:cursor-not-allowed disabled:opacity-50',
-          error
-            ? 'border-error focus-visible:ring-error'
-            : 'border-border hover:border-border-subtle',
+          'bg-background-subtle text-foreground placeholder:text-foreground-subtle',
+          'block w-full rounded-2xl border-3 px-5 py-3.5',
+          'transition-colors focus-visible:rounded-2xl focus-visible:outline-3',
+          'disabled:cursor-not-allowed disabled:opacity-60',
+          error ? 'border-foreground' : 'border-transparent',
           className
         )}
         ref={ref}

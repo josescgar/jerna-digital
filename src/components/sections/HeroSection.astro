@@ -1,120 +1,216 @@
 ---
+import FractionDial from '@/components/fraction/FractionDial.astro';
+import Pie from '@/components/fraction/Pie.astro';
+import { Route } from '@/features/common/routes.utils';
+import { DEFAULT_EIGHTHS, EIGHTHS } from '@/features/fraction/fraction.utils';
 import {
   getTranslations,
-  defaultLanguage,
   type Language,
 } from '@/features/i18n/i18n.translations';
 import { getLocalizedPath } from '@/features/i18n/i18n.utils';
-import { Route } from '@/features/common/routes.utils';
 
 interface Props {
-  lang?: Language;
+  lang: Language;
 }
 
-const lang = Astro.props.lang ?? defaultLanguage;
-const t = getTranslations(lang);
+const { lang } = Astro.props;
+const { hero, services } = getTranslations(lang);
 
-const contactHref = getLocalizedPath(lang, Route.Contact);
-const servicesHref = getLocalizedPath(lang, Route.Services);
+const answers = [
+  { from: 0, title: hero.none.title, body: hero.none.description },
+  ...services.items.map(({ id, eighths, title, summary }) => ({
+    from: eighths,
+    title,
+    body: summary,
+    href: getLocalizedPath(lang, `${Route.Services}#${id}`),
+  })),
+  { from: EIGHTHS, title: hero.whole.title, body: hero.whole.description },
+];
+const initial = answers.findLast(({ from }) => from <= DEFAULT_EIGHTHS);
 ---
 
-<section class="section relative overflow-hidden">
-  <div class="relative z-10 container">
-    <div class="mx-auto max-w-3xl text-center">
-      <!-- Availability badge with animated ping dot -->
-      <div class="animate-fade-in-up mb-8">
-        <span class="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium">
-          <span class="relative flex h-2 w-2">
-            <span class="bg-primary absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"></span>
-            <span class="bg-primary relative inline-flex h-2 w-2 rounded-full"></span>
-          </span>
-          {t.hero.availableForProjects}
-        </span>
-      </div>
+<section class="hero">
+  <div class="question">
+    <h1>{hero.title}</h1>
+    <p>{hero.intro}</p>
+  </div>
 
-      <!-- Main heading -->
-      <h1
-        class="animate-fade-in-up text-4xl leading-tight font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
-        style="animation-delay: 0.1s;"
-      >
-        <span class="text-foreground">{t.hero.greeting} </span>
-        <span class="text-gradient">{t.hero.name}</span>
-        <span class="text-primary inline-block animate-bounce">.</span>
-      </h1>
+  <div class="dial-area">
+    <FractionDial label={hero.sliderLabel} valueText={initial?.title ?? ''} />
+  </div>
 
-      <!-- Subtitle -->
-      <p
-        class="animate-fade-in-up text-foreground-muted mx-auto mt-8 max-w-xl text-lg leading-relaxed sm:text-xl"
-        style="animation-delay: 0.2s;"
-      >
-        {t.hero.title}
-      </p>
-
-      <!-- Description -->
-      <p
-        class="animate-fade-in-up text-foreground-subtle mx-auto mt-4 max-w-2xl text-base"
-        style="animation-delay: 0.3s;"
-      >
-        {t.hero.subtitle} {t.hero.referencesPrefix}{' '}
-        <a
-          href="https://dora.dev/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-foreground hover:text-primary underline underline-offset-4"
+  <div class="answer">
+    <div class="answers">
+      {answers.map((answer) => (
+        <div
+          data-answer
+          data-from={answer.from}
+          hidden={answer.from !== initial?.from}
         >
-          {t.hero.referenceDora}
-        </a>
-        {t.hero.referencesSeparator}{' '}
-        <a
-          href="https://owasp.org/www-project-top-ten/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-foreground hover:text-primary underline underline-offset-4"
-        >
-          {t.hero.referenceOwasp}
-        </a>
-        {t.hero.referencesBeforeLast}{' '}
-        <a
-          href="https://developers.openai.com/codex/guides/build-ai-native-engineering-team"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-foreground hover:text-primary underline underline-offset-4"
-        >
-          {t.hero.referenceAgents}
-        </a>
-        .
-      </p>
-
-      <!-- CTAs -->
-      <div
-        class="animate-fade-in-up mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row"
-        style="animation-delay: 0.4s;"
-      >
-        <a
-          href={contactHref}
-          class="border-primary text-primary hover:bg-primary hover:text-primary-foreground inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg border-2 px-8 text-base font-medium transition-all sm:w-auto"
-        >
-          {t.hero.cta}
-        </a>
-        <a
-          href={servicesHref}
-          class="text-foreground-muted hover:text-foreground inline-flex h-12 w-full items-center justify-center gap-2 px-8 text-base font-medium underline underline-offset-4 transition-all sm:w-auto"
-        >
-          {t.hero.secondaryCta}
-        </a>
-      </div>
-
-      <!-- Trust indicators -->
-      <div
-        class="animate-fade-in-up text-foreground-subtle mt-20 flex flex-wrap items-center justify-center gap-4 text-sm"
-        style="animation-delay: 0.5s;"
-      >
-        <span>{t.hero.experience}</span>
-        <span class="text-foreground-subtle/40">&middot;</span>
-        <span>{t.hero.startupsScaleups}</span>
-        <span class="text-foreground-subtle/40">&middot;</span>
-        <span>{t.hero.remoteFirst}</span>
-      </div>
+          <h2>{answer.title}</h2>
+          <p>{answer.body}</p>
+        </div>
+      ))}
     </div>
+    <p class="sr-only" aria-live="polite" data-answer-live></p>
+    <div class="actions">
+      <a href={getLocalizedPath(lang, Route.Contact)} class="button">
+        {hero.cta}
+      </a>
+      {answers.map(
+        (answer) =>
+          'href' in answer && (
+            <a
+              class="link"
+              href={answer.href}
+              aria-label={`${hero.details}: ${answer.title}`}
+              data-answer-link
+              data-from={answer.from}
+              hidden={answer.from !== initial?.from}
+            >
+              {hero.details}
+            </a>
+          )
+      )}
+    </div>
+    <ul class="presets" aria-label={hero.presetsLabel}>
+      {hero.presets.map(({ eighths, label }) => (
+        <li>
+          <button type="button" data-preset={eighths}>
+            <Pie eighths={eighths} />
+            {label}
+          </button>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template: 1fr auto / minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 2rem 2vw;
+    min-height: 100svh;
+    padding: 7.5rem var(--gutter) 2.5rem;
+  }
+
+  .question p {
+    max-width: 32rem;
+    text-wrap: pretty;
+    margin-top: 1.5rem;
+  }
+
+  .dial-area {
+    grid-area: 1 / 2 / 3 / 3;
+    place-self: center end;
+    width: min(100%, 84svh);
+    margin-right: -2vw;
+  }
+
+  .answer {
+    align-self: end;
+    max-width: 46rem;
+  }
+
+  /* Tall enough for the longest answer, so the button never moves */
+  .answers {
+    min-height: 7.4em;
+  }
+
+  .answers > div:not([hidden]) {
+    animation: swap 0.45s var(--settle);
+  }
+
+  @keyframes swap {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+  }
+
+  .answers h2 {
+    font-size: clamp(1.75rem, 2.7vw, 2.75rem);
+  }
+
+  .answers p {
+    max-width: 30rem;
+    margin-top: 0.6em;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.9rem;
+    margin-top: 1.25rem;
+    font-size: 0.8em;
+    font-weight: 600;
+  }
+
+  .presets button {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.5em 0;
+  }
+
+  .presets :global(.pie) {
+    width: 1.5em;
+    transition: transform 0.5s var(--spring);
+  }
+
+  .presets button:hover :global(.pie) {
+    transform: rotate(90deg) scale(1.15);
+  }
+
+  @media (min-width: 801px) and (max-height: 880px) {
+    .hero {
+      row-gap: 1rem;
+      padding-top: 6rem;
+      padding-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: min(7.6vw, 11svh);
+    }
+
+    .question p,
+    .presets {
+      margin-top: 0.75rem;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .hero {
+      display: flex;
+      flex-direction: column;
+      padding-top: 6.5rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 15.5vw, 6rem);
+    }
+
+    .question p {
+      margin-top: 1rem;
+    }
+
+    .dial-area {
+      align-self: center;
+      width: min(100%, 26rem);
+      margin: 0.5rem 0;
+    }
+
+    .answer {
+      align-self: stretch;
+      max-width: none;
+    }
+  }
+</style>

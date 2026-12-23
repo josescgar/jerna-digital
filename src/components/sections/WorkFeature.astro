@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { Route } from '@/features/common/routes.utils';
+import {
+  getTranslations,
+  type Language,
+} from '@/features/i18n/i18n.translations';
+import { getLocalizedPath } from '@/features/i18n/i18n.utils';
+
+interface Props {
+  lang: Language;
+  entry: CollectionEntry<'portfolio'>;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { lang, entry, headingLevel: Heading = 'h2' } = Astro.props;
+const t = getTranslations(lang);
+const { client, summary, image, imageAlt, urlSlug } = entry.data;
+---
+
+<article>
+  <a href={getLocalizedPath(lang, `${Route.Portfolio}/${urlSlug}`)}>
+    {image && (
+      <span class="porthole">
+        <Image
+          src={image}
+          alt={imageAlt ?? ''}
+          widths={[640, 960, 1400]}
+          sizes="(max-width: 800px) 100vw, 52vw"
+        />
+      </span>
+    )}
+    <span class="caption">
+      <Heading>{client}</Heading>
+      <span>{summary}</span>
+      <span class="link">{t.portfolio.viewCase}</span>
+    </span>
+  </a>
+</article>
+
+<style>
+  a {
+    display: flex;
+    align-items: center;
+    gap: 5vw;
+  }
+
+  .porthole {
+    flex: 0 0 52%;
+    aspect-ratio: 1.25;
+    overflow: hidden;
+    background: #f4f8fb;
+    clip-path: circle(39.8% at 50% 50%);
+    transition: clip-path 0.8s var(--settle);
+  }
+
+  a:is(:hover, :focus-visible) .porthole {
+    clip-path: circle(75% at 50% 50%);
+  }
+
+  .porthole :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.8s var(--settle);
+  }
+
+  /* The screenshot hugs its left edge; keep its title inside the circle */
+  a:not(:hover, :focus-visible) .porthole :global(img) {
+    transform: translate(12%, 9%) scale(0.94);
+  }
+
+  .caption {
+    display: grid;
+    justify-items: start;
+    gap: 0.9rem;
+    max-width: 26rem;
+  }
+
+  .caption :is(h2, h3) {
+    font-size: clamp(2rem, 3.8vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  @media (max-width: 800px) {
+    a {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .porthole {
+      flex: none;
+      width: 100%;
+    }
+  }
+</style>

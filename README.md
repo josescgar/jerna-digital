@@ -1,12 +1,12 @@
 # Jerna Digital
 
-Interactive portfolio website for Jerna Digital - Software Development and Engineering Management Consulting.
+Website of Jerna Digital: fractional CTO, technical consulting and AI adoption for the engineering teams of early-stage startups.
 
 ## Tech Stack
 
 - **Framework:** [Astro](https://astro.build/) with React islands
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) v4
-- **Animation:** CSS animations + [Motion](https://motion.dev/)
+- **Animation:** CSS
 - **Type Safety:** TypeScript (strict mode)
 - **Linting:** ESLint 10 + Prettier
 - **Testing:** [Playwright](https://playwright.dev/)
@@ -60,8 +60,8 @@ git push --no-verify
 
 The site supports multiple languages:
 
-- **English** - Default language, served at root URLs (`/`, `/about`, `/services`, etc.)
-- **Spanish** - Available at `/es/` prefix (`/es/`, `/es/about`, `/es/services`, etc.)
+- **English** - Default language, served at root URLs (`/`, `/about/`, `/services/`, etc.)
+- **Spanish** - Available at `/es/` prefix (`/es/`, `/es/about/`, `/es/services/`, etc.)
 
 Language preference is saved to localStorage and can be changed via the language switcher in the header.
 
@@ -84,11 +84,13 @@ The project uses a pragmatic hybrid pattern for interactive Astro code:
 ```
 src/
 ├── components/
-│   ├── ui/           # Base UI components
+│   ├── fraction/     # The dial and its pies
+│   ├── ui/           # Form components, theme toggle
 │   ├── layout/       # Header, Footer, Logo
 │   ├── sections/     # Page sections
 │   └── interactive/  # React islands
 ├── content/
+│   ├── legal/        # Privacy notice
 │   └── portfolio/    # MDX portfolio entries
 ├── layouts/          # Base layout with SEO
 ├── pages/            # Astro pages (i18n)
@@ -98,9 +100,13 @@ src/
 │   ├── common/
 │   │   ├── common.utils.ts
 │   │   └── routes.utils.ts
+│   ├── fraction/
+│   │   └── fraction.utils.ts
 │   ├── i18n/
 │   │   ├── i18n.translations.ts
 │   │   └── i18n.utils.ts
+│   ├── seo/
+│   │   └── structured-data.utils.ts
 │   └── theme/
 │       └── theme.utils.ts
 ```

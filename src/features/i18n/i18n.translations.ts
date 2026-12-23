@@ -26,117 +26,104 @@ export const localeMetadata: Record<
   [Language.ES]: { locale: 'es_ES', hreflang: 'es' },
 };
 
+export type ServiceId = 'consulting' | 'ai' | 'management' | 'fractional';
+
+export interface ServiceCopy {
+  id: ServiceId;
+  /** Lowest number of eighths this service covers. */
+  eighths: number;
+  title: string;
+  /** One line for the dial on the home page. */
+  summary: string;
+  description: string;
+  includes: string[];
+  goodWhen: string[];
+}
+
+interface TitledText {
+  title: string;
+  description: string;
+}
+
+interface PageSeo {
+  title: string;
+  description: string;
+  ogTitle: string;
+}
+
 export interface TranslationStrings {
-  // Site metadata
-  site: {
-    name: string;
-    tagline: string;
-    description: string;
-  };
-  // Navigation
+  site: { name: string; description: string };
   nav: {
-    home: string;
-    about: string;
+    label: string;
     services: string;
+    about: string;
     portfolio: string;
     contact: string;
+    home: string;
+    skipToContent: string;
+    toggleMenu: string;
+    switchLanguage: string;
   };
-  // Hero section
   hero: {
-    greeting: string;
-    name: string;
     title: string;
-    subtitle: string;
+    intro: string;
+    sliderLabel: string;
+    presetsLabel: string;
+    presets: { eighths: number; label: string }[];
+    none: TitledText;
+    whole: TitledText;
     cta: string;
-    secondaryCta: string;
-    availableForProjects: string;
-    experience: string;
-    startupsScaleups: string;
-    remoteFirst: string;
-    referencesPrefix: string;
-    referencesSeparator: string;
-    referencesBeforeLast: string;
-    referenceDora: string;
-    referenceOwasp: string;
-    referenceAgents: string;
+    details: string;
   };
-  // Services section
   services: {
     title: string;
-    subtitle: string;
-    technical: {
-      title: string;
-      description: string;
-      features: string[];
-    };
-    management: {
-      title: string;
-      description: string;
-      features: string[];
-    };
-    fractional: {
-      title: string;
-      description: string;
-      features: string[];
-    };
-    cta: string;
-    whatsIncluded: string;
-    bestFor: string;
-    howWeWork: string;
-    howWeWorkSubtitle: string;
-    process: {
-      discovery: { title: string; description: string };
-      assessment: { title: string; description: string };
-      proposal: { title: string; description: string };
-      engagement: { title: string; description: string };
-    };
-    details: {
-      technical: string[];
-      management: string[];
-      fractional: string[];
-    };
-    useCases: {
-      technical: string[];
-      management: string[];
-      fractional: string[];
-    };
+    intro: string;
+    includes: string;
+    goodWhen: string;
+    items: ServiceCopy[];
+    processTitle: string;
+    process: TitledText[];
+    faqTitle: string;
+    faq: { question: string; answer: string }[];
   };
-  // About section
+  ai: {
+    title: string;
+    body: string;
+    habits: TitledText[];
+    closing: string;
+    link: string;
+  };
   about: {
     title: string;
-    subtitle: string;
-    intro: string;
-    journey: string;
-    approach: {
-      title: string;
-      description: string;
-      items: { title: string; description: string }[];
-    };
-    values: {
-      title: string;
-      items: string[];
-    };
-    milestones: {
-      year: string;
-      title: string;
-      description: string;
-    }[];
-    learnMore: string;
+    intro: string[];
+    careerTitle: string;
+    milestones: { year: string; title: string; description: string }[];
+    approachTitle: string;
+    approach: TitledText[];
+    previewBody: string;
+    link: string;
   };
-  // Contact section
+  portfolio: {
+    title: string;
+    intro: string;
+    homeTitle: string;
+    viewCase: string;
+    backToAll: string;
+    visit: string;
+    code: string;
+    earlierTitle: string;
+    earlierBody: string;
+    earlierLink: string;
+  };
   contact: {
     title: string;
-    subtitle: string;
-    sendMessage: string;
-    sendMessageSubtitle: string;
+    intro: string;
+    formTitle: string;
     otherWays: string;
-    otherWaysSubtitle: string;
-    whatToExpect: string;
+    expectTitle: string;
     expectations: string[];
-    methods: {
-      email: { title: string; description: string };
-      linkedin: { title: string; description: string };
-    };
+    privacy: string;
+    privacyLink: string;
     form: {
       name: string;
       namePlaceholder: string;
@@ -161,312 +148,350 @@ export interface TranslationStrings {
       };
     };
   };
-  // Portfolio
-  portfolio: {
-    title: string;
-    subtitle: string;
-    viewCase: string;
-    backToAll: string;
-    publishedOn: string;
-    featuredBadge: string;
-  };
-  // CTA section
-  cta: {
-    title: string;
-    titleHighlight: string;
-    titleSuffix: string;
-    subtitle: string;
-  };
-  // Footer
-  footer: {
-    copyright: string;
-    builtWith: string;
-    navigation: string;
-    getInTouch: string;
-    getInTouchSubtitle: string;
-  };
-  // Common
-  common: {
-    learnMore: string;
-    getStarted: string;
-    viewAll: string;
-    readMore: string;
-    backToTop: string;
-  };
-  // Language switcher
-  languageSwitcher: {
-    label: string;
-    selectLanguage: string;
-  };
-  // Theme switcher
-  themeSwitcher: {
-    label: string;
-    toggleTheme: string;
-    light: string;
-    dark: string;
-  };
-  // SEO-specific metadata (decoupled from visible UI text)
-  seo: {
-    home: { metaDescription: string; ogTitle: string; ogDescription: string };
-    about: { ogTitle: string; ogDescription: string };
-    services: { ogTitle: string; ogDescription: string };
-    contact: { ogTitle: string; ogDescription: string };
-    portfolio: { ogTitle: string; ogDescription: string };
-  };
+  call: { title: string; body: string; cta: string };
+  notFound: { title: string; body: string; link: string };
+  footer: { copyright: string; privacy: string; updated: string };
+  themeSwitcher: { toggleTheme: string; light: string; dark: string };
+  seo: Record<
+    'home' | 'about' | 'services' | 'contact' | 'portfolio' | 'privacy',
+    PageSeo
+  >;
 }
 
-export const translations: Record<Language, TranslationStrings> = {
+const translations: Record<Language, TranslationStrings> = {
   [Language.EN]: {
     site: {
       name: 'Jerna Digital',
-      tagline: 'AI-First Technical Leadership',
       description:
-        'Fractional CTO & Technical Consulting for early-stage startups. AI-augmented development, architecture, and engineering team building from first commit to Series A.',
+        'Fractional CTO, technical consulting and AI adoption for the engineering teams of early-stage startups.',
     },
     nav: {
-      home: 'Home',
-      about: 'About',
+      label: 'Main',
       services: 'Services',
-      portfolio: 'Portfolio',
-      contact: 'Contact',
+      about: 'About',
+      portfolio: 'Work',
+      contact: 'Let’s talk',
+      home: 'Home',
+      skipToContent: 'Skip to main content',
+      toggleMenu: 'Toggle menu',
+      switchLanguage: 'Ver en español',
     },
     hero: {
-      greeting: "Hi, I'm",
-      name: 'Jose',
-      title:
-        'I help startups build the right technical foundations from first commit to Series A.',
-      subtitle:
-        'Fractional CTO & Technical Consultant. I use AI agents as force multipliers to ship faster without cutting corners.',
-      cta: "Let's Talk",
-      secondaryCta: 'View Services',
-      availableForProjects: 'Open to new projects',
-      experience: 'Hands-on engineering leadership',
-      startupsScaleups: 'Seed to Series A',
-      remoteFirst: 'AI-augmented development',
-      referencesPrefix: 'I align delivery with proven frameworks like',
-      referencesSeparator: ',',
-      referencesBeforeLast: ', and',
-      referenceDora: 'DORA',
-      referenceOwasp: 'OWASP Top 10',
-      referenceAgents: 'Building an AI-Native Engineering Team',
+      title: 'How much CTO do you need?',
+      intro:
+        'I’m Jose Escobar, a fractional CTO: a senior technical lead for early-stage startups, part-time. Drag the slice to see what fits.',
+      sliderLabel: 'Amount of CTO, in eighths',
+      presetsLabel: 'Common amounts',
+      presets: [
+        { eighths: 1, label: 'An audit' },
+        { eighths: 2, label: 'AI adoption' },
+        { eighths: 3, label: 'Team help' },
+        { eighths: 5, label: 'Most of a CTO' },
+      ],
+      none: {
+        title: 'None, honestly.',
+        description: 'Nothing’s on fire. Carry on, and keep your money.',
+      },
+      whole: {
+        title: 'A full-time one.',
+        description:
+          'Then you’ve outgrown me. I’ll help you hire them and hand everything over.',
+      },
+      cta: 'Start with a free call',
+      details: 'What you get',
     },
     services: {
-      title: 'Services',
-      subtitle:
-        'Three ways I help early-stage startups get their technical foundations right',
-      technical: {
-        title: 'Technical Consulting',
-        description:
-          'Software auditing, architecture reviews, and AI-augmented workflows. I review your code, define the right patterns, and set up the tooling your team will actually use.',
-        features: [
-          'Architecture reviews & audits',
-          'Code reviews & patterns',
-          'AI-augmented workflows',
-          'Technical debt remediation',
-        ],
-      },
-      management: {
-        title: 'Engineering Management',
-        description:
-          'Team building, hiring, culture, and delivery processes. Pragmatic engineering management — no cargo-cult agile, no unnecessary ceremonies. Just what works for your stage.',
-        features: [
-          'Team building & hiring',
-          'Engineering culture',
-          'Delivery processes',
-          'Modern tooling adoption',
-        ],
-      },
-      fractional: {
-        title: 'Fractional CTO',
-        description:
-          "The technical co-founder you need but don't have yet. I provide senior technical leadership for non-technical founders — from architecture decisions to investor conversations about your tech.",
-        features: [
-          'Technical strategy',
-          'Founder partnership',
-          'Investor readiness',
-          'AI tooling strategy',
-        ],
-      },
-      cta: 'Learn More',
-      whatsIncluded: "What's included",
-      bestFor: 'Best for',
-      howWeWork: 'How We Work Together',
-      howWeWorkSubtitle:
-        'A straightforward process from discovery to a clear action plan.',
-      process: {
-        discovery: {
-          title: 'Discovery Call',
+      title: 'Take only as much CTO as you need.',
+      intro:
+        'Four ways to work together, from a one-off audit to most of a CTO. Start with a small slice; you can always come back for more.',
+      includes: 'What you get',
+      goodWhen: 'Good when',
+      items: [
+        {
+          id: 'consulting',
+          eighths: 1,
+          title: 'Technical consulting',
+          summary:
+            'An independent check of your code and architecture, before you spend more building on it.',
           description:
-            'A free 30-minute call to understand where you are and where you need to go. No pitch, just an honest conversation.',
+            'A senior second opinion on your code, architecture or stack, before you commit to something expensive.',
+          includes: [
+            'A technical audit of your code and architecture',
+            'Help choosing technologies and vendors',
+            'Security and performance check',
+            'A plan for your technical debt, in order of priority',
+          ],
+          goodWhen: [
+            'You’re about to rebuild a big part of the product',
+            'You’re choosing the stack for a new product',
+            'Investors want technical due diligence',
+            'The product slows down as more people use it',
+          ],
         },
-        assessment: {
-          title: 'Assessment',
+        {
+          id: 'ai',
+          eighths: 2,
+          title: 'AI for engineering teams',
+          summary:
+            'AI does the heavy lifting. Your developers stay in charge of quality and security.',
           description:
-            'I dig into your codebase, team, and processes to find the real blockers — not just the symptoms.',
+            'AI adoption for the whole team, whether your developers use it every day or have barely started. We redesign your workflow so AI does most of the heavy lifting, with your people approving the work and quality and security checks built in.',
+          includes: [
+            'A review of how your team works and where the time goes',
+            'Workflows where AI agents do most of the work, set up in your own repositories',
+            'Your conventions and decisions, written so AI tools follow them',
+            'Human approval where it matters, plus automated quality and security checks',
+            'Hands-on sessions with your developers',
+            'DORA metrics, to see what really changed',
+          ],
+          goodWhen: [
+            'Everyone has the AI tools and nothing got faster',
+            'Code gets written faster than anyone can review it',
+            'Every developer uses AI in their own way',
+            'You’d like to ship more before you hire more',
+          ],
         },
-        proposal: {
-          title: 'Action Plan',
+        {
+          id: 'management',
+          eighths: 3,
+          title: 'Engineering management',
+          summary:
+            'Hiring, culture and delivery for a team that no longer fits in one chat.',
           description:
-            'You get a concrete action plan with priorities, timelines, and clear next steps. No fluff.',
+            'Help with hiring, structure and getting releases out. Enough process for your stage, and no more.',
+          includes: [
+            'Team structure and responsibilities',
+            'A hiring process, and interview training for your team',
+            'A delivery process people actually follow',
+            'Career paths and growth plans',
+            'Coaching for your first engineering managers',
+          ],
+          goodWhen: [
+            'You’re going from founding engineers to several teams',
+            'Releases keep slipping and nobody can say why',
+            'Your best engineer has just become a manager',
+            'You want to shape the culture before it shapes itself',
+          ],
         },
-        engagement: {
-          title: 'Advisory & Support',
+        {
+          id: 'fractional',
+          eighths: 5,
+          title: 'Fractional CTO',
+          summary:
+            'The technical co-founder you don’t have yet: strategy, architecture, investor questions.',
           description:
-            'I guide your team through implementation with ongoing reviews, check-ins, and course corrections.',
+            'I set the technical direction with you, and I’m on your side of the table with investors, vendors and candidates.',
+          includes: [
+            'Technical strategy and roadmap',
+            'The architecture decisions that are hard to undo',
+            'Build or buy, and which vendor',
+            'Technical answers for investors and the board',
+            'A plan for where AI helps, in the team and in the product',
+          ],
+          goodWhen: [
+            'You’re a founder without a technical background',
+            'You’re between pre-seed and Series A with no CTO',
+            'You’re preparing for the next round',
+            'Your team needs senior direction, but not five days a week',
+          ],
         },
-      },
-      details: {
-        technical: [
-          'System architecture review and recommendations',
-          'Code quality and best practices assessment',
-          'Technology stack evaluation and selection',
-          'AI-augmented development workflow setup',
-          'Performance optimization strategies',
-          'Security posture review',
-        ],
-        management: [
-          'Engineering team structure and organization',
-          'Hiring process design and interview training',
-          'Engineering culture and values definition',
-          'Pragmatic delivery process optimization',
-          'Career ladders and growth frameworks',
-          'One-on-one coaching for engineering managers',
-        ],
-        fractional: [
-          'Technical strategy and roadmapping',
-          'Founder-level partnership on technical decisions',
-          'Investor and board communication on tech matters',
-          'Vendor and partnership evaluation',
-          'Build vs. buy decision making',
-          'AI tooling strategy and adoption',
-        ],
-      },
-      useCases: {
-        technical: [
-          'Before a major refactoring initiative',
-          'When selecting technologies for a new product',
-          'During due diligence for fundraising',
-          'When scaling challenges start hitting',
-        ],
-        management: [
-          'Scaling from founding engineers to multiple teams',
-          'Improving engineering velocity and delivery',
-          'Building an engineering culture from scratch',
-          'Developing your first engineering managers',
-        ],
-        fractional: [
-          'Non-technical founders needing a technical partner',
-          'Pre-seed to Series A startups without a CTO',
-          'Companies preparing for their next funding round',
-          'Teams needing senior technical direction part-time',
-        ],
-      },
+      ],
+      processTitle: 'How it works',
+      process: [
+        {
+          title: 'A free call',
+          description:
+            'Thirty minutes to understand where you are and where you need to get to.',
+        },
+        {
+          title: 'A proper look',
+          description:
+            'I go through your code, your team and how you work, to find what’s really slowing you down.',
+        },
+        {
+          title: 'A plan',
+          description:
+            'You get priorities, timelines and next steps, written so you can act on them with or without me.',
+        },
+        {
+          title: 'The work',
+          description:
+            'I guide your team through it with reviews and regular check-ins, and we correct course as we learn.',
+        },
+      ],
+      faqTitle: 'Fair questions',
+      faq: [
+        {
+          question: 'What does a fractional CTO do?',
+          answer:
+            'The same job as a full-time CTO, for part of the week. I set the technical direction, make or review the big decisions, help you hire, and answer investors’ technical questions. It’s also called a part-time CTO or CTO as a service.',
+        },
+        {
+          question: 'When does a startup need a fractional CTO?',
+          answer:
+            'Usually between the first commit and Series A, when technical decisions become expensive to reverse and there is nobody senior to make them. If it’s too early or too late for you, I’ll tell you on the call.',
+        },
+        {
+          question: 'Is the AI service about needing fewer developers?',
+          answer:
+            'No. It’s about the people you already have finishing more of what they start. The decisions stay with them.',
+        },
+        {
+          question: 'How will I know the team got faster?',
+          answer:
+            'With DORA metrics, the usual way to measure software delivery: how often you release, how long a change takes to reach users, how often a release breaks something, and how quickly you recover. We measure before changing anything, then compare.',
+        },
+        {
+          question: 'Is it safe to let AI write most of the code?',
+          answer:
+            'Yes, if the workflow is built for it. Your developers approve the plan before the code and the result before it ships. Automated tests and security checks run on every change, and AI tools only get the access they need.',
+        },
+        {
+          question: 'Can you help with technical due diligence?',
+          answer:
+            'Yes. Before a funding round I review your code, architecture and security, point out what investors are likely to question, and help you prepare the answers.',
+        },
+        {
+          question: 'What happens when we stop working together?',
+          answer:
+            'You keep everything. Decisions and processes are written down as we go, and your team knows how to carry on. My goal is to stop being necessary.',
+        },
+        {
+          question: 'Where do you work?',
+          answer: 'Remotely, in English or Spanish.',
+        },
+      ],
+    },
+    ai: {
+      title: 'Let AI do the heavy lifting. Your team stays in charge.',
+      body: 'Adding AI to the way you already work only gets you so far. I rebuild the workflow around it, so AI agents do most of the building and testing. Your people decide what to build and approve what ships, with quality and security checked on every change.',
+      habits: [
+        {
+          title: 'Clear work',
+          description:
+            'Every task says what “done” means, with the context an AI agent needs to do it well.',
+        },
+        {
+          title: 'AI does the bulk',
+          description:
+            'Agents write and test most of the code, inside your own repositories.',
+        },
+        {
+          title: 'People in the loop',
+          description:
+            'Your developers approve the plan and the result. Nothing ships without them.',
+        },
+        {
+          title: 'Quality and security',
+          description:
+            'Automated tests and security checks on every change, whoever or whatever wrote it.',
+        },
+      ],
+      closing: 'And we measure it, before and after.',
+      link: 'See the AI service',
     },
     about: {
-      title: 'About',
-      subtitle: 'The technical partner startups need at their earliest stages',
-      intro:
-        "I'm Jose, a software engineer and engineering leader who spent over a decade building products and scaling teams in the iGaming industry — one of the most regulated, high-stakes, and technically demanding sectors out there. I've held CTO and Head of Engineering roles at companies shipping software at massive scale under strict compliance. Now I bring that same rigor to early-stage startups, augmented by AI tools that multiply what a small team can deliver.",
-      journey: 'My Journey',
-      approach: {
-        title: 'My Approach',
-        description:
-          "I've been the engineer, the tech lead, the engineering manager, the head of engineering and the CTO. I know what it's like at every level, and I bring that full-stack perspective to every engagement.",
-        items: [
-          {
-            title: 'Strategic, Then Tactical',
-            description:
-              'I start with the big picture — architecture, strategy, priorities — then get into the details through reviews and guidance.',
-          },
-          {
-            title: 'AI as a Force Multiplier',
-            description:
-              'I use AI agents daily to multiply output — and I teach your team to do the same.',
-          },
-          {
-            title: 'Transfer Everything',
-            description:
-              'My goal is to make myself unnecessary. Every process, decision, and pattern gets documented and handed over.',
-          },
-          {
-            title: 'Startup-Stage Pragmatism',
-            description:
-              'Perfect is the enemy of shipped. I optimize for what moves the needle now, not what looks good in a design doc.',
-          },
-        ],
-      },
-      values: {
-        title: 'Values',
-        items: [
-          'Radical Honesty',
-          'Ship Over Perfect',
-          "Teach, Don't Just Do",
-          'People First',
-        ],
-      },
+      title: 'I’ve been the engineer, the lead and the CTO.',
+      intro: [
+        'I’m Jose Escobar. I spent over a decade building products and scaling teams in iGaming, one of the most regulated corners of software, up to Head of Engineering and CTO.',
+        'Startups need that kind of experience long before they can keep a CTO busy all week. So I offer it in slices.',
+      ],
+      careerTitle: 'How I got here',
       milestones: [
         {
           year: '2012',
-          title: 'Software Engineer',
+          title: 'Software engineer',
           description:
-            'Started building web applications and backend systems, learning the fundamentals of scalable software from the ground up.',
+            'Web applications and backend systems, learning what makes software last.',
         },
         {
           year: '2016',
-          title: 'Engineering Lead',
+          title: 'Engineering lead',
           description:
-            'Moved into technical leadership in the iGaming industry, leading teams building high-throughput, regulated platforms.',
+            'Led teams building high-traffic, regulated platforms in iGaming.',
         },
         {
           year: '2019',
-          title: 'CTO & Head of Engineering',
+          title: 'CTO and Head of Engineering',
           description:
-            'Held CTO and Head of Engineering roles in the iGaming industry, scaling teams and shipping products in one of the most demanding regulated sectors.',
+            'Grew teams and shipped products under strict compliance.',
         },
         {
           year: '2026',
           title: 'Jerna Digital',
           description:
-            'Founded Jerna Digital to help early-stage startups build their technical foundations right — with AI-augmented workflows from day one.',
+            'The same experience, for startups, in the amount they need.',
         },
       ],
-      learnMore: 'Learn more about my approach',
+      approachTitle: 'How I work',
+      approach: [
+        {
+          title: 'Hands on',
+          description:
+            'I get into the code and the reviews with your team. You get more than advice.',
+        },
+        {
+          title: 'Shipping beats planning',
+          description:
+            'A short plan, then something real in front of users. That teaches us more than another month of planning.',
+        },
+        {
+          title: 'Straight talk',
+          description:
+            'Founders, investors and developers all get a clear answer, in words they can use.',
+        },
+        {
+          title: 'I hand everything over',
+          description:
+            'Your team learns as we work and decisions get written down, so nothing depends on me being around.',
+        },
+      ],
+      previewBody:
+        'I spent over a decade building products and growing teams in iGaming, with heavy traffic and strict compliance. Startups get that experience hands on, without hiring a full-time CTO.',
+      link: 'More about me',
+    },
+    portfolio: {
+      title: 'Work you can poke at.',
+      intro:
+        'A product I built. It’s live and open source, so you can judge for yourself.',
+      homeTitle: 'A product I took from idea to launch',
+      viewCase: 'Read the case study',
+      backToAll: 'All work',
+      visit: 'Visit the site',
+      code: 'See the code',
+      earlierTitle: 'The rest happened inside companies.',
+      earlierBody:
+        'Over a decade of regulated, high-traffic platforms in iGaming doesn’t come with a public link. I’m happy to talk about it.',
+      earlierLink: 'See my career',
     },
     contact: {
-      title: 'Get in Touch',
-      subtitle:
-        "Need a technical audit, a fractional CTO, or help building your engineering team? Let's figure out the right next step together.",
-      sendMessage: 'Send a message',
-      sendMessageSubtitle:
-        "Fill out the form below and I'll get back to you within 24-48 hours.",
-      otherWays: 'Other ways to reach me',
-      otherWaysSubtitle:
-        'Prefer a different method? Feel free to reach out through any of these channels.',
-      whatToExpect: 'What to expect',
+      title: 'Tell me where you’re stuck.',
+      intro: 'A few lines are enough. The first half-hour call is free.',
+      formTitle: 'Send me a message',
+      otherWays: 'Or write to me directly',
+      expectTitle: 'What happens next',
       expectations: [
-        'Response within 24-48 hours',
-        'No obligations or pressure',
-        "Honest assessment — if I can't help, I'll tell you",
+        'I reply within 48 hours.',
+        'We find thirty minutes to talk. No pitch deck needed.',
+        'You get an honest answer, even if it’s “you don’t need me”.',
       ],
-      methods: {
-        email: { title: 'Email', description: 'For general inquiries' },
-        linkedin: { title: 'LinkedIn', description: 'Connect professionally' },
-      },
+      privacy:
+        'I only use your details to reply to you. Web3Forms delivers the message to my inbox.',
+      privacyLink: 'Privacy notice',
       form: {
         name: 'Name',
         namePlaceholder: 'Your name',
         email: 'Email',
-        emailPlaceholder: 'your@email.com',
+        emailPlaceholder: 'you@company.com',
         message: 'Message',
-        messagePlaceholder:
-          'Tell me about your startup and where you need technical help...',
-        submit: 'Send Message',
+        messagePlaceholder: 'What are you building, and what’s in the way?',
+        submit: 'Send message',
         sending: 'Sending...',
-        success: 'Message sent successfully!',
-        successSubtitle: "I'll get back to you within 24-48 hours.",
-        error: 'Something went wrong',
+        success: 'Message sent.',
+        successSubtitle: 'I’ll reply within 48 hours.',
+        error: 'That didn’t send.',
         errorSubtitle:
-          'Please try again or email me directly at jose.escobar.dev@gmail.com',
+          'Please try again, or email me at jose.escobar.dev@gmail.com',
         tryAgain: 'Try again',
         validation: {
           nameRequired: 'Name is required',
@@ -478,419 +503,468 @@ export const translations: Record<Language, TranslationStrings> = {
         },
       },
     },
-    portfolio: {
-      title: 'Portfolio',
-      subtitle: 'Real problems, real solutions — from early-stage to scale',
-      viewCase: 'View Case Study',
-      backToAll: 'Back to Portfolio',
-      publishedOn: 'Published on',
-      featuredBadge: 'Featured',
+    call: {
+      title: 'The first half hour is free.',
+      body: 'Tell me where you are and where you need to get to. If I can’t help, I’ll say so.',
+      cta: 'Send me a message',
     },
-    cta: {
-      title: 'Need a technical partner for',
-      titleHighlight: 'your startup',
-      titleSuffix: '?',
-      subtitle:
-        "Drop me a message — no pitch deck required. Let's figure out if I can help.",
+    notFound: {
+      title: 'Nothing on this plate.',
+      body: 'The page you’re looking for doesn’t exist, or it has moved.',
+      link: 'Back to the start',
     },
     footer: {
-      copyright: '\u00A9 {year} Jerna Digital. All rights reserved.',
-      builtWith: 'Built with Astro',
-      navigation: 'Navigation',
-      getInTouch: 'Get in Touch',
-      getInTouchSubtitle:
-        "Building something and need a technical partner? Let's talk.",
-    },
-    common: {
-      learnMore: 'Learn More',
-      getStarted: 'Get Started',
-      viewAll: 'View All',
-      readMore: 'Read More',
-      backToTop: 'Back to Top',
-    },
-    languageSwitcher: {
-      label: 'Language',
-      selectLanguage: 'Select language',
+      copyright: '© {year} Jerna Digital',
+      privacy: 'Privacy',
+      updated: 'Last updated',
     },
     themeSwitcher: {
-      label: 'Theme',
       toggleTheme: 'Toggle theme',
       light: 'Light',
       dark: 'Dark',
     },
     seo: {
       home: {
-        metaDescription:
-          'Fractional CTO and technical consulting for early-stage startups. Architecture, AI workflows, and engineering teams from seed to Series A.',
-        ogTitle:
-          'Jerna Digital \u2014 AI-First Technical Leadership for Startups',
-        ogDescription:
-          'Fractional CTO & Technical Consulting for early-stage startups. AI-augmented development, architecture, and engineering team building.',
+        title: 'Fractional CTO for startups',
+        description:
+          'Fractional CTO and technical consulting for early-stage startups, part-time: architecture, hiring, and AI adoption that makes your team faster.',
+        ogTitle: 'How much CTO do you need? Fractional CTO for startups',
       },
       about: {
-        ogTitle:
-          'About Jose Escobar \u2014 Fractional CTO & Engineering Leader',
-        ogDescription:
-          'Engineering leader turned startup advisor. Former CTO in iGaming, now helping early-stage teams build the right technical foundations with AI.',
+        title: 'About Jose Escobar, fractional CTO',
+        description:
+          'Jose Escobar went from software engineer to CTO in iGaming, and now works as a fractional CTO for early-stage startups, remotely.',
+        ogTitle: 'Jose Escobar: from engineer to fractional CTO',
       },
       services: {
-        ogTitle:
-          'Services \u2014 Technical Consulting & Fractional CTO Leadership',
-        ogDescription:
-          'Technical consulting, engineering management, and fractional CTO services for early-stage startups. From first commit to Series A.',
+        title: 'Fractional CTO services for startups',
+        description:
+          'Technical audits and due diligence, AI adoption for engineering teams, engineering management and a fractional CTO for startups.',
+        ogTitle: 'Fractional CTO, technical audits and AI for your team',
       },
       contact: {
-        ogTitle:
-          'Get in Touch \u2014 Start Your Technical Partnership with Jerna',
-        ogDescription:
-          'Need a technical audit, a fractional CTO, or help building your engineering team? Book a free 30-minute discovery call to get started.',
+        title: 'Free 30-minute call with a CTO',
+        description:
+          'Need a technical audit, a fractional CTO or a faster team with AI? Send a few lines. The first 30-minute call is free.',
+        ogTitle: 'Talk to a fractional CTO: the first half hour is free',
       },
       portfolio: {
-        ogTitle:
-          'Portfolio \u2014 Real Startup Problems, Real Technical Solutions',
-        ogDescription:
-          'Case studies showing how early-stage startups solve real technical challenges: architecture, team building, AI-augmented development.',
+        title: 'Open-source product case study',
+        description:
+          'A product built by Jose Escobar, fractional CTO at Jerna Digital. It’s live and open source, with the decisions behind it explained.',
+        ogTitle: 'A product case study from a fractional CTO',
+      },
+      privacy: {
+        title: 'Privacy notice',
+        description:
+          'What Jerna Digital does with your data: no cookies, no analytics, and contact details used only to reply to you. Your rights and how to use them.',
+        ogTitle: 'Privacy notice: how Jerna Digital uses your data',
       },
     },
   },
   [Language.ES]: {
     site: {
       name: 'Jerna Digital',
-      tagline: 'Liderazgo T\u00E9cnico AI-First',
       description:
-        'CTO Fraccional y Consultor\u00EDa T\u00E9cnica para startups en fase inicial. Desarrollo potenciado por IA, arquitectura y construcci\u00F3n de equipos de ingenier\u00EDa desde el primer commit hasta la Serie A.',
+        'CTO fraccional, consultoría tecnológica y adopción de IA para los equipos de desarrollo de startups en fase inicial.',
     },
     nav: {
-      home: 'Inicio',
-      about: 'Sobre m\u00ED',
+      label: 'Principal',
       services: 'Servicios',
-      portfolio: 'Portfolio',
-      contact: 'Contacto',
+      about: 'Sobre mí',
+      portfolio: 'Proyectos',
+      contact: 'Hablemos',
+      home: 'Inicio',
+      skipToContent: 'Saltar al contenido',
+      toggleMenu: 'Abrir o cerrar el menú',
+      switchLanguage: 'View in English',
     },
     hero: {
-      greeting: 'Hola, soy',
-      name: 'Jose',
-      title:
-        'Ayudo a startups a construir las bases t\u00E9cnicas correctas desde el primer commit hasta la Serie A.',
-      subtitle:
-        'CTO Fraccional y Consultor T\u00E9cnico. Uso agentes de IA como multiplicadores de fuerza para entregar m\u00E1s r\u00E1pido sin sacrificar calidad.',
-      cta: 'Hablemos',
-      secondaryCta: 'Ver Servicios',
-      availableForProjects: 'Abierto a nuevos proyectos',
-      experience: 'Liderazgo de ingenier\u00EDa hands-on',
-      startupsScaleups: 'De Seed a Serie A',
-      remoteFirst: 'Desarrollo potenciado por IA',
-      referencesPrefix: 'Trabajo con marcos probados como',
-      referencesSeparator: ',',
-      referencesBeforeLast: ' y',
-      referenceDora: 'DORA',
-      referenceOwasp: 'OWASP Top 10',
-      referenceAgents: 'Building an AI-Native Engineering Team',
+      title: '¿Cuánto CTO necesitas?',
+      intro:
+        'Soy Jose Escobar, CTO fraccional: dirección técnica sénior para startups en fase inicial, a tiempo parcial. Arrastra la porción y mira qué te encaja.',
+      sliderLabel: 'Cantidad de CTO, en octavos',
+      presetsLabel: 'Cantidades habituales',
+      presets: [
+        { eighths: 1, label: 'Una auditoría' },
+        { eighths: 2, label: 'Adoptar la IA' },
+        { eighths: 3, label: 'El equipo' },
+        { eighths: 5, label: 'Casi uno entero' },
+      ],
+      none: {
+        title: 'Ninguno, la verdad.',
+        description:
+          'No hay ningún fuego que apagar. Sigue a lo tuyo y ahórrate el dinero.',
+      },
+      whole: {
+        title: 'Uno a tiempo completo.',
+        description:
+          'Entonces ya me quedo corto. Te ayudo a contratarlo y se lo dejo todo en orden.',
+      },
+      cta: 'Pide una llamada gratis',
+      details: 'Qué incluye',
     },
     services: {
-      title: 'Servicios',
-      subtitle:
-        'Tres formas en las que ayudo a startups en fase inicial a sentar sus bases t\u00E9cnicas',
-      technical: {
-        title: 'Consultor\u00EDa T\u00E9cnica',
-        description:
-          'Auditor\u00EDa de software, revisiones de arquitectura y flujos de trabajo potenciados por IA. Reviso tu c\u00F3digo, defino los patrones correctos y configuro las herramientas que tu equipo realmente usar\u00E1.',
-        features: [
-          'Revisiones y auditor\u00EDas de arquitectura',
-          'Revisiones de c\u00F3digo y patrones',
-          'Flujos de trabajo con IA',
-          'Remediaci\u00F3n de deuda t\u00E9cnica',
-        ],
-      },
-      management: {
-        title: 'Engineering Management',
-        description:
-          'Construcci\u00F3n de equipos, contrataci\u00F3n, cultura y procesos de entrega. Gesti\u00F3n pragm\u00E1tica \u2014 sin agile de manual, sin ceremonias innecesarias. Solo lo que funciona para tu etapa.',
-        features: [
-          'Construcci\u00F3n de equipos y contrataci\u00F3n',
-          'Cultura de ingenier\u00EDa',
-          'Procesos de entrega',
-          'Adopci\u00F3n de herramientas modernas',
-        ],
-      },
-      fractional: {
-        title: 'CTO Fraccional',
-        description:
-          'El cofundador t\u00E9cnico que necesitas pero a\u00FAn no tienes. Proporciono liderazgo t\u00E9cnico senior para founders no t\u00E9cnicos \u2014 desde decisiones de arquitectura hasta conversaciones con inversores sobre tu tecnolog\u00EDa.',
-        features: [
-          'Estrategia t\u00E9cnica',
-          'Partnership con founders',
-          'Preparaci\u00F3n para inversores',
-          'Estrategia de herramientas IA',
-        ],
-      },
-      cta: 'Saber M\u00E1s',
-      whatsIncluded: 'Qu\u00E9 incluye',
-      bestFor: 'Ideal para',
-      howWeWork: 'C\u00F3mo Trabajamos Juntos',
-      howWeWorkSubtitle:
-        'Un proceso directo desde el descubrimiento hasta un plan de acci\u00F3n claro.',
-      process: {
-        discovery: {
-          title: 'Llamada de Descubrimiento',
+      title: 'Contrata solo el CTO que necesitas.',
+      intro:
+        'Cuatro formas de trabajar juntos, de una auditoría puntual a casi un CTO entero. Empieza por una porción pequeña; siempre puedes repetir.',
+      includes: 'Qué incluye',
+      goodWhen: 'Encaja si',
+      items: [
+        {
+          id: 'consulting',
+          eighths: 1,
+          title: 'Consultoría tecnológica',
+          summary:
+            'Una revisión independiente de tu código y tu arquitectura, antes de seguir invirtiendo.',
           description:
-            'Una llamada gratuita de 30 minutos para entender d\u00F3nde est\u00E1s y a d\u00F3nde necesitas llegar. Sin pitch, solo una conversaci\u00F3n honesta.',
+            'Una segunda opinión experta sobre tu código, tu arquitectura o tu stack antes de comprometerte con algo caro.',
+          includes: [
+            'Una auditoría técnica de tu código y tu arquitectura',
+            'Ayuda para elegir tecnologías y proveedores',
+            'Revisión de seguridad y rendimiento',
+            'Un plan para tu deuda técnica, por orden de prioridad',
+          ],
+          goodWhen: [
+            'Estás a punto de rehacer buena parte del producto',
+            'Estás eligiendo el stack de un producto nuevo',
+            'Los inversores piden una due diligence técnica',
+            'El producto va más lento cuanta más gente lo usa',
+          ],
         },
-        assessment: {
-          title: 'Evaluaci\u00F3n',
+        {
+          id: 'ai',
+          eighths: 2,
+          title: 'IA para equipos de desarrollo',
+          summary:
+            'La IA hace el trabajo pesado. Tu equipo sigue al mando de la calidad y la seguridad.',
           description:
-            'Analizo tu c\u00F3digo, equipo y procesos para encontrar los verdaderos bloqueos \u2014 no solo los s\u00EDntomas.',
+            'Adopción de IA para todo el equipo, tanto si ya la usa a diario como si acaba de empezar. Rediseñamos vuestro flujo de trabajo para que la IA haga la mayor parte del trabajo pesado, con tu gente aprobando lo que sale y controles de calidad y seguridad integrados.',
+          includes: [
+            'Un análisis de cómo trabaja tu equipo y dónde se va el tiempo',
+            'Flujos en los que los agentes de IA hacen la mayor parte, en tus propios repositorios',
+            'Tus convenciones y decisiones, escritas para que la IA las siga',
+            'Aprobación humana donde importa, más controles automáticos de calidad y seguridad',
+            'Sesiones prácticas con tus desarrolladores',
+            'Métricas DORA, para ver qué ha cambiado de verdad',
+          ],
+          goodWhen: [
+            'Todos tienen las herramientas de IA y nada va más rápido',
+            'Se escribe más código del que nadie puede revisar',
+            'Cada desarrollador usa la IA a su manera',
+            'Quieres entregar más antes de contratar más',
+          ],
         },
-        proposal: {
-          title: 'Plan de Acci\u00F3n',
+        {
+          id: 'management',
+          eighths: 3,
+          title: 'Gestión de equipos de desarrollo',
+          summary:
+            'Contratación, cultura y entregas para un equipo que ya no cabe en un solo chat.',
           description:
-            'Recibes un plan de acci\u00F3n concreto con prioridades, plazos y pr\u00F3ximos pasos claros. Sin relleno.',
+            'Ayuda para contratar, organizar el equipo y entregar a tiempo. El proceso justo para tu etapa, y nada más.',
+          includes: [
+            'Estructura del equipo y responsabilidades',
+            'Un proceso de selección, y formación en entrevistas para tu equipo',
+            'Un proceso de entrega que la gente siga de verdad',
+            'Planes de carrera y de crecimiento',
+            'Mentoría para tus primeros responsables de equipo',
+          ],
+          goodWhen: [
+            'Pasas de un puñado de desarrolladores a varios equipos',
+            'Las entregas se retrasan y nadie sabe decir por qué',
+            'Tu mejor desarrollador acaba de pasar a dirigir el equipo',
+            'Quieres dar forma a la cultura antes de que se forme sola',
+          ],
         },
-        engagement: {
-          title: 'Asesor\u00EDa y Soporte',
+        {
+          id: 'fractional',
+          eighths: 5,
+          title: 'CTO fraccional',
+          summary:
+            'El cofundador técnico que aún no tienes: estrategia, arquitectura y preguntas de inversores.',
           description:
-            'Gu\u00EDo a tu equipo durante la implementaci\u00F3n con revisiones continuas, seguimiento y correcciones de rumbo.',
+            'Marco contigo la dirección técnica y estoy de tu parte ante inversores, proveedores y candidatos.',
+          includes: [
+            'Estrategia técnica y roadmap',
+            'Las decisiones de arquitectura difíciles de deshacer',
+            'Construir o comprar, y a qué proveedor',
+            'Respuestas técnicas para inversores y consejo',
+            'Un plan de dónde ayuda la IA, en el equipo y en el producto',
+          ],
+          goodWhen: [
+            'Has fundado una empresa y no tienes perfil técnico',
+            'Estás entre pre-seed y Serie A y no tienes CTO',
+            'Estás preparando la próxima ronda',
+            'Tu equipo necesita dirección sénior, pero no cinco días a la semana',
+          ],
         },
-      },
-      details: {
-        technical: [
-          'Revisi\u00F3n de arquitectura de sistemas y recomendaciones',
-          'Evaluaci\u00F3n de calidad de c\u00F3digo y mejores pr\u00E1cticas',
-          'Evaluaci\u00F3n y selecci\u00F3n de stack tecnol\u00F3gico',
-          'Configuraci\u00F3n de flujos de desarrollo con IA',
-          'Estrategias de optimizaci\u00F3n de rendimiento',
-          'Revisi\u00F3n de postura de seguridad',
-        ],
-        management: [
-          'Estructura y organizaci\u00F3n del equipo de ingenier\u00EDa',
-          'Dise\u00F1o de procesos de contrataci\u00F3n y formaci\u00F3n en entrevistas',
-          'Definici\u00F3n de cultura y valores de ingenier\u00EDa',
-          'Optimizaci\u00F3n pragm\u00E1tica de procesos de entrega',
-          'Planes de carrera y frameworks de crecimiento',
-          'Coaching individual para managers de ingenier\u00EDa',
-        ],
-        fractional: [
-          'Estrategia t\u00E9cnica y roadmapping',
-          'Partnership a nivel de founder en decisiones t\u00E9cnicas',
-          'Comunicaci\u00F3n con inversores y junta sobre temas t\u00E9cnicos',
-          'Evaluaci\u00F3n de proveedores y partnerships',
-          'Toma de decisiones build vs. buy',
-          'Estrategia de adopci\u00F3n de herramientas IA',
-        ],
-      },
-      useCases: {
-        technical: [
-          'Antes de una iniciativa de refactorizaci\u00F3n importante',
-          'Al seleccionar tecnolog\u00EDas para un nuevo producto',
-          'Durante la due diligence para rondas de financiaci\u00F3n',
-          'Cuando empiezan los problemas de escalabilidad',
-        ],
-        management: [
-          'Escalando de los ingenieros fundadores a m\u00FAltiples equipos',
-          'Mejorando la velocidad de ingenier\u00EDa y entrega',
-          'Construyendo una cultura de ingenier\u00EDa desde cero',
-          'Desarrollando a tus primeros managers de ingenier\u00EDa',
-        ],
-        fractional: [
-          'Founders no t\u00E9cnicos que necesitan un socio t\u00E9cnico',
-          'Startups de pre-seed a Serie A sin CTO',
-          'Empresas prepar\u00E1ndose para su pr\u00F3xima ronda',
-          'Equipos que necesitan direcci\u00F3n t\u00E9cnica senior a tiempo parcial',
-        ],
-      },
+      ],
+      processTitle: 'Cómo funciona',
+      process: [
+        {
+          title: 'Una llamada gratis',
+          description:
+            'Treinta minutos para entender dónde estás y adónde quieres llegar.',
+        },
+        {
+          title: 'Un análisis a fondo',
+          description:
+            'Reviso tu código, tu equipo y vuestra forma de trabajar para encontrar lo que de verdad os frena.',
+        },
+        {
+          title: 'Un plan',
+          description:
+            'Recibes prioridades, plazos y próximos pasos, escritos para que puedas seguirlos conmigo o sin mí.',
+        },
+        {
+          title: 'El trabajo',
+          description:
+            'Acompaño a tu equipo con revisiones y seguimiento, y corregimos el rumbo según aprendemos.',
+        },
+      ],
+      faqTitle: 'Preguntas frecuentes',
+      faq: [
+        {
+          question: '¿Qué hace un CTO fraccional?',
+          answer:
+            'El mismo trabajo que un CTO a tiempo completo, durante parte de la semana. Marco la dirección técnica, tomo o reviso las grandes decisiones, te ayudo a contratar y respondo a las preguntas técnicas de los inversores. También se le llama CTO externo o CTO as a service.',
+        },
+        {
+          question: '¿Cuándo necesita una startup un CTO fraccional?',
+          answer:
+            'Normalmente entre el primer commit y la Serie A, cuando deshacer una decisión técnica empieza a salir caro y no hay nadie sénior que la tome. Si para ti es pronto o ya es tarde, te lo diré en la llamada.',
+        },
+        {
+          question:
+            '¿El servicio de IA sirve para necesitar menos desarrolladores?',
+          answer:
+            'No. Sirve para que la gente que ya tienes termine más de lo que empieza. Las decisiones siguen siendo suyas.',
+        },
+        {
+          question: '¿Cómo sabré que el equipo va más rápido?',
+          answer:
+            'Con las métricas DORA, la forma habitual de medir la entrega de software: cada cuánto publicáis, cuánto tarda un cambio en llegar a los usuarios, cada cuánto falla una versión y cuánto tardáis en recuperaros. Medimos antes de cambiar nada y después comparamos.',
+        },
+        {
+          question: '¿Es seguro que la IA escriba la mayor parte del código?',
+          answer:
+            'Sí, si el flujo de trabajo está pensado para ello. Tus desarrolladores aprueban el plan antes del código y el resultado antes de publicarlo. Cada cambio pasa tests y controles de seguridad automáticos, y las herramientas de IA solo tienen los permisos que necesitan.',
+        },
+        {
+          question: '¿Me ayudas con una due diligence técnica?',
+          answer:
+            'Sí. Antes de la ronda reviso tu código, tu arquitectura y la seguridad, señalo lo que los inversores pueden cuestionar y te ayudo a preparar las respuestas.',
+        },
+        {
+          question: '¿Qué pasa cuando dejamos de trabajar juntos?',
+          answer:
+            'Te lo quedas todo. Las decisiones y los procesos se documentan sobre la marcha y tu equipo sabe cómo seguir. Mi objetivo es dejar de ser necesario.',
+        },
+        {
+          question: '¿Dónde trabajas?',
+          answer: 'En remoto, en español o en inglés.',
+        },
+      ],
+    },
+    ai: {
+      title: 'Que la IA haga el trabajo pesado. Tu equipo sigue al mando.',
+      body: 'Añadir IA a la forma de trabajar de siempre da para poco. Rehago el flujo de trabajo en torno a ella, para que los agentes de IA construyan y prueben la mayor parte. Tu gente decide qué se hace y aprueba lo que se publica, con la calidad y la seguridad comprobadas en cada cambio.',
+      habits: [
+        {
+          title: 'Tareas claras',
+          description:
+            'Cada tarea dice qué significa «terminado», con el contexto que un agente de IA necesita para hacerla bien.',
+        },
+        {
+          title: 'La IA hace el grueso',
+          description:
+            'Los agentes escriben y prueban la mayor parte del código, en tus propios repositorios.',
+        },
+        {
+          title: 'Decide una persona',
+          description:
+            'Tus desarrolladores aprueban el plan y el resultado. Nada se publica sin ellos.',
+        },
+        {
+          title: 'Calidad y seguridad',
+          description:
+            'Tests y controles de seguridad automáticos en cada cambio, lo haya escrito quien lo haya escrito.',
+        },
+      ],
+      closing: 'Y lo medimos, antes y después.',
+      link: 'Ver el servicio de IA',
     },
     about: {
-      title: 'Sobre m\u00ED',
-      subtitle:
-        'El socio t\u00E9cnico que las startups necesitan en sus primeras etapas',
-      intro:
-        'Soy Jose, ingeniero de software y l\u00EDder de ingenier\u00EDa con m\u00E1s de una d\u00E9cada de experiencia construyendo productos y escalando equipos en la industria del iGaming \u2014 uno de los sectores m\u00E1s regulados, exigentes y t\u00E9cnicamente complejos que existen. He ocupado puestos de CTO y Head of Engineering en empresas que entregaban software a gran escala bajo estricto cumplimiento normativo. Ahora llevo ese mismo rigor a startups en fase inicial, potenciado por herramientas de IA que multiplican lo que un equipo peque\u00F1o puede entregar.',
-      journey: 'Mi Trayectoria',
-      approach: {
-        title: 'Mi Enfoque',
-        description:
-          'He sido el ingeniero, el tech lead, el engineering manager, el head of engineering y el CTO. S\u00E9 c\u00F3mo es en cada nivel, y llevo esa perspectiva completa a cada colaboraci\u00F3n.',
-        items: [
-          {
-            title: 'Estrat\u00E9gico, Luego T\u00E1ctico',
-            description:
-              'Empiezo con la visi\u00F3n general \u2014 arquitectura, estrategia, prioridades \u2014 y luego entro en los detalles con revisiones y gu\u00EDa.',
-          },
-          {
-            title: 'IA como Multiplicador de Fuerza',
-            description:
-              'Uso agentes de IA a diario para multiplicar resultados \u2014 y ense\u00F1o a tu equipo a hacer lo mismo.',
-          },
-          {
-            title: 'Transferir Todo',
-            description:
-              'Mi objetivo es hacerme innecesario. Cada proceso, decisi\u00F3n y patr\u00F3n queda documentado y entregado.',
-          },
-          {
-            title: 'Pragmatismo de Startup',
-            description:
-              'Lo perfecto es enemigo de lo entregado. Optimizo para lo que mueve la aguja ahora, no para lo que queda bonito en un documento.',
-          },
-        ],
-      },
-      values: {
-        title: 'Valores',
-        items: [
-          'Honestidad Radical',
-          'Entregar Antes que Perfeccionar',
-          'Ense\u00F1ar, No Solo Hacer',
-          'Las Personas Primero',
-        ],
-      },
+      title: 'He sido ingeniero, responsable técnico y CTO.',
+      intro: [
+        'Soy Jose Escobar. He pasado más de una década creando productos y haciendo crecer equipos en iGaming, uno de los rincones más regulados del software, hasta llegar a Head of Engineering y CTO.',
+        'Las startups necesitan esa experiencia mucho antes de poder ocupar a un CTO toda la semana. Por eso la ofrezco en porciones.',
+      ],
+      careerTitle: 'Cómo he llegado aquí',
       milestones: [
         {
           year: '2012',
-          title: 'Ingeniero de Software',
+          title: 'Ingeniero de software',
           description:
-            'Comenc\u00E9 construyendo aplicaciones web y sistemas backend, aprendiendo los fundamentos del software escalable desde la base.',
+            'Aplicaciones web y sistemas backend, aprendiendo qué hace que el software dure.',
         },
         {
           year: '2016',
-          title: 'L\u00EDder de Ingenier\u00EDa',
+          title: 'Responsable de desarrollo',
           description:
-            'Pas\u00E9 al liderazgo t\u00E9cnico en la industria del iGaming, liderando equipos que constru\u00EDan plataformas reguladas de alto rendimiento.',
+            'Dirigí equipos que construían plataformas reguladas y de mucho tráfico en iGaming.',
         },
         {
           year: '2019',
           title: 'CTO y Head of Engineering',
           description:
-            'Ocup\u00E9 roles de CTO y Head of Engineering en la industria del iGaming, escalando equipos y entregando productos en uno de los sectores regulados m\u00E1s exigentes.',
+            'Hice crecer equipos y lancé productos bajo una normativa estricta.',
         },
         {
           year: '2026',
           title: 'Jerna Digital',
           description:
-            'Fund\u00E9 Jerna Digital para ayudar a startups en fase inicial a construir sus bases t\u00E9cnicas correctamente \u2014 con flujos de trabajo potenciados por IA desde el d\u00EDa uno.',
+            'La misma experiencia, para startups, en la cantidad que necesitan.',
         },
       ],
-      learnMore: 'Conoce m\u00E1s sobre mi enfoque',
+      approachTitle: 'Cómo trabajo',
+      approach: [
+        {
+          title: 'Me remango',
+          description:
+            'Me meto en el código y en las revisiones con tu equipo. Te llevas algo más que consejos.',
+        },
+        {
+          title: 'Mejor lanzar que planificar',
+          description:
+            'Un plan corto y pronto algo real delante de los usuarios. Se aprende más así que con otro mes de planificación.',
+        },
+        {
+          title: 'Hablo claro',
+          description:
+            'Fundadores, inversores y desarrolladores reciben una respuesta clara, en palabras que les sirven.',
+        },
+        {
+          title: 'Lo dejo todo en tus manos',
+          description:
+            'Tu equipo aprende mientras trabajamos y las decisiones quedan por escrito, para que nada dependa de que yo esté.',
+        },
+      ],
+      previewBody:
+        'He pasado más de una década creando productos y haciendo crecer equipos en iGaming, con mucho tráfico y una normativa estricta. Ahora las startups cuentan con esa experiencia, y con alguien que se mete en el código, sin contratar a un CTO a tiempo completo.',
+      link: 'Más sobre mí',
+    },
+    portfolio: {
+      title: 'Proyectos que puedes tocar.',
+      intro:
+        'Un producto que he creado. Está en marcha y es de código abierto, así que puedes juzgarlo tú.',
+      homeTitle: 'Un producto, de la idea al lanzamiento',
+      viewCase: 'Leer el caso',
+      backToAll: 'Todos los proyectos',
+      visit: 'Visitar la web',
+      code: 'Ver el código',
+      earlierTitle: 'El resto ocurrió dentro de empresas.',
+      earlierBody:
+        'Más de una década de plataformas reguladas y de mucho tráfico en iGaming no viene con un enlace público. Te lo cuento cuando quieras.',
+      earlierLink: 'Ver mi trayectoria',
     },
     contact: {
-      title: 'Contacto',
-      subtitle:
-        '\u00BFNecesitas una auditor\u00EDa t\u00E9cnica, un CTO fraccional o ayuda construyendo tu equipo de ingenier\u00EDa? Busquemos juntos el siguiente paso correcto.',
-      sendMessage: 'Env\u00EDa un mensaje',
-      sendMessageSubtitle:
-        'Completa el formulario y te responder\u00E9 en 24-48 horas.',
-      otherWays: 'Otras formas de contactarme',
-      otherWaysSubtitle:
-        '\u00BFPrefieres otro m\u00E9todo? No dudes en contactarme por cualquiera de estos canales.',
-      whatToExpect: 'Qu\u00E9 esperar',
+      title: 'Cuéntame dónde te has atascado.',
+      intro:
+        'Con unas líneas basta. La primera llamada, de media hora, es gratis.',
+      formTitle: 'Envíame un mensaje',
+      otherWays: 'O escríbeme directamente',
+      expectTitle: 'Qué pasa después',
       expectations: [
-        'Respuesta en 24-48 horas',
-        'Sin obligaciones ni presi\u00F3n',
-        'Evaluaci\u00F3n honesta \u2014 si no puedo ayudar, te lo dir\u00E9',
+        'Te respondo en menos de 48 horas.',
+        'Buscamos treinta minutos para hablar. No hace falta pitch deck.',
+        'Te doy una respuesta sincera, aunque sea «no me necesitas».',
       ],
-      methods: {
-        email: { title: 'Email', description: 'Para consultas generales' },
-        linkedin: {
-          title: 'LinkedIn',
-          description: 'Conecta profesionalmente',
-        },
-      },
+      privacy:
+        'Solo uso tus datos para responderte. Web3Forms entrega el mensaje en mi correo.',
+      privacyLink: 'Política de privacidad',
       form: {
         name: 'Nombre',
         namePlaceholder: 'Tu nombre',
         email: 'Email',
-        emailPlaceholder: 'tu@email.com',
+        emailPlaceholder: 'tu@empresa.com',
         message: 'Mensaje',
-        messagePlaceholder:
-          'Cu\u00E9ntame sobre tu startup y d\u00F3nde necesitas ayuda t\u00E9cnica...',
-        submit: 'Enviar Mensaje',
+        messagePlaceholder: '¿En qué estás trabajando y qué te está frenando?',
+        submit: 'Enviar mensaje',
         sending: 'Enviando...',
-        success: '\u00A1Mensaje enviado con \u00E9xito!',
-        successSubtitle: 'Te responder\u00E9 en 24-48 horas.',
-        error: 'Algo sali\u00F3 mal',
+        success: 'Mensaje enviado.',
+        successSubtitle: 'Te responderé en menos de 48 horas.',
+        error: 'No se ha podido enviar.',
         errorSubtitle:
-          'Por favor intenta de nuevo o escr\u00EDbeme directamente a jose.escobar.dev@gmail.com',
+          'Inténtalo de nuevo o escríbeme a jose.escobar.dev@gmail.com',
         tryAgain: 'Intentar de nuevo',
         validation: {
           nameRequired: 'El nombre es obligatorio',
           nameMinLength: 'El nombre debe tener al menos 2 caracteres',
           emailRequired: 'El email es obligatorio',
-          emailInvalid: 'Por favor ingresa un email v\u00E1lido',
+          emailInvalid: 'Introduce un email válido',
           messageRequired: 'El mensaje es obligatorio',
           messageMinLength: 'El mensaje debe tener al menos 10 caracteres',
         },
       },
     },
-    portfolio: {
-      title: 'Portfolio',
-      subtitle:
-        'Problemas reales, soluciones reales \u2014 desde fase inicial hasta escala',
-      viewCase: 'Ver Caso de \u00C9xito',
-      backToAll: 'Volver al Portfolio',
-      publishedOn: 'Publicado el',
-      featuredBadge: 'Destacado',
+    call: {
+      title: 'La primera media hora es gratis.',
+      body: 'Cuéntame dónde estás y adónde quieres llegar. Si no puedo ayudarte, te lo diré.',
+      cta: 'Envíame un mensaje',
     },
-    cta: {
-      title: '\u00BFNecesitas un socio t\u00E9cnico para',
-      titleHighlight: 'tu startup',
-      titleSuffix: '?',
-      subtitle: 'Escr\u00EDbeme, sin pitch deck. Veamos si puedo ayudar.',
+    notFound: {
+      title: 'En este plato no hay nada.',
+      body: 'La página que buscas no existe o ha cambiado de sitio.',
+      link: 'Volver al inicio',
     },
     footer: {
-      copyright: '\u00A9 {year} Jerna Digital. Todos los derechos reservados.',
-      builtWith: 'Construido con Astro',
-      navigation: 'Navegaci\u00F3n',
-      getInTouch: 'Contacto',
-      getInTouchSubtitle:
-        '\u00BFConstruyendo algo y necesitas un socio t\u00E9cnico? Hablemos.',
-    },
-    common: {
-      learnMore: 'Saber M\u00E1s',
-      getStarted: 'Comenzar',
-      viewAll: 'Ver Todo',
-      readMore: 'Leer M\u00E1s',
-      backToTop: 'Volver Arriba',
-    },
-    languageSwitcher: {
-      label: 'Idioma',
-      selectLanguage: 'Seleccionar idioma',
+      copyright: '© {year} Jerna Digital',
+      privacy: 'Privacidad',
+      updated: 'Última actualización:',
     },
     themeSwitcher: {
-      label: 'Tema',
       toggleTheme: 'Cambiar tema',
       light: 'Claro',
       dark: 'Oscuro',
     },
     seo: {
       home: {
-        metaDescription:
-          'CTO fraccional y consultoría técnica para startups en fase inicial: arquitectura, IA y equipos de ingeniería desde seed hasta Serie A.',
-        ogTitle:
-          'Jerna Digital \u2014 Liderazgo T\u00E9cnico AI-First para Startups',
-        ogDescription:
-          'CTO Fraccional y Consultor\u00EDa T\u00E9cnica para startups en fase inicial. Desarrollo potenciado por IA, arquitectura y equipos de ingenier\u00EDa.',
+        title: 'CTO fraccional y externo para startups',
+        description:
+          'CTO fraccional o externo y consultoría tecnológica para startups: arquitectura, contratación e IA para que tu equipo vaya más rápido.',
+        ogTitle: '¿Cuánto CTO necesitas? CTO fraccional para startups',
       },
       about: {
-        ogTitle:
-          'Sobre Jose Escobar \u2014 CTO Fraccional y L\u00EDder de Ingenier\u00EDa',
-        ogDescription:
-          'L\u00EDder de ingenier\u00EDa reconvertido en asesor de startups. Ex-CTO en iGaming, ahora ayudando a equipos a construir bases t\u00E9cnicas con IA.',
+        title: 'Jose Escobar, CTO fraccional',
+        description:
+          'Jose Escobar pasó de ingeniero de software a CTO en iGaming y hoy es CTO fraccional para startups en fase inicial, en remoto.',
+        ogTitle: 'Jose Escobar: de ingeniero a CTO fraccional',
       },
       services: {
-        ogTitle:
-          'Servicios \u2014 Consultor\u00EDa T\u00E9cnica y Liderazgo CTO Fraccional',
-        ogDescription:
-          'Consultor\u00EDa t\u00E9cnica, gesti\u00F3n de ingenier\u00EDa y CTO fraccional para startups en fase inicial. Del primer commit a la Serie A.',
+        title: 'Servicios de CTO fraccional para startups',
+        description:
+          'Auditoría técnica y due diligence, adopción de IA para equipos de desarrollo, gestión de equipos y CTO fraccional para startups.',
+        ogTitle: 'CTO fraccional, auditorías técnicas e IA para tu equipo',
       },
       contact: {
-        ogTitle:
-          'Contacto \u2014 Inicia Tu Partnership T\u00E9cnico con Jerna Digital',
-        ogDescription:
-          '\u00BFNecesitas una auditor\u00EDa t\u00E9cnica, un CTO fraccional o ayuda con tu equipo? Agenda una llamada de descubrimiento gratuita de 30 minutos.',
+        title: 'Llamada gratis de 30 minutos con un CTO',
+        description:
+          '¿Necesitas una auditoría técnica, un CTO fraccional o un equipo más rápido con IA? Escríbeme. La primera llamada de 30 minutos es gratis.',
+        ogTitle: 'Habla con un CTO fraccional: media hora gratis',
       },
       portfolio: {
-        ogTitle:
-          'Portfolio \u2014 Problemas Reales de Startups, Soluciones Reales',
-        ogDescription:
-          'Casos de \u00E9xito de startups resolviendo desaf\u00EDos t\u00E9cnicos reales: arquitectura, construcci\u00F3n de equipos y desarrollo potenciado por IA.',
+        title: 'Caso de un producto de código abierto',
+        description:
+          'Un producto creado por Jose Escobar, CTO fraccional en Jerna Digital. En marcha, de código abierto y con sus decisiones explicadas.',
+        ogTitle: 'Un caso de producto, por un CTO fraccional',
+      },
+      privacy: {
+        title: 'Política de privacidad',
+        description:
+          'Qué hace Jerna Digital con tus datos: sin cookies ni analítica, y tu contacto solo se usa para responderte. Tus derechos y cómo ejercerlos.',
+        ogTitle: 'Política de privacidad: tus datos en Jerna Digital',
       },
     },
   },

@@ -1,12 +1,12 @@
 import { test, expect, type Page } from '@playwright/test';
-import { Route, spanishPath } from './utils/routes';
+import { href, Route, spanishPath } from './utils/routes';
 
 test.describe('Navigation', () => {
   /**
    * Helper to navigate via header links.
    * On mobile viewports, opens the mobile menu first.
    */
-  async function navigateViaHeader(page: Page, href: string): Promise<void> {
+  async function navigateViaHeader(page: Page, path: string): Promise<void> {
     const mobileMenuBtn = page.locator('#mobile-menu-btn');
     const isMobile = await mobileMenuBtn.isVisible();
 
@@ -16,10 +16,10 @@ test.describe('Navigation', () => {
       await expect(mobileMenu).toHaveAttribute('aria-hidden', 'false');
       // On mobile, navigate directly since the menu overlay has z-index issues
       // in some mobile browser emulations
-      await page.goto(href);
+      await page.goto(path);
     } else {
       // Desktop: click the visible nav link
-      await page.click(`a[href="${href}"]`);
+      await page.click(`#site-header ul.desktop a[href="${href(path)}"]`);
     }
   }
 
@@ -41,34 +41,28 @@ test.describe('Navigation', () => {
       await page.goto(Route.Home);
       await navigateViaHeader(page, Route.About);
       await expect(page).toHaveURL(/\/about\/?$/);
-      await expect(page.locator('h1')).toContainText('About');
+      await expect(page.locator('h1')).toContainText('the CTO');
     });
 
     test('should navigate to Services page', async ({ page }) => {
       await page.goto(Route.Home);
       await navigateViaHeader(page, Route.Services);
       await expect(page).toHaveURL(/\/services\/?$/);
-      await expect(page.locator('h1')).toContainText('Services');
+      await expect(page.locator('h1')).toContainText('as much CTO');
     });
 
     test('should navigate to Portfolio page', async ({ page }) => {
       await page.goto(Route.Home);
       await navigateViaHeader(page, Route.Portfolio);
       await expect(page).toHaveURL(/\/portfolio\/?$/);
-      await expect(page.locator('h1')).toContainText('Portfolio');
+      await expect(page.locator('h1')).toContainText('Work');
     });
 
-    test('should navigate to portfolio detail page from index', async ({
+    test('retired case study should redirect to the portfolio', async ({
       page,
     }) => {
-      await page.goto(Route.Portfolio);
-      const link = page
-        .locator(`a[href="${Route.Portfolio}/jerna-digital"]`)
-        .first();
-      await expect(link).toBeVisible();
-      await link.click();
-      await expect(page).toHaveURL(/\/portfolio\/jerna-digital\/?$/);
-      await expect(page.locator('h1')).toBeVisible();
+      await page.goto(`${Route.Portfolio}/jerna-digital/`);
+      await expect(page).toHaveURL(/\/portfolio\/$/);
     });
 
     test('should navigate to dondeteveo portfolio detail page from index', async ({
@@ -76,7 +70,7 @@ test.describe('Navigation', () => {
     }) => {
       await page.goto(Route.Portfolio);
       const link = page
-        .locator(`a[href="${Route.Portfolio}/dondeteveo-com"]`)
+        .locator(`a[href="${Route.Portfolio}/dondeteveo-com/"]`)
         .first();
       await expect(link).toBeVisible();
       await link.click();
@@ -146,16 +140,15 @@ test.describe('Navigation', () => {
       await page.goto(spanishPath(Route.Home));
       await navigateViaHeader(page, spanishPath(Route.Contact));
       await expect(page).toHaveURL(/\/es\/contact\/?$/);
-      // Spanish contact title is "Contacto"
       const h1 = page.locator('h1');
       await expect(h1).toBeVisible();
       const h1Text = await h1.textContent();
-      expect(h1Text).toContain('Contacto');
+      expect(h1Text).toContain('atascado');
     });
 
     test('should have working logo link to Spanish home', async ({ page }) => {
       await page.goto(spanishPath(Route.About));
-      // Logo link should point to /es on Spanish pages
+      // Logo link should point to /es/ on Spanish pages
       const logoLink = page
         .locator(`header a[href="${spanishPath(Route.Home)}"]`)
         .first();

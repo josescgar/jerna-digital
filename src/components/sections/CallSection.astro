@@ -1,0 +1,51 @@
+---
+import HalfHour from '@/components/fraction/HalfHour.astro';
+import { Route } from '@/features/common/routes.utils';
+import {
+  getTranslations,
+  type Language,
+} from '@/features/i18n/i18n.translations';
+import { getLocalizedPath } from '@/features/i18n/i18n.utils';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const { call } = getTranslations(lang);
+---
+
+<section class="call band">
+  <HalfHour />
+  <div>
+    <h2>{call.title}</h2>
+    <p>{call.body}</p>
+    <a class="button" href={getLocalizedPath(lang, Route.Contact)}>
+      {call.cta}
+    </a>
+  </div>
+</section>
+
+<style>
+  .call {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 3rem 6vw;
+  }
+
+  p {
+    max-width: 30rem;
+    margin: 1.75rem 0 2.25rem;
+  }
+
+  @media (max-width: 800px) {
+    .call {
+      grid-template-columns: 1fr;
+    }
+
+    .call :global(.clock) {
+      width: 70%;
+    }
+  }
+</style>
