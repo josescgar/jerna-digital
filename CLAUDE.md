@@ -344,7 +344,7 @@ CI runs different levels of E2E testing based on PR state:
 
 The pre-push hook (`.husky/pre-push`) also runs Desktop Chrome-only E2E tests locally before push.
 
-**Superseded runs:** a new push to a PR cancels that PR's older CI run, and a new merge to `main` cancels the older `main` run. Different PRs never cancel each other. A cancelled `main` run does not deploy; its changes ship with the next `main` run that passes.
+**Superseded runs:** a new push to a PR cancels that PR's older CI run, and a new merge to `main` cancels the older `main` run. Different PRs never cancel each other. A cancelled `main` run does not deploy; its changes ship with the next `main` run that passes. Cancelled or failed runs never interrupt a deploy in progress.
 
 ## Known Constraints
 
