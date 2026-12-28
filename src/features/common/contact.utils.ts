@@ -1,5 +1,5 @@
 export const contactLinks = {
-  email: 'jose.escobar.dev@gmail.com',
+  email: 'hello@jerna.digital',
   linkedin: 'https://linkedin.com/in/jaescobar',
   github: 'https://github.com/josescgar',
 } as const;

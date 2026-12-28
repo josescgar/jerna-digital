@@ -1,14 +1,14 @@
 ---
 title: Privacy notice
 lang: en
-updatedAt: 2026-12-23
+updatedAt: 2026-12-28
 ---
 
 This site collects as little as it can. There are no cookies, no analytics and no ads. Apart from the technical data explained below, the only personal data I receive is what you choose to send me.
 
 ## Who is responsible
 
-Jose Escobar, trading as Jerna Digital, is the controller of your data. For anything about privacy, write to [jose.escobar.dev@gmail.com](mailto:jose.escobar.dev@gmail.com).
+Jose Escobar, trading as Jerna Digital, is the controller of your data. For anything about privacy, write to [hello@jerna.digital](mailto:hello@jerna.digital).
 
 ## What I collect, and why
 
@@ -25,7 +25,7 @@ I don’t send newsletters, sell or share your data for marketing, or make autom
 ## Who else handles your data
 
 - **Web3Forms**, run by Web3Creative in India, receives the form, stores it and forwards it to my inbox. It acts as my processor under its [data processing agreement](https://web3forms.com/dpa), which lists the providers it uses. Two of them, CleanTalk and Akismet, receive your IP and email address to filter spam. Submissions expire after three years, and those marked as spam after 30 days. Deletion can take a few more days.
-- **Google** provides the Gmail account where I receive your message.
+- **Google** provides the mailbox (Google Workspace) where I receive your message.
 - **GitHub** hosts the site, as described in its [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 These companies may process data outside the European Economic Area. If you’d rather not use the form, email me directly and Web3Forms won’t be involved.
