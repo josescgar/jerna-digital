@@ -495,8 +495,7 @@ const translations: Record<Language, TranslationStrings> = {
         success: 'Message sent.',
         successSubtitle: 'I’ll reply within 48 hours.',
         error: 'That didn’t send.',
-        errorSubtitle:
-          'Please try again, or email me at jose.escobar.dev@gmail.com',
+        errorSubtitle: 'Please try again, or email me at hello@jerna.digital',
         tryAgain: 'Try again',
         validation: {
           emailRequired: 'Email is required',
@@ -904,8 +903,7 @@ const translations: Record<Language, TranslationStrings> = {
         success: 'Mensaje enviado.',
         successSubtitle: 'Te responderé en menos de 48 horas.',
         error: 'No se ha podido enviar.',
-        errorSubtitle:
-          'Inténtalo de nuevo o escríbeme a jose.escobar.dev@gmail.com',
+        errorSubtitle: 'Inténtalo de nuevo o escríbeme a hello@jerna.digital',
         tryAgain: 'Intentar de nuevo',
         validation: {
           emailRequired: 'El email es obligatorio',

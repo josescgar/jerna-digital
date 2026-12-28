@@ -1,14 +1,14 @@
 ---
 title: Legal notice
 lang: en
-updatedAt: 2026-12-23
+updatedAt: 2026-12-28
 ---
 
 ## Who runs this site
 
 - **Owner:** Jose Escobar, sole trader (autónomo), trading as Jerna Digital
 - **Based in:** Spain
-- **Email:** [jose.escobar.dev@gmail.com](mailto:jose.escobar.dev@gmail.com)
+- **Email:** [hello@jerna.digital](mailto:hello@jerna.digital)
 
 If you need my business details for a contract or an invoice, write to me.
 

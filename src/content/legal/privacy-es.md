@@ -1,14 +1,14 @@
 ---
 title: Política de privacidad
 lang: es
-updatedAt: 2026-12-23
+updatedAt: 2026-12-28
 ---
 
 Esta web recoge lo mínimo posible. No usa cookies, ni analítica, ni publicidad. Aparte de los datos técnicos que se explican más abajo, los únicos datos personales que recibo son los que tú decides enviarme.
 
 ## Quién es el responsable
 
-Jose Escobar, que opera como Jerna Digital, es el responsable del tratamiento de tus datos. Para cualquier cuestión de privacidad, escribe a [jose.escobar.dev@gmail.com](mailto:jose.escobar.dev@gmail.com).
+Jose Escobar, que opera como Jerna Digital, es el responsable del tratamiento de tus datos. Para cualquier cuestión de privacidad, escribe a [hello@jerna.digital](mailto:hello@jerna.digital).
 
 ## Qué datos recojo y para qué
 
@@ -25,7 +25,7 @@ No envío newsletters, no vendo ni cedo tus datos con fines comerciales y no tom
 ## Quién más trata tus datos
 
 - **Web3Forms**, de la empresa Web3Creative, en India, recibe el formulario, lo guarda y lo reenvía a mi correo. Actúa como encargado del tratamiento según su [acuerdo de tratamiento de datos](https://web3forms.com/dpa), donde figuran los proveedores que utiliza. Dos de ellos, CleanTalk y Akismet, reciben tu dirección IP y tu email para filtrar el spam. Los envíos caducan a los tres años, y los marcados como spam, a los 30 días. El borrado puede tardar unos días más.
-- **Google** presta el servicio de Gmail en el que recibo tu mensaje.
+- **Google** presta el servicio de correo (Google Workspace) en el que recibo tu mensaje.
 - **GitHub** aloja la web, tal y como explica en su [declaración de privacidad](https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement).
 
 Estas empresas pueden tratar datos fuera del Espacio Económico Europeo. Si prefieres no usar el formulario, escríbeme por email y Web3Forms no intervendrá.

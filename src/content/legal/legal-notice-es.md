@@ -1,14 +1,14 @@
 ---
 title: Aviso legal
 lang: es
-updatedAt: 2026-12-23
+updatedAt: 2026-12-28
 ---
 
 ## Quién es el titular de esta web
 
 - **Titular:** Jose Escobar, trabajador autónomo, que opera como Jerna Digital
 - **País:** España
-- **Email:** [jose.escobar.dev@gmail.com](mailto:jose.escobar.dev@gmail.com)
+- **Email:** [hello@jerna.digital](mailto:hello@jerna.digital)
 
 Si necesitas mis datos fiscales para un contrato o una factura, escríbeme.
 
