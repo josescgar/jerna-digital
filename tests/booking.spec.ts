@@ -23,7 +23,7 @@ test.describe('Booking calendar', () => {
 
       await page.goto(path);
       await page.waitForLoadState('networkidle');
-      const calendar = page.locator('[data-booking]');
+      const calendar = page.locator('[data-booking-calendar]');
       await expect(calendar).toBeHidden();
       expect(requests).toEqual([]);
 
@@ -32,12 +32,32 @@ test.describe('Booking calendar', () => {
       await expect(calendar).toBeVisible();
       await expect(calendar.getByRole('heading')).toBeFocused();
       await expect(
-        page.frameLocator('[data-booking] iframe').locator('body')
+        page.frameLocator('[data-booking-calendar] iframe').locator('body')
       ).toHaveText('Calendar');
       expect(requests).toHaveLength(1);
       expect(requests[0]).toContain(`hl=${lang}`);
     });
   }
+
+  test('should draw the next four weeks before the calendar loads', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => localStorage.setItem('jerna-lang', 'en'));
+    await page.clock.setFixedTime(new Date(2026, 11, 30, 12));
+    await page.goto(Route.Contact);
+
+    await expect(page.locator('[data-booking-month]')).toHaveText(
+      'December – January'
+    );
+    const days = page.locator('[data-booking-day]');
+    await expect(days).toHaveCount(28);
+    await expect(days.first()).toHaveText('28');
+    await expect(days.last()).toHaveText('24');
+    await expect(page.locator('[data-booking-day].today')).toHaveText('30');
+    await expect(
+      page.locator('[data-booking-day].upcoming').first()
+    ).toHaveText('31');
+  });
 
   test('should link to the booking page without JavaScript', async ({
     browser,

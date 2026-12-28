@@ -12,30 +12,153 @@ interface Props {
 const { lang } = Astro.props;
 const { booking } = getTranslations(lang).contact;
 const url = getBookingUrl(lang);
+
+// 1 January 2024 was a Monday
+const weekdays = Array.from({ length: 7 }, (_, day) =>
+  new Intl.DateTimeFormat(lang, { weekday: 'narrow', timeZone: 'UTC' }).format(
+    Date.UTC(2024, 0, 1 + day)
+  )
+);
+const days = Array.from({ length: 28 });
 ---
 
-<!-- The frame has no src until the visitor asks for it: see the privacy notice -->
-<section class="booking" data-booking hidden>
-  <h2 tabindex="-1">{booking.title}</h2>
-  <iframe title={booking.frameTitle} data-src={url}></iframe>
-  <p>
-    <a class="link" href={url} target="_blank" rel="noopener">
-      {booking.fallback}
-    </a>
+<div>
+  <!-- A drawing of the next four weeks. It does not know which times are free -->
+  <a
+    class="card inked"
+    href={url}
+    target="_blank"
+    rel="noopener"
+    data-booking-open
+  >
+    <span class="title">{booking.card}</span>
+    <span class="details">{booking.details}</span>
+    <span class="month" aria-hidden="true">
+      <span class="month-name" data-booking-month></span>
+      <span class="grid">
+        {weekdays.map((weekday) => (
+          <span class="weekday">{weekday}</span>
+        ))}
+        {days.map(() => (
+          <span class="day" data-booking-day />
+        ))}
+      </span>
+    </span>
+    <span class="button">{booking.cta}</span>
+  </a>
+
+  <!-- The frame has no src until the visitor asks for it: see the privacy notice -->
+  <div class="calendar" data-booking-calendar hidden>
+    <h2 tabindex="-1">{booking.title}</h2>
+    <iframe title={booking.frameTitle} data-src={url}></iframe>
+    <p>
+      <a class="link" href={url} target="_blank" rel="noopener">
+        {booking.fallback}
+      </a>
+    </p>
+  </div>
+
+  <p class="note" data-booking-note>
+    {booking.note}
   </p>
-</section>
+</div>
 
 <script>
   import './booking-calendar.client';
 </script>
 
 <style>
-  .booking {
-    padding: 2rem var(--gutter);
+  .card {
+    display: grid;
+    padding: clamp(1.25rem, 2.4vw, 2.25rem);
+    border-radius: 2rem;
+    transition: transform 0.35s var(--spring);
+  }
+
+  .card:hover {
+    transform: scale(1.015);
+  }
+
+  .card:focus-visible {
+    outline-color: var(--ink);
+    border-radius: 2rem;
+  }
+
+  .card[hidden] {
+    display: none;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .details {
+    margin-top: 0.4rem;
+    font-weight: 600;
+  }
+
+  .month {
+    display: none;
+    margin-top: 1.25rem;
+  }
+
+  :global(.js) .month {
+    display: block;
+  }
+
+  .month-name {
+    display: block;
+    min-height: 1.4em;
+    font-weight: 700;
+  }
+
+  .month-name::first-letter {
+    text-transform: uppercase;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .weekday {
+    font-size: 0.8em;
+    font-weight: 700;
+  }
+
+  .day {
+    display: grid;
+    place-items: center;
+    height: clamp(2.1rem, 3.3vw, 3rem);
+    border-radius: 99px;
+    font-weight: 600;
+  }
+
+  .day.upcoming {
+    background: var(--plate);
+  }
+
+  .day.today {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+
+  .card .button {
+    margin-top: 1.25rem;
+  }
+
+  .calendar {
+    scroll-margin-top: 1.5rem;
   }
 
   h2 {
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.25rem;
     font-size: clamp(1.75rem, 2.7vw, 2.75rem);
   }
 
@@ -54,23 +177,16 @@ const url = getBookingUrl(lang);
   }
 
   p {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
     font-size: 0.85em;
   }
 
   /* Google stacks the month above the times, so it needs more height */
   @media (max-width: 640px) {
-    .booking {
-      padding-inline: 0.5rem;
-    }
-
-    h2,
-    p {
-      padding-inline: calc(var(--gutter) - 0.5rem);
-    }
-
     iframe {
+      width: calc(100% + 2 * var(--gutter) - 1rem);
       height: 1420px;
+      margin-inline: calc(0.5rem - var(--gutter));
     }
   }
 </style>

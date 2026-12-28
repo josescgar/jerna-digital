@@ -1,8 +1,7 @@
 ---
-import HalfHour from '@/components/fraction/HalfHour.astro';
 import ContactForm from '@/components/interactive/ContactForm';
 import BookingCalendar from '@/components/sections/BookingCalendar.astro';
-import { contactLinks, getBookingUrl } from '@/features/common/contact.utils';
+import { contactLinks } from '@/features/common/contact.utils';
 import { Route } from '@/features/common/routes.utils';
 import {
   getTranslations,
@@ -33,25 +32,14 @@ const t = getTranslations(lang);
     <div>
       <h1>{t.contact.title}</h1>
       <p class="lead">{t.contact.intro}</p>
-      <a
-        class="button"
-        href={getBookingUrl(lang)}
-        target="_blank"
-        rel="noopener"
-        data-booking-open
-      >
-        {t.contact.booking.cta}
-      </a>
-      <p class="note">{t.contact.booking.note}</p>
     </div>
-    <HalfHour />
+    <BookingCalendar lang={lang} />
   </section>
-
-  <BookingCalendar lang={lang} />
 
   <div class="contact band">
     <section>
       <h2>{t.contact.formTitle}</h2>
+      <p class="form-intro">{t.contact.formIntro}</p>
       <ContactForm client:load translations={t.contact.form} />
       <p class="privacy">
         {t.contact.privacy}{' '}
@@ -90,19 +78,23 @@ const t = getTranslations(lang);
 <style>
   .page-top {
     display: grid;
-    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: 2.5rem 5vw;
+    padding-top: clamp(7rem, 10vw, 9rem);
   }
 
-  .page-top .lead {
-    margin: 1.75rem 0 2.25rem;
+  /* Google's calendar needs the full width */
+  .page-top:has(:global([data-booking-calendar]:not([hidden]))) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .note {
-    max-width: 34rem;
-    margin-top: 1.25rem;
-    font-size: 0.85em;
+  h1 {
+    font-size: clamp(2.75rem, 6.4vw, 7rem);
+  }
+
+  .lead {
+    margin-top: 1.5rem;
   }
 
   .contact {
@@ -113,8 +105,12 @@ const t = getTranslations(lang);
   }
 
   h2 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(1.5rem, 2.1vw, 2.1rem);
+  }
+
+  .form-intro {
     margin-bottom: 1.75rem;
-    font-size: clamp(1.75rem, 2.7vw, 2.75rem);
   }
 
   .privacy {
@@ -157,8 +153,8 @@ const t = getTranslations(lang);
       grid-template-columns: 1fr;
     }
 
-    .page-top :global(.clock) {
-      display: none;
+    .page-top {
+      gap: 1.75rem;
     }
   }
 </style>

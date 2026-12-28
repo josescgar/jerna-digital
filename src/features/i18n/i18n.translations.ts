@@ -119,6 +119,8 @@ export interface TranslationStrings {
     title: string;
     intro: string;
     booking: {
+      card: string;
+      details: string;
       cta: string;
       note: string;
       title: string;
@@ -126,6 +128,7 @@ export interface TranslationStrings {
       fallback: string;
     };
     formTitle: string;
+    formIntro: string;
     otherWays: string;
     expectTitle: string;
     expectations: string[];
@@ -479,22 +482,25 @@ const translations: Record<Language, TranslationStrings> = {
       earlierLink: 'See my career',
     },
     contact: {
-      title: 'Tell me where you’re stuck.',
+      title: 'Book a free half hour.',
       intro:
-        'Pick a time for a free half-hour call, or send me a few lines if you’d rather write.',
+        'Tell me where you’re stuck. Pick a time in my calendar and it’s booked, with no emails back and forth.',
       booking: {
+        card: 'Pick a day and time',
+        details: '30-minute video call · Free',
         cta: 'See free times',
-        note: 'The calendar comes from Google and only loads when you press the button.',
+        note: 'The booking calendar comes from Google and only loads when you open it.',
         title: 'Pick a time',
         frameTitle: 'Booking calendar',
         fallback: 'Calendar not showing? Open it in a new tab',
       },
-      formTitle: 'Send me a message',
+      formTitle: 'Prefer to write?',
+      formIntro: 'Send me a few lines. I reply within 48 hours.',
       otherWays: 'Or write to me directly',
-      expectTitle: 'What happens next',
+      expectTitle: 'How the call works',
       expectations: [
-        'I reply within 48 hours.',
-        'We find thirty minutes to talk. No pitch deck needed.',
+        'You pick a time and get the invitation by email, with the video link.',
+        'We talk for thirty minutes. No pitch deck needed.',
         'You get an honest answer, even if it’s “you don’t need me”.',
       ],
       privacy:
@@ -894,22 +900,25 @@ const translations: Record<Language, TranslationStrings> = {
       earlierLink: 'Ver mi trayectoria',
     },
     contact: {
-      title: 'Cuéntame dónde te has atascado.',
+      title: 'Reserva media hora gratis.',
       intro:
-        'Elige hora para una llamada gratis de media hora o, si prefieres escribir, mándame unas líneas.',
+        'Cuéntame dónde te has atascado. Elige hora en mi calendario y queda reservada, sin cruzar emails.',
       booking: {
+        card: 'Elige día y hora',
+        details: 'Videollamada de 30 minutos · Gratis',
         cta: 'Ver horas libres',
-        note: 'El calendario es de Google y solo se carga cuando pulsas el botón.',
+        note: 'El calendario de reservas es de Google y solo se carga cuando lo abres.',
         title: 'Elige una hora',
         frameTitle: 'Calendario de reservas',
         fallback: '¿No ves el calendario? Ábrelo en otra pestaña',
       },
-      formTitle: 'Envíame un mensaje',
+      formTitle: '¿Prefieres escribir?',
+      formIntro: 'Mándame unas líneas. Te respondo en menos de 48 horas.',
       otherWays: 'O escríbeme directamente',
-      expectTitle: 'Qué pasa después',
+      expectTitle: 'Cómo es la llamada',
       expectations: [
-        'Te respondo en menos de 48 horas.',
-        'Buscamos treinta minutos para hablar. No hace falta pitch deck.',
+        'Eliges hora y recibes la invitación por email, con el enlace a la videollamada.',
+        'Hablamos treinta minutos. No hace falta pitch deck.',
         'Te doy una respuesta sincera, aunque sea «no me necesitas».',
       ],
       privacy:

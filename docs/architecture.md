@@ -88,8 +88,8 @@ components/
 │   ├── CareerPlates.astro
 │   ├── WorkFeature.astro
 │   ├── CallSection.astro
-│   ├── BookingCalendar.astro      # → Google Calendar frame, hidden until asked for
-│   └── booking-calendar.client.ts # → Loads the frame on click
+│   ├── BookingCalendar.astro      # → Month card that opens the Google Calendar frame
+│   └── booking-calendar.client.ts # → Draws the month, loads the frame on click
 │
 └── interactive/           # React islands
     └── ContactForm.tsx    # → Form with validation + Web3Forms

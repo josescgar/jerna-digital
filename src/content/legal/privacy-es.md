@@ -20,7 +20,7 @@ Para tu mensaje, la base jurídica es el artículo 6.1.b del RGPD cuando pregunt
 
 No envío newsletters, no vendo ni cedo tus datos con fines comerciales y no tomo decisiones automatizadas sobre ti.
 
-**Cuando reservas una llamada.** El calendario de reservas es de Google y solo se carga si pulsas el botón para verlo. En ese momento, Google recibe tu dirección IP y datos técnicos de tu navegador, y puede guardar cookies para proteger el calendario. Para reservar, das tu nombre, tus apellidos y tu email. Los uso para hacer la llamada contigo, con la misma base jurídica que un mensaje sobre trabajar juntos (artículo 6.1.b). Si prefieres no usar el calendario, escríbeme y buscamos una hora.
+**Cuando reservas una llamada.** El calendario de reservas es de Google y solo se carga si lo abres desde la página de contacto. En ese momento, Google recibe tu dirección IP y datos técnicos de tu navegador, y puede guardar cookies para proteger el calendario. Para reservar, das tu nombre, tus apellidos y tu email. Los uso para hacer la llamada contigo, con la misma base jurídica que un mensaje sobre trabajar juntos (artículo 6.1.b). Si prefieres no usar el calendario, escríbeme y buscamos una hora.
 
 **Cuando visitas la web.** La web está alojada en GitHub Pages. GitHub registra la dirección IP de los visitantes por seguridad, tengan o no cuenta de GitHub. Yo no tengo acceso a esos registros.
 

@@ -20,7 +20,7 @@ For your message, the legal basis is article 6.1.b of the GDPR when you ask abou
 
 I don’t send newsletters, sell or share your data for marketing, or make automated decisions about you.
 
-**When you book a call.** The booking calendar comes from Google and only loads if you press the button to see it. Google then receives your IP address and technical data about your browser, and may store cookies to keep the calendar secure. To book, you give your first name, last name and email address. I use them to hold the call with you, on the same legal basis as a message about working together (article 6.1.b). If you’d rather not use the calendar, write to me and we’ll agree a time.
+**When you book a call.** The booking calendar comes from Google and only loads if you open it from the contact page. Google then receives your IP address and technical data about your browser, and may store cookies to keep the calendar secure. To book, you give your first name, last name and email address. I use them to hold the call with you, on the same legal basis as a message about working together (article 6.1.b). If you’d rather not use the calendar, write to me and we’ll agree a time.
 
 **When you visit.** The site is hosted on GitHub Pages. GitHub logs visitors’ IP addresses for security, whether or not they have a GitHub account. I don’t have access to those logs.
 
