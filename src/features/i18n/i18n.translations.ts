@@ -118,7 +118,17 @@ export interface TranslationStrings {
   contact: {
     title: string;
     intro: string;
+    booking: {
+      card: string;
+      details: string;
+      cta: string;
+      note: string;
+      title: string;
+      frameTitle: string;
+      fallback: string;
+    };
     formTitle: string;
+    formIntro: string;
     otherWays: string;
     expectTitle: string;
     expectations: string[];
@@ -472,14 +482,25 @@ const translations: Record<Language, TranslationStrings> = {
       earlierLink: 'See my career',
     },
     contact: {
-      title: 'Tell me where you’re stuck.',
-      intro: 'A few lines are enough. The first half-hour call is free.',
-      formTitle: 'Send me a message',
+      title: 'Book a free half hour.',
+      intro:
+        'Tell me where you’re stuck. Pick a time in my calendar and it’s booked, with no emails back and forth.',
+      booking: {
+        card: 'Pick a day and time',
+        details: '30-minute video call · Free',
+        cta: 'See free times',
+        note: 'The booking calendar comes from Google and only loads when you open it.',
+        title: 'Pick a time',
+        frameTitle: 'Booking calendar',
+        fallback: 'Calendar not showing? Open it in a new tab',
+      },
+      formTitle: 'Prefer to write?',
+      formIntro: 'Send me a few lines. I reply within 48 hours.',
       otherWays: 'Or write to me directly',
-      expectTitle: 'What happens next',
+      expectTitle: 'How the call works',
       expectations: [
-        'I reply within 48 hours.',
-        'We find thirty minutes to talk. No pitch deck needed.',
+        'You pick a time and get the invitation by email, with the video link.',
+        'We talk for thirty minutes. No pitch deck needed.',
         'You get an honest answer, even if it’s “you don’t need me”.',
       ],
       privacy:
@@ -508,7 +529,7 @@ const translations: Record<Language, TranslationStrings> = {
     call: {
       title: 'The first half hour is free.',
       body: 'Tell me where you are and where you need to get to. If I can’t help, I’ll say so.',
-      cta: 'Send me a message',
+      cta: 'Book a free call',
     },
     notFound: {
       title: 'Nothing on this plate.',
@@ -548,7 +569,7 @@ const translations: Record<Language, TranslationStrings> = {
       contact: {
         title: 'Free 30-minute call with a CTO',
         description:
-          'Need a technical audit, a fractional CTO or a faster team with AI? Send a few lines. The first 30-minute call is free.',
+          'Need a technical audit, a fractional CTO or a faster team with AI? Book a free 30-minute call online, or send me a few lines.',
         ogTitle: 'Talk to a fractional CTO: the first half hour is free',
       },
       portfolio: {
@@ -560,7 +581,7 @@ const translations: Record<Language, TranslationStrings> = {
       privacy: {
         title: 'Privacy notice',
         description:
-          'What Jerna Digital does with your data: no cookies, no analytics, and contact details used only to reply to you. Your rights and how to use them.',
+          'What Jerna Digital does with your data: no analytics, no ads, and contact details used only to talk to you. Your rights and how to use them.',
         ogTitle: 'Privacy notice: how Jerna Digital uses your data',
       },
       legalNotice: {
@@ -879,15 +900,25 @@ const translations: Record<Language, TranslationStrings> = {
       earlierLink: 'Ver mi trayectoria',
     },
     contact: {
-      title: 'Cuéntame dónde te has atascado.',
+      title: 'Reserva media hora gratis.',
       intro:
-        'Con unas líneas basta. La primera llamada, de media hora, es gratis.',
-      formTitle: 'Envíame un mensaje',
+        'Cuéntame dónde te has atascado. Elige hora en mi calendario y queda reservada, sin cruzar emails.',
+      booking: {
+        card: 'Elige día y hora',
+        details: 'Videollamada de 30 minutos · Gratis',
+        cta: 'Ver horas libres',
+        note: 'El calendario de reservas es de Google y solo se carga cuando lo abres.',
+        title: 'Elige una hora',
+        frameTitle: 'Calendario de reservas',
+        fallback: '¿No ves el calendario? Ábrelo en otra pestaña',
+      },
+      formTitle: '¿Prefieres escribir?',
+      formIntro: 'Mándame unas líneas. Te respondo en menos de 48 horas.',
       otherWays: 'O escríbeme directamente',
-      expectTitle: 'Qué pasa después',
+      expectTitle: 'Cómo es la llamada',
       expectations: [
-        'Te respondo en menos de 48 horas.',
-        'Buscamos treinta minutos para hablar. No hace falta pitch deck.',
+        'Eliges hora y recibes la invitación por email, con el enlace a la videollamada.',
+        'Hablamos treinta minutos. No hace falta pitch deck.',
         'Te doy una respuesta sincera, aunque sea «no me necesitas».',
       ],
       privacy:
@@ -916,7 +947,7 @@ const translations: Record<Language, TranslationStrings> = {
     call: {
       title: 'La primera media hora es gratis.',
       body: 'Cuéntame dónde estás y adónde quieres llegar. Si no puedo ayudarte, te lo diré.',
-      cta: 'Envíame un mensaje',
+      cta: 'Reserva una llamada gratis',
     },
     notFound: {
       title: 'En este plato no hay nada.',
@@ -956,7 +987,7 @@ const translations: Record<Language, TranslationStrings> = {
       contact: {
         title: 'Llamada gratis de 30 minutos con un CTO',
         description:
-          '¿Necesitas una auditoría técnica, un CTO fraccional o un equipo más rápido con IA? Escríbeme. La primera llamada de 30 minutos es gratis.',
+          '¿Necesitas una auditoría técnica, un CTO fraccional o un equipo más rápido con IA? Reserva una llamada gratis de 30 minutos o escríbeme.',
         ogTitle: 'Habla con un CTO fraccional: media hora gratis',
       },
       portfolio: {
@@ -968,7 +999,7 @@ const translations: Record<Language, TranslationStrings> = {
       privacy: {
         title: 'Política de privacidad',
         description:
-          'Qué hace Jerna Digital con tus datos: sin cookies ni analítica, y tu contacto solo se usa para responderte. Tus derechos y cómo ejercerlos.',
+          'Qué hace Jerna Digital con tus datos: sin analítica ni publicidad, y tu contacto solo se usa para hablar contigo. Tus derechos y cómo ejercerlos.',
         ogTitle: 'Política de privacidad: tus datos en Jerna Digital',
       },
       legalNotice: {

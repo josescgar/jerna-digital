@@ -14,6 +14,7 @@ Jerna Digital is the website of Jose Escobar's consulting business: fractional C
 - **Linting:** ESLint 10 (typescript-eslint, eslint-plugin-astro, eslint-plugin-jsx-a11y-x, eslint-plugin-react-hooks) + Prettier
 - **Testing:** Playwright (E2E)
 - **Forms:** Web3Forms (third-party service)
+- **Booking:** Google Calendar appointment schedule, embedded on the contact page on request (ADR 0012)
 - **Hosting:** GitHub Pages (static)
 
 ## Key Commands
@@ -196,7 +197,7 @@ src/
 │   ├── ui/           # shadcn/ui style form components, theme toggle
 │   ├── fraction/     # The dial, pies and the half-hour clock
 │   ├── layout/       # Header, Footer, Logo (Astro components)
-│   ├── sections/     # Page sections (Hero, Ai, CareerPlates, WorkFeature, Call, LegalDocument)
+│   ├── sections/     # Page sections (Hero, Ai, CareerPlates, WorkFeature, Call, BookingCalendar, LegalDocument)
 │   └── interactive/  # React islands (ContactForm)
 ├── content/
 │   ├── legal/        # Privacy and legal notices (bilingual)
@@ -333,6 +334,7 @@ E2E tests in `tests/` directory:
 
 - `navigation.spec.ts` - Page navigation (English and Spanish)
 - `contact-form.spec.ts` - Form validation and submission
+- `booking.spec.ts` - The booking calendar loads only when asked for
 - `responsive.spec.ts` - Responsive layout tests
 - `accessibility.spec.ts` - A11y checks
 - `seo.spec.ts` - Meta tags, structured data, and hreflang verification
@@ -356,7 +358,7 @@ The pre-push hook (`.husky/pre-push`) also runs Desktop Chrome-only E2E tests lo
 
 ## Known Constraints
 
-1. **Static Site:** No server-side code, forms via Web3Forms
+1. **Static Site:** No server-side code, forms via Web3Forms, bookings via Google Calendar
 2. **GitHub Pages:** No custom headers (security headers via meta tags)
 3. **Performance:** Target < 100KB JS bundle, LCP < 1.5s
 4. **Privacy:** Any new cookie, analytics tool or third-party service must be added to `src/content/legal/privacy-{en,es}.md`

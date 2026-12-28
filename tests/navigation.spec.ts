@@ -143,7 +143,7 @@ test.describe('Navigation', () => {
       const h1 = page.locator('h1');
       await expect(h1).toBeVisible();
       const h1Text = await h1.textContent();
-      expect(h1Text).toContain('atascado');
+      expect(h1Text).toContain('Reserva');
     });
 
     test('should have working logo link to Spanish home', async ({ page }) => {
