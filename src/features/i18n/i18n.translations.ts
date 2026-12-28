@@ -118,6 +118,13 @@ export interface TranslationStrings {
   contact: {
     title: string;
     intro: string;
+    booking: {
+      cta: string;
+      note: string;
+      title: string;
+      frameTitle: string;
+      fallback: string;
+    };
     formTitle: string;
     otherWays: string;
     expectTitle: string;
@@ -473,7 +480,15 @@ const translations: Record<Language, TranslationStrings> = {
     },
     contact: {
       title: 'Tell me where you’re stuck.',
-      intro: 'A few lines are enough. The first half-hour call is free.',
+      intro:
+        'Pick a time for a free half-hour call, or send me a few lines if you’d rather write.',
+      booking: {
+        cta: 'See free times',
+        note: 'The calendar comes from Google and only loads when you press the button.',
+        title: 'Pick a time',
+        frameTitle: 'Booking calendar',
+        fallback: 'Calendar not showing? Open it in a new tab',
+      },
       formTitle: 'Send me a message',
       otherWays: 'Or write to me directly',
       expectTitle: 'What happens next',
@@ -508,7 +523,7 @@ const translations: Record<Language, TranslationStrings> = {
     call: {
       title: 'The first half hour is free.',
       body: 'Tell me where you are and where you need to get to. If I can’t help, I’ll say so.',
-      cta: 'Send me a message',
+      cta: 'Book a free call',
     },
     notFound: {
       title: 'Nothing on this plate.',
@@ -548,7 +563,7 @@ const translations: Record<Language, TranslationStrings> = {
       contact: {
         title: 'Free 30-minute call with a CTO',
         description:
-          'Need a technical audit, a fractional CTO or a faster team with AI? Send a few lines. The first 30-minute call is free.',
+          'Need a technical audit, a fractional CTO or a faster team with AI? Book a free 30-minute call online, or send me a few lines.',
         ogTitle: 'Talk to a fractional CTO: the first half hour is free',
       },
       portfolio: {
@@ -560,7 +575,7 @@ const translations: Record<Language, TranslationStrings> = {
       privacy: {
         title: 'Privacy notice',
         description:
-          'What Jerna Digital does with your data: no cookies, no analytics, and contact details used only to reply to you. Your rights and how to use them.',
+          'What Jerna Digital does with your data: no analytics, no ads, and contact details used only to talk to you. Your rights and how to use them.',
         ogTitle: 'Privacy notice: how Jerna Digital uses your data',
       },
       legalNotice: {
@@ -881,7 +896,14 @@ const translations: Record<Language, TranslationStrings> = {
     contact: {
       title: 'Cuéntame dónde te has atascado.',
       intro:
-        'Con unas líneas basta. La primera llamada, de media hora, es gratis.',
+        'Elige hora para una llamada gratis de media hora o, si prefieres escribir, mándame unas líneas.',
+      booking: {
+        cta: 'Ver horas libres',
+        note: 'El calendario es de Google y solo se carga cuando pulsas el botón.',
+        title: 'Elige una hora',
+        frameTitle: 'Calendario de reservas',
+        fallback: '¿No ves el calendario? Ábrelo en otra pestaña',
+      },
       formTitle: 'Envíame un mensaje',
       otherWays: 'O escríbeme directamente',
       expectTitle: 'Qué pasa después',
@@ -916,7 +938,7 @@ const translations: Record<Language, TranslationStrings> = {
     call: {
       title: 'La primera media hora es gratis.',
       body: 'Cuéntame dónde estás y adónde quieres llegar. Si no puedo ayudarte, te lo diré.',
-      cta: 'Envíame un mensaje',
+      cta: 'Reserva una llamada gratis',
     },
     notFound: {
       title: 'En este plato no hay nada.',
@@ -956,7 +978,7 @@ const translations: Record<Language, TranslationStrings> = {
       contact: {
         title: 'Llamada gratis de 30 minutos con un CTO',
         description:
-          '¿Necesitas una auditoría técnica, un CTO fraccional o un equipo más rápido con IA? Escríbeme. La primera llamada de 30 minutos es gratis.',
+          '¿Necesitas una auditoría técnica, un CTO fraccional o un equipo más rápido con IA? Reserva una llamada gratis de 30 minutos o escríbeme.',
         ogTitle: 'Habla con un CTO fraccional: media hora gratis',
       },
       portfolio: {
@@ -968,7 +990,7 @@ const translations: Record<Language, TranslationStrings> = {
       privacy: {
         title: 'Política de privacidad',
         description:
-          'Qué hace Jerna Digital con tus datos: sin cookies ni analítica, y tu contacto solo se usa para responderte. Tus derechos y cómo ejercerlos.',
+          'Qué hace Jerna Digital con tus datos: sin analítica ni publicidad, y tu contacto solo se usa para hablar contigo. Tus derechos y cómo ejercerlos.',
         ogTitle: 'Política de privacidad: tus datos en Jerna Digital',
       },
       legalNotice: {

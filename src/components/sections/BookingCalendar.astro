@@ -1,0 +1,76 @@
+---
+import { getBookingUrl } from '@/features/common/contact.utils';
+import {
+  getTranslations,
+  type Language,
+} from '@/features/i18n/i18n.translations';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const { booking } = getTranslations(lang).contact;
+const url = getBookingUrl(lang);
+---
+
+<!-- The frame has no src until the visitor asks for it: see the privacy notice -->
+<section class="booking" data-booking hidden>
+  <h2 tabindex="-1">{booking.title}</h2>
+  <iframe title={booking.frameTitle} data-src={url}></iframe>
+  <p>
+    <a class="link" href={url} target="_blank" rel="noopener">
+      {booking.fallback}
+    </a>
+  </p>
+</section>
+
+<script>
+  import './booking-calendar.client';
+</script>
+
+<style>
+  .booking {
+    padding: 2rem var(--gutter);
+  }
+
+  h2 {
+    margin-bottom: 1.75rem;
+    font-size: clamp(1.75rem, 2.7vw, 2.75rem);
+  }
+
+  h2:focus {
+    outline: none;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    max-width: 75rem;
+    height: 1010px;
+    border-radius: 1.5rem;
+    background: #fff;
+    color-scheme: light;
+  }
+
+  p {
+    margin-top: 1.25rem;
+    font-size: 0.85em;
+  }
+
+  /* Google stacks the month above the times, so it needs more height */
+  @media (max-width: 640px) {
+    .booking {
+      padding-inline: 0.5rem;
+    }
+
+    h2,
+    p {
+      padding-inline: calc(var(--gutter) - 0.5rem);
+    }
+
+    iframe {
+      height: 1420px;
+    }
+  }
+</style>

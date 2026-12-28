@@ -1,7 +1,8 @@
 ---
 import HalfHour from '@/components/fraction/HalfHour.astro';
 import ContactForm from '@/components/interactive/ContactForm';
-import { contactLinks } from '@/features/common/contact.utils';
+import BookingCalendar from '@/components/sections/BookingCalendar.astro';
+import { contactLinks, getBookingUrl } from '@/features/common/contact.utils';
 import { Route } from '@/features/common/routes.utils';
 import {
   getTranslations,
@@ -32,9 +33,21 @@ const t = getTranslations(lang);
     <div>
       <h1>{t.contact.title}</h1>
       <p class="lead">{t.contact.intro}</p>
+      <a
+        class="button"
+        href={getBookingUrl(lang)}
+        target="_blank"
+        rel="noopener"
+        data-booking-open
+      >
+        {t.contact.booking.cta}
+      </a>
+      <p class="note">{t.contact.booking.note}</p>
     </div>
     <HalfHour />
   </section>
+
+  <BookingCalendar lang={lang} />
 
   <div class="contact band">
     <section>
@@ -83,7 +96,13 @@ const t = getTranslations(lang);
   }
 
   .page-top .lead {
-    margin-top: 1.75rem;
+    margin: 1.75rem 0 2.25rem;
+  }
+
+  .note {
+    max-width: 34rem;
+    margin-top: 1.25rem;
+    font-size: 0.85em;
   }
 
   .contact {

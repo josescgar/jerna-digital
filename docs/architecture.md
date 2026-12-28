@@ -87,7 +87,9 @@ components/
 │   ├── AiSection.astro    # → AI for engineering teams
 │   ├── CareerPlates.astro
 │   ├── WorkFeature.astro
-│   └── CallSection.astro
+│   ├── CallSection.astro
+│   ├── BookingCalendar.astro      # → Google Calendar frame, hidden until asked for
+│   └── booking-calendar.client.ts # → Loads the frame on click
 │
 └── interactive/           # React islands
     └── ContactForm.tsx    # → Form with validation + Web3Forms
@@ -127,6 +129,10 @@ features/
                      │    Message     │
                      └───────────────┘
 ```
+
+### Booking a Call
+
+The contact page links to a Google Calendar booking page. With JavaScript, the click loads that page in a frame instead of following the link. Nothing is requested from Google before the click (ADR 0012).
 
 ### i18n Data Flow
 
