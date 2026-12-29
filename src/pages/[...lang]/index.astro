@@ -21,9 +21,14 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getTranslations(lang);
-const [featured] = await getCollection(
+const featured = await getCollection(
   'portfolio',
   ({ data }) => data.featured && !data.draft && data.lang === lang
+);
+
+featured.sort(
+  (a, b) =>
+    (b.data.publishedAt?.getTime() ?? 0) - (a.data.publishedAt?.getTime() ?? 0)
 );
 ---
 
@@ -42,10 +47,14 @@ const [featured] = await getCollection(
     <CareerPlates milestones={t.about.milestones} />
   </section>
 
-  {featured && (
+  {featured.length > 0 && (
     <section class="work band">
       <h2>{t.portfolio.homeTitle}</h2>
-      <WorkFeature lang={lang} entry={featured} headingLevel="h3" />
+      <div class="cases">
+        {featured.map((entry) => (
+          <WorkFeature lang={lang} entry={entry} headingLevel="h3" />
+        ))}
+      </div>
     </section>
   )}
 
@@ -67,6 +76,11 @@ const [featured] = await getCollection(
 
   .work {
     padding-top: 0;
+  }
+
+  .cases {
+    display: grid;
+    gap: 6rem;
   }
 
   .work h2 {

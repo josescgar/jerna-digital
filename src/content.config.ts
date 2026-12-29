@@ -23,6 +23,7 @@ const portfolio = defineCollection({
       tags: z.array(z.string()),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      imageIsPhoto: z.boolean().default(false),
       publishedAt: z.date().optional(),
       featured: z.boolean().default(false),
       draft: z.boolean().default(true),

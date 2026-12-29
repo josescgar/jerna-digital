@@ -470,8 +470,8 @@ const translations: Record<Language, TranslationStrings> = {
     portfolio: {
       title: 'What I’ve built and led.',
       intro:
-        'A team I built as CTO and a personal project I took from idea to launch, with the decisions behind each one.',
-      homeTitle: 'An engineering team I built from scratch',
+        'Advice to a CEO before a big jump, a team I built as CTO and a personal project I took from idea to launch, with the decisions behind each one.',
+      homeTitle: 'How much CTO they needed',
       viewCase: 'Read the case study',
       backToAll: 'All work',
       visit: 'Visit the site',
@@ -573,10 +573,10 @@ const translations: Record<Language, TranslationStrings> = {
         ogTitle: 'Talk to a fractional CTO: the first half hour is free',
       },
       portfolio: {
-        title: 'Case studies: a team and a product',
+        title: 'Case studies: advice, a team and a product',
         description:
-          'Two case studies by Jose Escobar, fractional CTO: an in-house engineering team that cut costs by 55% and an open-source product he built.',
-        ogTitle: 'Team and product case studies from a fractional CTO',
+          'Three case studies by Jose Escobar, fractional CTO: advice to Kampaoh’s CEO, an in-house team that cut costs by 55% and an open-source product.',
+        ogTitle: 'Advice, team and product cases from a fractional CTO',
       },
       privacy: {
         title: 'Privacy notice',
@@ -888,8 +888,8 @@ const translations: Record<Language, TranslationStrings> = {
     portfolio: {
       title: 'Lo que he creado y dirigido.',
       intro:
-        'Un equipo que creé como CTO y un proyecto personal que llevé de la idea al lanzamiento, con las decisiones que hay detrás de cada uno.',
-      homeTitle: 'Un equipo de ingeniería creado desde cero',
+        'Consejo a un CEO antes de un gran salto, un equipo que creé como CTO y un proyecto personal que llevé de la idea al lanzamiento, con las decisiones que hay detrás de cada uno.',
+      homeTitle: 'Cuánto CTO necesitaban',
       viewCase: 'Leer el caso',
       backToAll: 'Todos los proyectos',
       visit: 'Visitar la web',
@@ -991,10 +991,10 @@ const translations: Record<Language, TranslationStrings> = {
         ogTitle: 'Habla con un CTO fraccional: media hora gratis',
       },
       portfolio: {
-        title: 'Casos reales: un equipo y un producto',
+        title: 'Casos reales: asesoría, equipo y producto',
         description:
-          'Dos casos de Jose Escobar, CTO fraccional: un equipo de ingeniería propio que redujo los costes un 55% y un producto de código abierto.',
-        ogTitle: 'Un equipo y un producto, por un CTO fraccional',
+          'Tres casos de Jose Escobar, CTO fraccional: asesoría al CEO de Kampaoh, un equipo propio que redujo costes un 55% y un producto de código abierto.',
+        ogTitle: 'Asesoría, equipo y producto, por un CTO fraccional',
       },
       privacy: {
         title: 'Política de privacidad',
