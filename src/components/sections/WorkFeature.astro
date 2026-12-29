@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import Pie from '@/components/fraction/Pie.astro';
 import { Route } from '@/features/common/routes.utils';
 import {
   getTranslations,
@@ -16,23 +17,30 @@ interface Props {
 
 const { lang, entry, headingLevel: Heading = 'h2' } = Astro.props;
 const t = getTranslations(lang);
-const { client, summary, image, imageAlt, urlSlug } = entry.data;
+const { client, summary, image, imageAlt, urlSlug, eighths, involvement } =
+  entry.data;
 ---
 
 <article>
   <a href={getLocalizedPath(lang, `${Route.Portfolio}/${urlSlug}`)}>
     {image && (
-      <span class="porthole">
-        <Image
-          src={image}
-          alt={imageAlt ?? ''}
-          widths={[640, 960, 1400]}
-          sizes="(max-width: 800px) 100vw, 52vw"
-        />
+      <span class="picture">
+        <span class="porthole">
+          <Image
+            src={image}
+            alt={imageAlt ?? ''}
+            widths={[640, 960, 1400]}
+            sizes="(max-width: 800px) 100vw, 52vw"
+          />
+        </span>
+        <span class="share">
+          <Pie eighths={eighths} labelled />
+        </span>
       </span>
     )}
     <span class="caption">
       <Heading>{client}</Heading>
+      <strong>{involvement}</strong>
       <span>{summary}</span>
       <span class="link">{t.portfolio.viewCase}</span>
     </span>
@@ -46,8 +54,13 @@ const { client, summary, image, imageAlt, urlSlug } = entry.data;
     gap: 5vw;
   }
 
-  .porthole {
+  .picture {
+    position: relative;
     flex: 0 0 52%;
+  }
+
+  .porthole {
+    display: block;
     aspect-ratio: 1.25;
     overflow: hidden;
     background: #f4f8fb;
@@ -72,6 +85,28 @@ const { client, summary, image, imageAlt, urlSlug } = entry.data;
     transform: translate(12%, 9%) scale(0.94);
   }
 
+  /* Sits on the lower right edge of the circle */
+  .share {
+    position: absolute;
+    top: 82%;
+    left: 75.5%;
+    display: grid;
+    width: 25%;
+    padding: 1.4%;
+    background: var(--bg);
+    border-radius: 50%;
+    translate: -50% -50%;
+    transition: scale 0.5s var(--spring);
+  }
+
+  a:is(:hover, :focus-visible) .share {
+    scale: 1.1;
+  }
+
+  .share :global(.pie) {
+    width: 100%;
+  }
+
   .caption {
     display: grid;
     justify-items: start;
@@ -92,7 +127,7 @@ const { client, summary, image, imageAlt, urlSlug } = entry.data;
       gap: 1rem;
     }
 
-    .porthole {
+    .picture {
       flex: none;
       width: 100%;
     }

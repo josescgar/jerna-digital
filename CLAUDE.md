@@ -423,7 +423,7 @@ const t = getTranslations(lang);
 ### Adding a new portfolio item
 
 1. Create MDX files in `src/content/portfolio/` using the pattern `{slug}-{lang}.mdx` (e.g., `project-name-en.mdx`, `project-name-es.mdx`)
-2. Include required frontmatter: `title`, `client`, `industry`, `summary`, `tags`, `lang` (Language enum value), `urlSlug` (URL-safe identifier)
+2. Include required frontmatter: `title`, `client`, `industry`, `summary`, `tags`, `lang` (Language enum value), `urlSlug` (URL-safe identifier), `eighths` (share of Jose's working time, 1-8, drawn as a small pie on the preview), `involvement` (the same in words)
 3. Set `draft: false` when ready to publish, `featured: true` for priority listing
 4. The detail page route (`[slug].astro`) and index page query the collection automatically
 
