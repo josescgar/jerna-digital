@@ -17,15 +17,23 @@ interface Props {
 
 const { lang, entry, headingLevel: Heading = 'h2' } = Astro.props;
 const t = getTranslations(lang);
-const { client, summary, image, imageAlt, urlSlug, eighths, involvement } =
-  entry.data;
+const {
+  client,
+  summary,
+  image,
+  imageAlt,
+  imageIsPhoto,
+  urlSlug,
+  eighths,
+  involvement,
+} = entry.data;
 ---
 
 <article>
   <a href={getLocalizedPath(lang, `${Route.Portfolio}/${urlSlug}`)}>
     {image && (
       <span class="picture">
-        <span class="porthole">
+        <span class:list={['porthole', { photo: imageIsPhoto }]}>
           <Image
             src={image}
             alt={imageAlt ?? ''}
@@ -80,8 +88,13 @@ const { client, summary, image, imageAlt, urlSlug, eighths, involvement } =
     transition: transform 0.8s var(--settle);
   }
 
+  /* Photos fill the circle */
+  .photo :global(img) {
+    object-position: 22% 50%;
+  }
+
   /* The screenshot hugs its left edge; keep its title inside the circle */
-  a:not(:hover, :focus-visible) .porthole :global(img) {
+  a:not(:hover, :focus-visible) .porthole:not(.photo) :global(img) {
     transform: translate(12%, 9%) scale(0.94);
   }
 

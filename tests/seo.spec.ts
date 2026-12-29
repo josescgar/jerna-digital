@@ -162,6 +162,7 @@ test.describe('SEO', () => {
         'legal-notice/',
         'portfolio/',
         'portfolio/dondeteveo-com/',
+        'portfolio/kampaoh/',
         'portfolio/orbit/',
         'privacy/',
         'services/',
@@ -198,6 +199,10 @@ test.describe('SEO', () => {
       {
         path: `${Route.Portfolio}/orbit`,
         titleFragment: 'Orbit',
+      },
+      {
+        path: `${Route.Portfolio}/kampaoh`,
+        titleFragment: 'Kampaoh',
       },
     ];
 

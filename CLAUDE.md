@@ -423,8 +423,8 @@ const t = getTranslations(lang);
 ### Adding a new portfolio item
 
 1. Create MDX files in `src/content/portfolio/` using the pattern `{slug}-{lang}.mdx` (e.g., `project-name-en.mdx`, `project-name-es.mdx`)
-2. Include required frontmatter: `title`, `client`, `industry`, `summary`, `tags`, `lang` (Language enum value), `urlSlug` (URL-safe identifier), `eighths` (share of Jose's working time, 1-8, drawn as a small pie on the preview), `involvement` (the same in words)
-3. Set `draft: false` when ready to publish, `featured: true` for priority listing
+2. Include required frontmatter: `title`, `client`, `industry`, `summary`, `tags`, `lang` (Language enum value), `urlSlug` (URL-safe identifier), `eighths` (share of Jose's working time, 1-8, drawn as a small pie on the preview), `involvement` (the same in words). Set `imageIsPhoto: true` when `image` is a photo, so it fills the round frame
+3. Set `draft: false` when ready to publish, `featured: true` for priority listing and to show it on the home page
 4. The detail page route (`[slug].astro`) and index page query the collection automatically
 
 **Note:** Use `urlSlug` (not `slug`) in frontmatter — Astro reserves `slug` for internal use.
