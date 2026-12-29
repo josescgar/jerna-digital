@@ -81,6 +81,7 @@ test.describe('Responsive Design', () => {
         Route.About,
         Route.Portfolio,
         `${Route.Portfolio}/dondeteveo-com`,
+        `${Route.Portfolio}/orbit`,
         Route.Contact,
         Route.Privacy,
         Route.LegalNotice,

@@ -162,6 +162,7 @@ test.describe('SEO', () => {
         'legal-notice/',
         'portfolio/',
         'portfolio/dondeteveo-com/',
+        'portfolio/orbit/',
         'privacy/',
         'services/',
       ]
@@ -193,6 +194,10 @@ test.describe('SEO', () => {
       {
         path: `${Route.Portfolio}/dondeteveo-com`,
         titleFragment: 'Dondeteveo',
+      },
+      {
+        path: `${Route.Portfolio}/orbit`,
+        titleFragment: 'Orbit',
       },
     ];
 
@@ -343,6 +348,14 @@ test.describe('SEO', () => {
       {
         path: spanishPath(`${Route.Portfolio}/dondeteveo-com`),
         name: 'portfolio detail dondeteveo (es)',
+      },
+      {
+        path: `${Route.Portfolio}/orbit`,
+        name: 'portfolio detail orbit',
+      },
+      {
+        path: spanishPath(`${Route.Portfolio}/orbit`),
+        name: 'portfolio detail orbit (es)',
       },
     ];
 

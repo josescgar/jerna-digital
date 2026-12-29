@@ -1,16 +1,31 @@
 ---
-import { EIGHTHS, slicePath } from '@/features/fraction/fraction.utils';
+import {
+  EIGHTHS,
+  pointAt,
+  slicePath,
+  toFraction,
+} from '@/features/fraction/fraction.utils';
 
 interface Props {
   eighths: number;
+  labelled?: boolean;
 }
 
-const { eighths } = Astro.props;
+const { eighths, labelled = false } = Astro.props;
+const inSlice = eighths > EIGHTHS / 2;
+const middle = (inSlice ? eighths : eighths + EIGHTHS) / 2 / EIGHTHS;
+const [x, y] = eighths === EIGHTHS ? [0, 0] : pointAt(middle, 4);
+const fraction = toFraction(eighths).filter(Boolean).join('/');
 ---
 
 <svg viewBox="-12 -12 24 24" aria-hidden="true" class="pie">
   <circle r="11.5" class="plate"></circle>
   <path d={slicePath(eighths / EIGHTHS, 11.5)}></path>
+  {labelled && (
+    <text x={x} y={y} class:list={{ inSlice, whole: eighths === EIGHTHS }}>
+      {fraction}
+    </text>
+  )}
 </svg>
 
 <style>
@@ -21,5 +36,22 @@ const { eighths } = Astro.props;
 
   .plate {
     fill: var(--plate);
+  }
+
+  text {
+    fill: var(--ink);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .inSlice {
+    fill: var(--bg);
+  }
+
+  .whole {
+    font-size: 12px;
   }
 </style>

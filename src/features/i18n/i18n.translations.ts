@@ -410,7 +410,7 @@ const translations: Record<Language, TranslationStrings> = {
     about: {
       title: 'I’ve been the engineer, the lead and the CTO.',
       intro: [
-        'I’m Jose Escobar. I spent over a decade building products and scaling teams in iGaming, one of the most regulated corners of software, up to Head of Engineering and CTO.',
+        'I’m Jose Escobar. I’ve spent most of my career building products and scaling teams in iGaming, one of the most regulated corners of software. As CTO of a Norwegian startup, I also built an engineering team from scratch.',
         'Startups need that kind of experience long before they can keep a CTO busy all week. So I offer it in slices.',
       ],
       careerTitle: 'How I got here',
@@ -431,7 +431,7 @@ const translations: Record<Language, TranslationStrings> = {
           year: '2019',
           title: 'CTO and Head of Engineering',
           description:
-            'Grew teams and shipped products under strict compliance.',
+            'Grew teams under strict compliance in iGaming, and built one from scratch at a startup.',
         },
         {
           year: '2026',
@@ -464,21 +464,21 @@ const translations: Record<Language, TranslationStrings> = {
         },
       ],
       previewBody:
-        'I spent over a decade building products and growing teams in iGaming, with heavy traffic and strict compliance. Startups get that experience hands on, without hiring a full-time CTO.',
+        'I’ve spent most of my career building products and growing teams in iGaming, with heavy traffic and strict compliance. Startups get that experience hands on, without hiring a full-time CTO.',
       link: 'More about me',
     },
     portfolio: {
-      title: 'Work you can poke at.',
+      title: 'What I’ve built and led.',
       intro:
-        'A product I built. It’s live and open source, so you can judge for yourself.',
-      homeTitle: 'A product I took from idea to launch',
+        'A team I built as CTO and a personal project I took from idea to launch, with the decisions behind each one.',
+      homeTitle: 'An engineering team I built from scratch',
       viewCase: 'Read the case study',
       backToAll: 'All work',
       visit: 'Visit the site',
       code: 'See the code',
-      earlierTitle: 'The rest happened inside companies.',
+      earlierTitle: 'The rest happened inside bigger companies.',
       earlierBody:
-        'Over a decade of regulated, high-traffic platforms in iGaming doesn’t come with a public link. I’m happy to talk about it.',
+        'My years on regulated, high-traffic platforms in iGaming don’t come with a public link. I’m happy to talk about it.',
       earlierLink: 'See my career',
     },
     contact: {
@@ -557,7 +557,7 @@ const translations: Record<Language, TranslationStrings> = {
       about: {
         title: 'About Jose Escobar, fractional CTO',
         description:
-          'Jose Escobar went from software engineer to CTO in iGaming, and now works as a fractional CTO for early-stage startups, remotely.',
+          'Jose Escobar led engineering teams in iGaming, was CTO of a Norwegian startup, and now works remotely as a fractional CTO for startups.',
         ogTitle: 'Jose Escobar: from engineer to fractional CTO',
       },
       services: {
@@ -573,10 +573,10 @@ const translations: Record<Language, TranslationStrings> = {
         ogTitle: 'Talk to a fractional CTO: the first half hour is free',
       },
       portfolio: {
-        title: 'Open-source product case study',
+        title: 'Case studies: a team and a product',
         description:
-          'A product built by Jose Escobar, fractional CTO at Jerna Digital. It’s live and open source, with the decisions behind it explained.',
-        ogTitle: 'A product case study from a fractional CTO',
+          'Two case studies by Jose Escobar, fractional CTO: an in-house engineering team that cut costs by 55% and an open-source product he built.',
+        ogTitle: 'Team and product case studies from a fractional CTO',
       },
       privacy: {
         title: 'Privacy notice',
@@ -828,7 +828,7 @@ const translations: Record<Language, TranslationStrings> = {
     about: {
       title: 'He sido ingeniero, responsable técnico y CTO.',
       intro: [
-        'Soy Jose Escobar. He pasado más de una década creando productos y haciendo crecer equipos en iGaming, uno de los rincones más regulados del software, hasta llegar a Head of Engineering y CTO.',
+        'Soy Jose Escobar. He pasado la mayor parte de mi carrera creando productos y haciendo crecer equipos en iGaming, uno de los rincones más regulados del software. Como CTO de una startup noruega, también creé un equipo de ingeniería desde cero.',
         'Las startups necesitan esa experiencia mucho antes de poder ocupar a un CTO toda la semana. Por eso la ofrezco en porciones.',
       ],
       careerTitle: 'Cómo he llegado aquí',
@@ -849,7 +849,7 @@ const translations: Record<Language, TranslationStrings> = {
           year: '2019',
           title: 'CTO y Head of Engineering',
           description:
-            'Hice crecer equipos y lancé productos bajo una normativa estricta.',
+            'Hice crecer equipos bajo una normativa estricta en iGaming, y creé uno desde cero en una startup.',
         },
         {
           year: '2026',
@@ -882,21 +882,21 @@ const translations: Record<Language, TranslationStrings> = {
         },
       ],
       previewBody:
-        'He pasado más de una década creando productos y haciendo crecer equipos en iGaming, con mucho tráfico y una normativa estricta. Ahora las startups cuentan con esa experiencia, y con alguien que se mete en el código, sin contratar a un CTO a tiempo completo.',
+        'He pasado la mayor parte de mi carrera creando productos y haciendo crecer equipos en iGaming, con mucho tráfico y una normativa estricta. Ahora las startups cuentan con esa experiencia, y con alguien que se mete en el código, sin contratar a un CTO a tiempo completo.',
       link: 'Más sobre mí',
     },
     portfolio: {
-      title: 'Proyectos que puedes tocar.',
+      title: 'Lo que he creado y dirigido.',
       intro:
-        'Un producto que he creado. Está en marcha y es de código abierto, así que puedes juzgarlo tú.',
-      homeTitle: 'Un producto, de la idea al lanzamiento',
+        'Un equipo que creé como CTO y un proyecto personal que llevé de la idea al lanzamiento, con las decisiones que hay detrás de cada uno.',
+      homeTitle: 'Un equipo de ingeniería creado desde cero',
       viewCase: 'Leer el caso',
       backToAll: 'Todos los proyectos',
       visit: 'Visitar la web',
       code: 'Ver el código',
-      earlierTitle: 'El resto ocurrió dentro de empresas.',
+      earlierTitle: 'El resto ocurrió en empresas más grandes.',
       earlierBody:
-        'Más de una década de plataformas reguladas y de mucho tráfico en iGaming no viene con un enlace público. Te lo cuento cuando quieras.',
+        'Mis años en plataformas reguladas y de mucho tráfico en iGaming no vienen con un enlace público. Te lo cuento cuando quieras.',
       earlierLink: 'Ver mi trayectoria',
     },
     contact: {
@@ -975,7 +975,7 @@ const translations: Record<Language, TranslationStrings> = {
       about: {
         title: 'Jose Escobar, CTO fraccional',
         description:
-          'Jose Escobar pasó de ingeniero de software a CTO en iGaming y hoy es CTO fraccional para startups en fase inicial, en remoto.',
+          'Jose Escobar dirigió equipos de ingeniería en iGaming, fue CTO de una startup noruega y hoy es CTO fraccional para startups, en remoto.',
         ogTitle: 'Jose Escobar: de ingeniero a CTO fraccional',
       },
       services: {
@@ -991,10 +991,10 @@ const translations: Record<Language, TranslationStrings> = {
         ogTitle: 'Habla con un CTO fraccional: media hora gratis',
       },
       portfolio: {
-        title: 'Caso de un producto de código abierto',
+        title: 'Casos reales: un equipo y un producto',
         description:
-          'Un producto creado por Jose Escobar, CTO fraccional en Jerna Digital. En marcha, de código abierto y con sus decisiones explicadas.',
-        ogTitle: 'Un caso de producto, por un CTO fraccional',
+          'Dos casos de Jose Escobar, CTO fraccional: un equipo de ingeniería propio que redujo los costes un 55% y un producto de código abierto.',
+        ogTitle: 'Un equipo y un producto, por un CTO fraccional',
       },
       privacy: {
         title: 'Política de privacidad',

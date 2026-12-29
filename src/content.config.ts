@@ -28,6 +28,8 @@ const portfolio = defineCollection({
       draft: z.boolean().default(true),
       lang: z.enum([Language.EN, Language.ES]),
       urlSlug: z.string(),
+      eighths: z.number().int().min(1).max(8),
+      involvement: z.string(),
       siteUrl: z.url().optional(),
       codeUrl: z.url().optional(),
       ogTitle: z.string().optional(),

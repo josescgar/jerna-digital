@@ -55,7 +55,7 @@ test.describe('Navigation', () => {
       await page.goto(Route.Home);
       await navigateViaHeader(page, Route.Portfolio);
       await expect(page).toHaveURL(/\/portfolio\/?$/);
-      await expect(page.locator('h1')).toContainText('Work');
+      await expect(page.locator('h1')).toContainText('built and led');
     });
 
     test('retired case study should redirect to the portfolio', async ({
